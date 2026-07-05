@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>questionPromptDialog</class>
- <widget class="QDialog" name="questionPromptDialog">
+ <class>QuestionPromptDialog</class>
+ <widget class="QDialog" name="QuestionPromptDialog">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>questionDialog</string>
+   <string>Question</string>
   </property>
   <property name="styleSheet">
    <string notr="true">background-color: rgb(179, 215, 255);
@@ -84,7 +84,7 @@
     <string>add choice 3 here</string>
    </property>
   </widget>
-  <widget class="QLabel" name="playerInfo">
+  <widget class="QLabel" name="player_info">
    <property name="geometry">
     <rect>
      <x>110</x>
@@ -100,7 +100,7 @@
     <set>Qt::AlignmentFlag::AlignCenter</set>
    </property>
   </widget>
-  <widget class="QLabel" name="teamLogo">
+  <widget class="QLabel" name="team_logo">
    <property name="geometry">
     <rect>
      <x>10</x>
@@ -116,7 +116,7 @@
     <set>Qt::AlignmentFlag::AlignCenter</set>
    </property>
   </widget>
-  <widget class="QLabel" name="scoreAndRound">
+  <widget class="QLabel" name="score_and_round">
    <property name="geometry">
     <rect>
      <x>490</x>

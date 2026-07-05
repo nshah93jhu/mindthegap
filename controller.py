@@ -2,8 +2,8 @@ import random
 import sys
 from PyQt5.QtWidgets import QApplication, QDialog
 from main_window import Ui_Dialog
-from question_prompt import UiQuestionPromptDialog
-from answer_result import UiAnswerResultDialog
+from question_prompt import Ui_QuestionPromptDialog
+from answer_result import Ui_AnswerResultDialog
 
 # This class is responsible for managing the flow of the game.
 class Controller:
@@ -19,13 +19,13 @@ class Controller:
 
         # Create UI objects
         self.main_ui = Ui_Dialog()
-        self.question_ui = UiQuestionPromptDialog()
-        self.answer_ui = UiAnswerResultDialog()
+        self.question_ui = Ui_QuestionPromptDialog()
+        self.answer_ui = Ui_AnswerResultDialog()
 
         # Set up UIs on the dialogs
-        self.main_ui.setup_Ui(self.main_game)
-        self.question_ui.setup_Ui(self.question_prompt)
-        self.answer_ui.setup_Ui(self.answer_result)
+        self.main_ui.setupUi(self.main_game)
+        self.question_ui.setupUi(self.question_prompt)
+        self.answer_ui.setupUi(self.answer_result)
 
         # Connect buttons directly to controller methods
         self.main_ui.spin_button.clicked.connect(self.show_random_category)
@@ -66,7 +66,7 @@ class Controller:
         self.question_ui.choice2.clicked.connect(self.show_answer_result)
         self.question_ui.choice3.clicked.connect(self.show_answer_result)
 
-        self.answer_ui.nextTurn.clicked.connect(self.show_main_game)
+        self.answer_ui.next_turn.clicked.connect(self.show_main_game)
 
     # This function shows the main game window and hides the question prompt and answer result dialogs.
     def show_main_game(self):
