@@ -23,7 +23,7 @@ class Controller:
         self.answer_ui = UiAnswerResultDialog()
 
         # Set up UIs on the dialogs
-        self.main_ui.setup_Ui(self.main_game)
+        self.main_ui.setupUi(self.main_game)
         self.question_ui.setup_Ui(self.question_prompt)
         self.answer_ui.setup_Ui(self.answer_result)
 
