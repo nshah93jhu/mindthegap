@@ -14,7 +14,7 @@ connection = None
 #                  cursor     - database cursor
 # Author: Michael Ely
 # Date: 7/4/2026
-def connectDatabase():
+def connect_database():
     try:
         connection = mysql.connector.connect(
             host="localhost",  # server ip address
@@ -44,7 +44,7 @@ def connectDatabase():
 # Post-Conditions: None
 # Author: Michael Ely
 # Date: 7/4/2026
-def disconnectDatabase():
+def disconnect_database():
     if connection and connection.is_connected():
         connection.close()
         print("MySQL connection closed.")

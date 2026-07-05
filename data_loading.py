@@ -2,7 +2,7 @@
 # This program contains methods for getting questions from the database.
 # Date: 7/4/2026
 ################################################################################################
-import ConnectionDB
+import connection_db
 
 # This method gets the categories for a given fandom from the database. This method is intended to only be called by
 # the pullQuestionList method.
@@ -11,7 +11,7 @@ import ConnectionDB
 # Post-Conditions: results - tuple containing categories for given fandom
 # Author: Michael Ely
 # Date: 7/4/2026
-def getCategories(cursor, targetValue):
+def get_categories(cursor, targetValue):
     query = "SELECT category_id, name FROM categories WHERE fandom = %s"
     cursor.execute(query, (targetValue,))
     results = cursor.fetchall()
@@ -28,7 +28,7 @@ def getCategories(cursor, targetValue):
 # Post-Conditions: results - array containing question tuples for given categories
 # Author: Michael Ely
 # Date: 7/4/2026
-def getQuestions(cursor, targetCategories):
+def get_questions(cursor, targetCategories):
     placeholders = ', '.join(['%s'] * len(targetCategories))
     query = "SELECT categories.name AS categories, questions.question_text, questions.answer_text, " \
             "questions.incorrect_answer_1, questions.incorrect_answer_2, questions.score_value FROM questions INNER " \
@@ -47,13 +47,13 @@ def getQuestions(cursor, targetCategories):
 # Post-Conditions: results - array containing question tuples for given fandom
 # Author: Michael Ely
 # Date: 7/4/2026
-def pullQuestionList(target_fandom):
-    connection, cursor = ConnectionDB.connectDatabase()
+def pull_question_list(target_fandom):
+    connection, cursor = connection_db.connectDatabase()
     if cursor != None:
-        categoryResults = getCategories(cursor, target_fandom)
+        categoryResults = get_categories(cursor, target_fandom)
         category_ids = [categoryid[0] for categoryid in categoryResults]
-        questionResults = getQuestions(cursor, category_ids)
-        ConnectionDB.disconnectDatabase()
+        questionResults = get_questions(cursor, category_ids)
+        connection_db.disconnectDatabase()
     else:
         print(f"Could not retreive database request! Returning local test data.")
         questionResults = [('Spells', 'What is the incantation for the Levitation Charm?', 'Wingardium Leviosa',
