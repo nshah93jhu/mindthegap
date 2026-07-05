@@ -15,10 +15,6 @@ def get_categories(cursor, targetValue):
     query = "SELECT category_id, name FROM categories WHERE fandom = %s"
     cursor.execute(query, (targetValue,))
     results = cursor.fetchall()
-    row_ids = [row[0] for row in results]
-    categories = [row[1] for row in results]
-    #    print("Matching Row IDs:", row_ids)
-    #    print("Matching Categories:", categories)
     return results
 
 # This method gets the questions for a given set of categories from the database. This method is intended to only be
@@ -36,7 +32,6 @@ def get_questions(cursor, targetCategories):
         .format(placeholders)
     cursor.execute(query, tuple(targetCategories))
     results = cursor.fetchall()
-    #    print("Matching Row IDs:", results)
     return results
 
 # This method gets the questions associated with a specific fandom. The questions are returned as an array of tuples.
@@ -48,15 +43,15 @@ def get_questions(cursor, targetCategories):
 # Author: Michael Ely
 # Date: 7/4/2026
 def pull_question_list(target_fandom):
-    connection, cursor = connection_db.connectDatabase()
+    connection, cursor = connection_db.connect_database()
     if cursor != None:
-        categoryResults = get_categories(cursor, target_fandom)
-        category_ids = [categoryid[0] for categoryid in categoryResults]
-        questionResults = get_questions(cursor, category_ids)
-        connection_db.disconnectDatabase()
+        category_results = get_categories(cursor, target_fandom)
+        category_ids = [categoryid[0] for categoryid in category_results]
+        question_results = get_questions(cursor, category_ids)
+        connection_db.disconnect_database()
     else:
         print(f"Could not retreive database request! Returning local test data.")
-        questionResults = [('Spells', 'What is the incantation for the Levitation Charm?', 'Wingardium Leviosa',
+        question_results = [('Spells', 'What is the incantation for the Levitation Charm?', 'Wingardium Leviosa',
                             'Avada Kedavra', 'Accio', 200), (
                            'Spells', 'Which Unforgivable Curse is known as the Killing Curse?', 'Avada Kedavra',
                            'Wingardium Leviosa', 'Expecto Patronum', 400), (
@@ -136,4 +131,4 @@ def pull_question_list(target_fandom):
                            'Teachers',
                            "Which Defense Against the Dark Arts teacher was obsessed with his own fame and authored books like 'Magical Me'?",
                            'Professor Gilderoy Lockhart', 'Professor Pomona Sprout', 'Professor Severus Snape', 1000)]
-    return questionResults
+    return question_results
