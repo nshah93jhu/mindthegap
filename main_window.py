@@ -12,7 +12,7 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 
 
 class Ui_Dialog(object):
-    def setupUi(self, Dialog):
+    def setup_Ui(self, Dialog):
         Dialog.setObjectName("Dialog")
         Dialog.resize(1268, 355)
         Dialog.setStyleSheet("QMainWindow, QWidget {\n"
