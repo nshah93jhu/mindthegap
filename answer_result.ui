@@ -6,33 +6,41 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>493</width>
-    <height>341</height>
+    <width>720</width>
+    <height>427</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>Answer Result</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">background-color: rgb(179, 215, 255);</string>
+   <string notr="true">QMainWindow, QWidget {
+    background-color: rgb(197, 217, 236);
+}
+</string>
   </property>
   <widget class="QLabel" name="result">
    <property name="geometry">
     <rect>
-     <x>130</x>
+     <x>160</x>
      <y>90</y>
-     <width>221</width>
-     <height>121</height>
+     <width>401</width>
+     <height>211</height>
     </rect>
    </property>
+   <property name="font">
+    <font>
+     <family>Trebuchet MS</family>
+     <pointsize>16</pointsize>
+    </font>
+   </property>
    <property name="styleSheet">
-    <string notr="true">background-color: rgba(255, 255, 0, 100);</string>
+    <string notr="true">  background-color: rgb(245, 205, 0);
+    color: rgb(18, 43, 102);
+    border: 2px solid rgb(214, 171, 0);</string>
    </property>
    <property name="text">
-    <string>Correct or Incorrect +100 or -100</string>
-   </property>
-   <property name="alignment">
-    <set>Qt::AlignmentFlag::AlignCenter</set>
+    <string/>
    </property>
   </widget>
   <widget class="QLabel" name="score_and_round">
@@ -47,9 +55,6 @@
    <property name="text">
     <string>score and round</string>
    </property>
-   <property name="alignment">
-    <set>Qt::AlignmentFlag::AlignCenter</set>
-   </property>
   </widget>
   <widget class="QLabel" name="team_logo">
    <property name="geometry">
@@ -63,18 +68,33 @@
    <property name="text">
     <string>Team logo</string>
    </property>
-   <property name="alignment">
-    <set>Qt::AlignmentFlag::AlignCenter</set>
-   </property>
   </widget>
   <widget class="QPushButton" name="next_turn">
    <property name="geometry">
     <rect>
-     <x>180</x>
-     <y>240</y>
-     <width>121</width>
-     <height>51</height>
+     <x>270</x>
+     <y>320</y>
+     <width>201</width>
+     <height>61</height>
     </rect>
+   </property>
+   <property name="font">
+    <font>
+     <family>Trebuchet MS</family>
+     <pointsize>16</pointsize>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QPushButton {
+    background-color: rgb(50, 181, 100);
+ border: 2px solid rgb(31, 140, 72);
+    border-radius: 8px;
+}
+
+QPushButton:hover {
+    background-color: rgb(40, 162, 88);
+}
+</string>
    </property>
    <property name="text">
     <string>Next turn→</string>
@@ -90,13 +110,10 @@
     </rect>
    </property>
    <property name="layoutDirection">
-    <enum>Qt::LayoutDirection::LeftToRight</enum>
+    <enum>Qt::LeftToRight</enum>
    </property>
    <property name="text">
     <string>Result</string>
-   </property>
-   <property name="alignment">
-    <set>Qt::AlignmentFlag::AlignCenter</set>
    </property>
   </widget>
  </widget>
