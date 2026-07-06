@@ -6,53 +6,72 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>634</width>
-    <height>434</height>
+    <width>724</width>
+    <height>426</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>Question</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">background-color: rgb(179, 215, 255);
+   <string notr="true">background-color: rgb(197, 217, 236);
 </string>
   </property>
   <widget class="QLabel" name="question">
    <property name="geometry">
     <rect>
      <x>30</x>
-     <y>120</y>
+     <y>110</y>
      <width>321</width>
-     <height>171</height>
+     <height>231</height>
     </rect>
    </property>
+   <property name="font">
+    <font>
+     <family>Trebuchet MS</family>
+     <pointsize>16</pointsize>
+    </font>
+   </property>
    <property name="styleSheet">
-    <string notr="true">background-color: rgba(255, 255, 0, 100);</string>
+    <string notr="true"> background-color: rgb(245, 205, 0);
+    border: 2px solid rgb(214, 171, 0);
+  border-radius: 8px;</string>
    </property>
    <property name="frameShape">
-    <enum>QFrame::Shape::NoFrame</enum>
-   </property>
-   <property name="frameShadow">
-    <enum>QFrame::Shadow::Plain</enum>
+    <enum>QFrame::NoFrame</enum>
    </property>
    <property name="lineWidth">
     <number>2</number>
    </property>
    <property name="text">
-    <string>add question:</string>
-   </property>
-   <property name="alignment">
-    <set>Qt::AlignmentFlag::AlignCenter</set>
+    <string/>
    </property>
   </widget>
   <widget class="QPushButton" name="choice1">
    <property name="geometry">
     <rect>
-     <x>420</x>
+     <x>370</x>
      <y>110</y>
-     <width>141</width>
+     <width>321</width>
      <height>71</height>
     </rect>
+   </property>
+   <property name="font">
+    <font>
+     <family>Trebuchet MS</family>
+     <pointsize>16</pointsize>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QPushButton#choice1 {
+    background-color: rgb(238, 90, 67);
+ border: 2px solid rgb(190, 61, 41);
+    border-radius: 8px;
+}
+QPushButton#choice1:hover {
+    background-color: rgb(222, 77, 55);
+}
+</string>
    </property>
    <property name="text">
     <string>add choice 1 here</string>
@@ -61,11 +80,29 @@
   <widget class="QPushButton" name="choice2">
    <property name="geometry">
     <rect>
-     <x>420</x>
+     <x>370</x>
      <y>190</y>
-     <width>141</width>
+     <width>321</width>
      <height>71</height>
     </rect>
+   </property>
+   <property name="font">
+    <font>
+     <family>Trebuchet MS</family>
+     <pointsize>16</pointsize>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QPushButton#choice2 {
+    background-color: rgb(50, 181, 100);
+ border: 2px solid rgb(31, 140, 72);
+    border-radius: 8px;
+}
+
+QPushButton#choice2:hover {
+    background-color: rgb(40, 162, 88);
+}
+</string>
    </property>
    <property name="text">
     <string>add choice 2 here</string>
@@ -74,11 +111,27 @@
   <widget class="QPushButton" name="choice3">
    <property name="geometry">
     <rect>
-     <x>420</x>
+     <x>370</x>
      <y>270</y>
-     <width>141</width>
+     <width>321</width>
      <height>71</height>
     </rect>
+   </property>
+   <property name="font">
+    <font>
+     <family>Trebuchet MS</family>
+     <pointsize>16</pointsize>
+    </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QPushButton#choice3 {
+    background-color: rgb(138, 73, 182);
+ border: 2px solid rgb(97, 47, 135);
+    border-radius: 8px;
+}
+QPushButton#choice3:hover {
+    background-color: rgb(122, 61, 167);
+}</string>
    </property>
    <property name="text">
     <string>add choice 3 here</string>
@@ -96,9 +149,6 @@
    <property name="text">
     <string>player X + category Y</string>
    </property>
-   <property name="alignment">
-    <set>Qt::AlignmentFlag::AlignCenter</set>
-   </property>
   </widget>
   <widget class="QLabel" name="team_logo">
    <property name="geometry">
@@ -111,9 +161,6 @@
    </property>
    <property name="text">
     <string>team logo</string>
-   </property>
-   <property name="alignment">
-    <set>Qt::AlignmentFlag::AlignCenter</set>
    </property>
   </widget>
   <widget class="QLabel" name="score_and_round">
@@ -133,16 +180,13 @@
    <property name="geometry">
     <rect>
      <x>30</x>
-     <y>340</y>
+     <y>380</y>
      <width>101</width>
      <height>41</height>
     </rect>
    </property>
    <property name="text">
     <string>add timer</string>
-   </property>
-   <property name="alignment">
-    <set>Qt::AlignmentFlag::AlignCenter</set>
    </property>
   </widget>
  </widget>

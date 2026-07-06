@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Form implementation generated from reading ui file 'main_window.ui'
+# Form implementation generated from reading ui file 'question_prompt.ui'
 #
 # Created by: PyQt5 UI code generator 5.15.9
 #
@@ -14,40 +14,81 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 class Ui_QuestionPromptDialog(object):
     def setupUi(self, QuestionPromptDialog):
         QuestionPromptDialog.setObjectName("QuestionPromptDialog")
-        QuestionPromptDialog.resize(634, 434)
-        QuestionPromptDialog.setStyleSheet("background-color: rgb(179, 215, 255);\n"
+        QuestionPromptDialog.resize(724, 426)
+        QuestionPromptDialog.setStyleSheet("background-color: rgb(197, 217, 236);\n"
 "")
         self.question = QtWidgets.QLabel(QuestionPromptDialog)
-        self.question.setGeometry(QtCore.QRect(30, 120, 321, 171))
-        self.question.setStyleSheet("background-color: rgba(255, 255, 0, 100);")
+        self.question.setGeometry(QtCore.QRect(30, 110, 321, 231))
+        font = QtGui.QFont()
+        font.setFamily("Trebuchet MS")
+        font.setPointSize(16)
+        self.question.setFont(font)
+        self.question.setStyleSheet(" background-color: rgb(245, 205, 0);\n"
+"    border: 2px solid rgb(214, 171, 0);\n"
+"  border-radius: 8px;")
         self.question.setFrameShape(QtWidgets.QFrame.NoFrame)
-        self.question.setFrameShadow(QtWidgets.QFrame.Shadow.Plain)
         self.question.setLineWidth(2)
-        self.question.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
+        self.question.setText("")
         self.question.setObjectName("question")
         self.choice1 = QtWidgets.QPushButton(QuestionPromptDialog)
-        self.choice1.setGeometry(QtCore.QRect(420, 110, 141, 71))
+        self.choice1.setGeometry(QtCore.QRect(370, 110, 321, 71))
+        font = QtGui.QFont()
+        font.setFamily("Trebuchet MS")
+        font.setPointSize(16)
+        self.choice1.setFont(font)
+        self.choice1.setStyleSheet("QPushButton#choice1 {\n"
+"    background-color: rgb(238, 90, 67);\n"
+" border: 2px solid rgb(190, 61, 41);\n"
+"    border-radius: 8px;\n"
+"}\n"
+"QPushButton#choice1:hover {\n"
+"    background-color: rgb(222, 77, 55);\n"
+"}\n"
+"")
         self.choice1.setObjectName("choice1")
         self.choice2 = QtWidgets.QPushButton(QuestionPromptDialog)
-        self.choice2.setGeometry(QtCore.QRect(420, 190, 141, 71))
+        self.choice2.setGeometry(QtCore.QRect(370, 190, 321, 71))
+        font = QtGui.QFont()
+        font.setFamily("Trebuchet MS")
+        font.setPointSize(16)
+        self.choice2.setFont(font)
+        self.choice2.setStyleSheet("QPushButton#choice2 {\n"
+"    background-color: rgb(50, 181, 100);\n"
+" border: 2px solid rgb(31, 140, 72);\n"
+"    border-radius: 8px;\n"
+"}\n"
+"\n"
+"QPushButton#choice2:hover {\n"
+"    background-color: rgb(40, 162, 88);\n"
+"}\n"
+"")
         self.choice2.setObjectName("choice2")
         self.choice3 = QtWidgets.QPushButton(QuestionPromptDialog)
-        self.choice3.setGeometry(QtCore.QRect(420, 270, 141, 71))
+        self.choice3.setGeometry(QtCore.QRect(370, 270, 321, 71))
+        font = QtGui.QFont()
+        font.setFamily("Trebuchet MS")
+        font.setPointSize(16)
+        self.choice3.setFont(font)
+        self.choice3.setStyleSheet("QPushButton#choice3 {\n"
+"    background-color: rgb(138, 73, 182);\n"
+" border: 2px solid rgb(97, 47, 135);\n"
+"    border-radius: 8px;\n"
+"}\n"
+"QPushButton#choice3:hover {\n"
+"    background-color: rgb(122, 61, 167);\n"
+"}")
         self.choice3.setObjectName("choice3")
         self.player_info = QtWidgets.QLabel(QuestionPromptDialog)
         self.player_info.setGeometry(QtCore.QRect(110, 30, 351, 41))
-        self.player_info.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self.player_info.setObjectName("player_info")
         self.team_logo = QtWidgets.QLabel(QuestionPromptDialog)
         self.team_logo.setGeometry(QtCore.QRect(10, 30, 71, 41))
-        self.team_logo.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self.team_logo.setObjectName("team_logo")
         self.score_and_round = QtWidgets.QLabel(QuestionPromptDialog)
         self.score_and_round.setGeometry(QtCore.QRect(490, 30, 111, 41))
         self.score_and_round.setObjectName("score_and_round")
         self.timer = QtWidgets.QLabel(QuestionPromptDialog)
-        self.timer.setGeometry(QtCore.QRect(30, 340, 101, 41))
-        self.timer.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
+        self.timer.setGeometry(QtCore.QRect(30, 380, 101, 41))
         self.timer.setObjectName("timer")
 
         self.retranslateUi(QuestionPromptDialog)
@@ -56,7 +97,6 @@ class Ui_QuestionPromptDialog(object):
     def retranslateUi(self, QuestionPromptDialog):
         _translate = QtCore.QCoreApplication.translate
         QuestionPromptDialog.setWindowTitle(_translate("QuestionPromptDialog", "Question"))
-        self.question.setText(_translate("QuestionPromptDialog", "add question:"))
         self.choice1.setText(_translate("QuestionPromptDialog", "add choice 1 here"))
         self.choice2.setText(_translate("QuestionPromptDialog", "add choice 2 here"))
         self.choice3.setText(_translate("QuestionPromptDialog", "add choice 3 here"))
@@ -64,13 +104,3 @@ class Ui_QuestionPromptDialog(object):
         self.team_logo.setText(_translate("QuestionPromptDialog", "team logo"))
         self.score_and_round.setText(_translate("QuestionPromptDialog", "score and round"))
         self.timer.setText(_translate("QuestionPromptDialog", "add timer"))
-
-
-if __name__ == "__main__":
-    import sys
-    app = QtWidgets.QApplication(sys.argv)
-    QuestionPromptDialog = QtWidgets.QDialog()
-    ui = Ui_QuestionPromptDialog()
-    ui.setupUi(QuestionPromptDialog)
-    QuestionPromptDialog.show()
-    sys.exit(app.exec_())

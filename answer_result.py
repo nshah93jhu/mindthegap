@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Form implementation generated from reading ui file 'main_window.ui'
+# Form implementation generated from reading ui file 'answer_result.ui'
 #
 # Created by: PyQt5 UI code generator 5.15.9
 #
@@ -14,28 +14,48 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 class Ui_AnswerResultDialog(object):
     def setupUi(self, AnswerResultDialog):
         AnswerResultDialog.setObjectName("AnswerResultDialog")
-        AnswerResultDialog.resize(493, 341)
-        AnswerResultDialog.setStyleSheet("background-color: rgb(179, 215, 255);")
+        AnswerResultDialog.resize(720, 427)
+        AnswerResultDialog.setStyleSheet("QMainWindow, QWidget {\n"
+"    background-color: rgb(197, 217, 236);\n"
+"}\n"
+"")
         self.result = QtWidgets.QLabel(AnswerResultDialog)
-        self.result.setGeometry(QtCore.QRect(130, 90, 221, 121))
-        self.result.setStyleSheet("background-color: rgba(255, 255, 0, 100);")
-        self.result.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
+        self.result.setGeometry(QtCore.QRect(160, 90, 401, 211))
+        font = QtGui.QFont()
+        font.setFamily("Trebuchet MS")
+        font.setPointSize(16)
+        self.result.setFont(font)
+        self.result.setStyleSheet("  background-color: rgb(245, 205, 0);\n"
+"    color: rgb(18, 43, 102);\n"
+"    border: 2px solid rgb(214, 171, 0);")
+        self.result.setText("")
         self.result.setObjectName("result")
         self.score_and_round = QtWidgets.QLabel(AnswerResultDialog)
         self.score_and_round.setGeometry(QtCore.QRect(340, 30, 111, 31))
-        self.score_and_round.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self.score_and_round.setObjectName("score_and_round")
         self.team_logo = QtWidgets.QLabel(AnswerResultDialog)
         self.team_logo.setGeometry(QtCore.QRect(20, 30, 71, 31))
-        self.team_logo.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
         self.team_logo.setObjectName("team_logo")
         self.next_turn = QtWidgets.QPushButton(AnswerResultDialog)
-        self.next_turn.setGeometry(QtCore.QRect(180, 240, 121, 51))
+        self.next_turn.setGeometry(QtCore.QRect(270, 320, 201, 61))
+        font = QtGui.QFont()
+        font.setFamily("Trebuchet MS")
+        font.setPointSize(16)
+        self.next_turn.setFont(font)
+        self.next_turn.setStyleSheet("QPushButton {\n"
+"    background-color: rgb(50, 181, 100);\n"
+" border: 2px solid rgb(31, 140, 72);\n"
+"    border-radius: 8px;\n"
+"}\n"
+"\n"
+"QPushButton:hover {\n"
+"    background-color: rgb(40, 162, 88);\n"
+"}\n"
+"")
         self.next_turn.setObjectName("next_turn")
         self.header = QtWidgets.QLabel(AnswerResultDialog)
         self.header.setGeometry(QtCore.QRect(170, 30, 111, 31))
-        self.header.setLayoutDirection(QtCore.Qt.LayoutDirection.LeftToRight)
-        self.header.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
+        self.header.setLayoutDirection(QtCore.Qt.LeftToRight)
         self.header.setObjectName("header")
 
         self.retranslateUi(AnswerResultDialog)
@@ -44,19 +64,7 @@ class Ui_AnswerResultDialog(object):
     def retranslateUi(self, AnswerResultDialog):
         _translate = QtCore.QCoreApplication.translate
         AnswerResultDialog.setWindowTitle(_translate("AnswerResultDialog", "Answer Result"))
-        self.result.setText(_translate("AnswerResultDialog", "Correct or Incorrect +100 or -100"))
         self.score_and_round.setText(_translate("AnswerResultDialog", "score and round"))
         self.team_logo.setText(_translate("AnswerResultDialog", "Team logo"))
         self.next_turn.setText(_translate("AnswerResultDialog", "Next turn→"))
         self.header.setText(_translate("AnswerResultDialog", "Result"))
-
-
-if __name__ == "__main__":
-    import sys
-    app = QtWidgets.QApplication(sys.argv)
-    AnswerResultDialog = QtWidgets.QDialog()
-    ui = Ui_AnswerResultDialog()
-    ui.setupUi(AnswerResultDialog)
-    AnswerResultDialog.show()
-    sys.exit(app.exec_())
-

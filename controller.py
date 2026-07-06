@@ -1,6 +1,8 @@
 import random
 import sys
+import data_loading
 from PyQt5.QtWidgets import QApplication, QDialog
+from PyQt5.QtCore import Qt
 from main_window import Ui_Dialog
 from question_prompt import Ui_QuestionPromptDialog
 from answer_result import Ui_AnswerResultDialog
@@ -26,6 +28,9 @@ class Controller:
         self.main_ui.setupUi(self.main_game)
         self.question_ui.setupUi(self.question_prompt)
         self.answer_ui.setupUi(self.answer_result)
+
+        # Pull cateogories and questions from the database and update category buttons with the names
+        self.question_list = data_loading.pull_question_list("Harry Potter")
 
         # Connect buttons directly to controller methods
         self.main_ui.spin_button.clicked.connect(self.show_random_category)
@@ -77,12 +82,21 @@ class Controller:
     
     # This function shows the question prompt dialog and hides the main game window.
     def show_question_prompt(self):
+        self.question_ui.question.setWordWrap(True)
+        self.question_ui.question.setAlignment(Qt.AlignCenter)
+        self.question_ui.question.setText(self.question_list[0][1])
+        self.question_ui.choice1.setText(self.question_list[0][2])
+        self.question_ui.choice2.setText(self.question_list[0][3])
+        self.question_ui.choice3.setText(self.question_list[0][4])
         self.main_game.hide()
         self.question_prompt.show()
     
     # This function shows the answer result dialog and hides the question prompt dialog.
     def show_answer_result(self):
         self.question_prompt.hide()
+        self.answer_ui.result.setText(f"Display if answer was Correct or Incorrect. Update score: +100 or -100")
+        self.answer_ui.result.setWordWrap(True)
+        self.answer_ui.result.setAlignment(Qt.AlignCenter)
         self.answer_result.show()
 
     # This function randomly selects a question category
