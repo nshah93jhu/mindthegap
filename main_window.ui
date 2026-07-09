@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Dialog</class>
+ <widget class="QDialog" name="Dialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1268</width>
+    <height>427</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Main Window</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow, QWidget {
+    background-color: rgb(197, 217, 236);
+}
+
+/* Default all buttons to the mid-blue money style */
+QPushButton {
+   /* background-color:  rgb(56, 108, 186);*/
+	/*background-color: rgb(0, 133, 199);*/
+    /*color: rgb(255, 214, 74);*/
+	color: rgb(18, 43, 102);
+    border: 2px solid rgb(44, 102, 184);
+    border-radius: 8px;
+    font: 700 16pt &quot;Trebuchet MS&quot;;
+}
+
+/* Category row darker than money row */
+#category1, #category2, #category3, #category4, #category5, #category6 {
+    background-color: rgb(22, 66, 160);
+	color: rgb(197, 217, 236);
+    border-color: rgb(36, 86, 190);
+}
+
+/* Keep spin yellow */
+#spin_button {
+    background-color: rgb(245, 205, 0);
+    color: rgb(18, 43, 102);
+    border: 2px solid rgb(214, 171, 0);
+}
+
+QPushButton:hover {
+    background-color: rgb(79, 136, 214);
+}
+#category1:hover, #category2:hover, #category3:hover, #category4:hover, #category5:hover, #category6:hover {
+    background-color: rgb(31, 78, 176);
+}</string>
+  </property>
+  <widget class="QPushButton" name="spin_button">
+   <property name="geometry">
+    <rect>
+     <x>70</x>
+     <y>320</y>
+     <width>141</width>
+     <height>51</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <family>Trebuchet MS</family>
+     <pointsize>16</pointsize>
+     <weight>87</weight>
+     <italic>false</italic>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="text">
+    <string>Spin</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="spin_label">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>190</y>
+     <width>181</width>
+     <height>51</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <pointsize>20</pointsize>
+    </font>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+   <property name="alignment">
+    <set>Qt::AlignCenter</set>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="category1">
+   <property name="geometry">
+    <rect>
+     <x>280</x>
+     <y>60</y>
+     <width>150</width>
+     <height>60</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Category 1</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c1_200_button">
+   <property name="geometry">
+    <rect>
+     <x>280</x>
+     <y>130</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$200</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c1_400_button">
+   <property name="geometry">
+    <rect>
+     <x>280</x>
+     <y>180</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$400</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c1_600_button">
+   <property name="geometry">
+    <rect>
+     <x>280</x>
+     <y>230</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$600</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c1_800_button">
+   <property name="geometry">
+    <rect>
+     <x>280</x>
+     <y>280</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$800</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c1_1000_button">
+   <property name="geometry">
+    <rect>
+     <x>280</x>
+     <y>330</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$1000</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="category2">
+   <property name="geometry">
+    <rect>
+     <x>440</x>
+     <y>60</y>
+     <width>150</width>
+     <height>60</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Category 2</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="category3">
+   <property name="geometry">
+    <rect>
+     <x>600</x>
+     <y>60</y>
+     <width>150</width>
+     <height>60</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Category 3</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="category4">
+   <property name="geometry">
+    <rect>
+     <x>760</x>
+     <y>60</y>
+     <width>150</width>
+     <height>60</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Category 4</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="category5">
+   <property name="geometry">
+    <rect>
+     <x>920</x>
+     <y>60</y>
+     <width>150</width>
+     <height>60</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Category 5</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="category6">
+   <property name="geometry">
+    <rect>
+     <x>1080</x>
+     <y>60</y>
+     <width>150</width>
+     <height>60</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Category 6</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c2_200_button">
+   <property name="geometry">
+    <rect>
+     <x>440</x>
+     <y>130</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$200</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c3_200_button">
+   <property name="geometry">
+    <rect>
+     <x>600</x>
+     <y>130</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$200</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c4_200_button">
+   <property name="geometry">
+    <rect>
+     <x>760</x>
+     <y>130</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$200</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c5_200_button">
+   <property name="geometry">
+    <rect>
+     <x>920</x>
+     <y>130</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$200</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c6_200_button">
+   <property name="geometry">
+    <rect>
+     <x>1080</x>
+     <y>130</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$200</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c2_400_button">
+   <property name="geometry">
+    <rect>
+     <x>440</x>
+     <y>180</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$400</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c3_400_button">
+   <property name="geometry">
+    <rect>
+     <x>600</x>
+     <y>180</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$400</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c4_400_button">
+   <property name="geometry">
+    <rect>
+     <x>760</x>
+     <y>180</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$400</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c5_400_button">
+   <property name="geometry">
+    <rect>
+     <x>920</x>
+     <y>180</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$400</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c6_400_button">
+   <property name="geometry">
+    <rect>
+     <x>1080</x>
+     <y>180</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$400</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c2_600_button">
+   <property name="geometry">
+    <rect>
+     <x>440</x>
+     <y>230</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$600</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c3_600_button">
+   <property name="geometry">
+    <rect>
+     <x>600</x>
+     <y>230</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$600</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c2_800_button">
+   <property name="geometry">
+    <rect>
+     <x>440</x>
+     <y>280</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$800</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c2_1000_button">
+   <property name="geometry">
+    <rect>
+     <x>440</x>
+     <y>330</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$1000</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c4_600_button">
+   <property name="geometry">
+    <rect>
+     <x>760</x>
+     <y>230</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$600</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c5_600_button">
+   <property name="geometry">
+    <rect>
+     <x>920</x>
+     <y>230</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$600</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c6_600_button">
+   <property name="geometry">
+    <rect>
+     <x>1080</x>
+     <y>230</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$600</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c3_800_button">
+   <property name="geometry">
+    <rect>
+     <x>600</x>
+     <y>280</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$800</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c4_800_button">
+   <property name="geometry">
+    <rect>
+     <x>760</x>
+     <y>280</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$800</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c5_800_button">
+   <property name="geometry">
+    <rect>
+     <x>920</x>
+     <y>280</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$800</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c6_800_button">
+   <property name="geometry">
+    <rect>
+     <x>1080</x>
+     <y>280</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$800</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c3_1000_button">
+   <property name="geometry">
+    <rect>
+     <x>600</x>
+     <y>330</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$1000</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c4_1000_button">
+   <property name="geometry">
+    <rect>
+     <x>760</x>
+     <y>330</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$1000</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c5_1000_button">
+   <property name="geometry">
+    <rect>
+     <x>920</x>
+     <y>330</y>
+     <width>150</width>
+     <height>40</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$1000</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="c6_1000_button">
+   <property name="geometry">
+    <rect>
+     <x>1080</x>
+     <y>330</y>
+     <width>151</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>$1000</string>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
