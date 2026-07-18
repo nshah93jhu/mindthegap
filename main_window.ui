@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>1268</width>
-    <height>427</height>
+    <width>1520</width>
+    <height>550</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -50,11 +50,21 @@ QPushButton:hover {
     background-color: rgb(31, 78, 176);
 }</string>
   </property>
+  <widget class="WheelWidget" name="wheel_widget">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>25</y>
+     <width>440</width>
+     <height>440</height>
+    </rect>
+   </property>
+  </widget>
   <widget class="QPushButton" name="spin_button">
    <property name="geometry">
     <rect>
-     <x>70</x>
-     <y>320</y>
+     <x>159</x>
+     <y>490</y>
      <width>141</width>
      <height>51</height>
     </rect>
@@ -72,34 +82,13 @@ QPushButton:hover {
     <string>Spin</string>
    </property>
   </widget>
-  <widget class="QLabel" name="spin_label">
-   <property name="geometry">
-    <rect>
-     <x>50</x>
-     <y>190</y>
-     <width>181</width>
-     <height>51</height>
-    </rect>
-   </property>
-   <property name="font">
-    <font>
-     <pointsize>20</pointsize>
-    </font>
-   </property>
-   <property name="text">
-    <string/>
-   </property>
-   <property name="alignment">
-    <set>Qt::AlignCenter</set>
-   </property>
-  </widget>
   <widget class="QPushButton" name="category1">
    <property name="geometry">
     <rect>
-     <x>280</x>
-     <y>60</y>
-     <width>150</width>
-     <height>60</height>
+     <x>460</x>
+     <y>78</y>
+     <width>165</width>
+     <height>75</height>
     </rect>
    </property>
    <property name="text">
@@ -109,10 +98,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c1_200_button">
    <property name="geometry">
     <rect>
-     <x>280</x>
-     <y>130</y>
-     <width>150</width>
-     <height>40</height>
+     <x>460</x>
+     <y>165</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -122,10 +111,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c1_400_button">
    <property name="geometry">
     <rect>
-     <x>280</x>
-     <y>180</y>
-     <width>150</width>
-     <height>40</height>
+     <x>460</x>
+     <y>230</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -135,10 +124,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c1_600_button">
    <property name="geometry">
     <rect>
-     <x>280</x>
-     <y>230</y>
-     <width>150</width>
-     <height>40</height>
+     <x>460</x>
+     <y>295</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -148,10 +137,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c1_800_button">
    <property name="geometry">
     <rect>
-     <x>280</x>
-     <y>280</y>
-     <width>150</width>
-     <height>40</height>
+     <x>460</x>
+     <y>360</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -161,10 +150,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c1_1000_button">
    <property name="geometry">
     <rect>
-     <x>280</x>
-     <y>330</y>
-     <width>150</width>
-     <height>40</height>
+     <x>460</x>
+     <y>425</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -174,10 +163,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="category2">
    <property name="geometry">
     <rect>
-     <x>440</x>
-     <y>60</y>
-     <width>150</width>
-     <height>60</height>
+     <x>635</x>
+     <y>78</y>
+     <width>165</width>
+     <height>75</height>
     </rect>
    </property>
    <property name="text">
@@ -187,10 +176,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="category3">
    <property name="geometry">
     <rect>
-     <x>600</x>
-     <y>60</y>
-     <width>150</width>
-     <height>60</height>
+     <x>810</x>
+     <y>78</y>
+     <width>165</width>
+     <height>75</height>
     </rect>
    </property>
    <property name="text">
@@ -200,10 +189,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="category4">
    <property name="geometry">
     <rect>
-     <x>760</x>
-     <y>60</y>
-     <width>150</width>
-     <height>60</height>
+     <x>985</x>
+     <y>78</y>
+     <width>165</width>
+     <height>75</height>
     </rect>
    </property>
    <property name="text">
@@ -213,10 +202,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="category5">
    <property name="geometry">
     <rect>
-     <x>920</x>
-     <y>60</y>
-     <width>150</width>
-     <height>60</height>
+     <x>1160</x>
+     <y>78</y>
+     <width>165</width>
+     <height>75</height>
     </rect>
    </property>
    <property name="text">
@@ -226,10 +215,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="category6">
    <property name="geometry">
     <rect>
-     <x>1080</x>
-     <y>60</y>
-     <width>150</width>
-     <height>60</height>
+     <x>1335</x>
+     <y>78</y>
+     <width>165</width>
+     <height>75</height>
     </rect>
    </property>
    <property name="text">
@@ -239,10 +228,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c2_200_button">
    <property name="geometry">
     <rect>
-     <x>440</x>
-     <y>130</y>
-     <width>150</width>
-     <height>40</height>
+     <x>635</x>
+     <y>165</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -252,10 +241,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c3_200_button">
    <property name="geometry">
     <rect>
-     <x>600</x>
-     <y>130</y>
-     <width>150</width>
-     <height>40</height>
+     <x>810</x>
+     <y>165</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -265,10 +254,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c4_200_button">
    <property name="geometry">
     <rect>
-     <x>760</x>
-     <y>130</y>
-     <width>150</width>
-     <height>40</height>
+     <x>985</x>
+     <y>165</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -278,10 +267,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c5_200_button">
    <property name="geometry">
     <rect>
-     <x>920</x>
-     <y>130</y>
-     <width>150</width>
-     <height>40</height>
+     <x>1160</x>
+     <y>165</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -291,10 +280,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c6_200_button">
    <property name="geometry">
     <rect>
-     <x>1080</x>
-     <y>130</y>
-     <width>150</width>
-     <height>40</height>
+     <x>1335</x>
+     <y>165</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -304,10 +293,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c2_400_button">
    <property name="geometry">
     <rect>
-     <x>440</x>
-     <y>180</y>
-     <width>150</width>
-     <height>40</height>
+     <x>635</x>
+     <y>230</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -317,10 +306,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c3_400_button">
    <property name="geometry">
     <rect>
-     <x>600</x>
-     <y>180</y>
-     <width>150</width>
-     <height>40</height>
+     <x>810</x>
+     <y>230</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -330,10 +319,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c4_400_button">
    <property name="geometry">
     <rect>
-     <x>760</x>
-     <y>180</y>
-     <width>150</width>
-     <height>40</height>
+     <x>985</x>
+     <y>230</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -343,10 +332,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c5_400_button">
    <property name="geometry">
     <rect>
-     <x>920</x>
-     <y>180</y>
-     <width>150</width>
-     <height>40</height>
+     <x>1160</x>
+     <y>230</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -356,10 +345,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c6_400_button">
    <property name="geometry">
     <rect>
-     <x>1080</x>
-     <y>180</y>
-     <width>150</width>
-     <height>40</height>
+     <x>1335</x>
+     <y>230</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -369,10 +358,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c2_600_button">
    <property name="geometry">
     <rect>
-     <x>440</x>
-     <y>230</y>
-     <width>150</width>
-     <height>40</height>
+     <x>635</x>
+     <y>295</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -382,10 +371,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c3_600_button">
    <property name="geometry">
     <rect>
-     <x>600</x>
-     <y>230</y>
-     <width>150</width>
-     <height>40</height>
+     <x>810</x>
+     <y>295</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -395,10 +384,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c2_800_button">
    <property name="geometry">
     <rect>
-     <x>440</x>
-     <y>280</y>
-     <width>150</width>
-     <height>40</height>
+     <x>635</x>
+     <y>360</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -408,10 +397,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c2_1000_button">
    <property name="geometry">
     <rect>
-     <x>440</x>
-     <y>330</y>
-     <width>150</width>
-     <height>40</height>
+     <x>635</x>
+     <y>425</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -421,10 +410,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c4_600_button">
    <property name="geometry">
     <rect>
-     <x>760</x>
-     <y>230</y>
-     <width>150</width>
-     <height>40</height>
+     <x>985</x>
+     <y>295</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -434,10 +423,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c5_600_button">
    <property name="geometry">
     <rect>
-     <x>920</x>
-     <y>230</y>
-     <width>150</width>
-     <height>40</height>
+     <x>1160</x>
+     <y>295</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -447,10 +436,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c6_600_button">
    <property name="geometry">
     <rect>
-     <x>1080</x>
-     <y>230</y>
-     <width>150</width>
-     <height>40</height>
+     <x>1335</x>
+     <y>295</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -460,10 +449,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c3_800_button">
    <property name="geometry">
     <rect>
-     <x>600</x>
-     <y>280</y>
-     <width>150</width>
-     <height>40</height>
+     <x>810</x>
+     <y>360</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -473,10 +462,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c4_800_button">
    <property name="geometry">
     <rect>
-     <x>760</x>
-     <y>280</y>
-     <width>150</width>
-     <height>40</height>
+     <x>985</x>
+     <y>360</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -486,10 +475,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c5_800_button">
    <property name="geometry">
     <rect>
-     <x>920</x>
-     <y>280</y>
-     <width>150</width>
-     <height>40</height>
+     <x>1160</x>
+     <y>360</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -499,10 +488,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c6_800_button">
    <property name="geometry">
     <rect>
-     <x>1080</x>
-     <y>280</y>
-     <width>150</width>
-     <height>40</height>
+     <x>1335</x>
+     <y>360</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -512,10 +501,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c3_1000_button">
    <property name="geometry">
     <rect>
-     <x>600</x>
-     <y>330</y>
-     <width>150</width>
-     <height>40</height>
+     <x>810</x>
+     <y>425</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -525,10 +514,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c4_1000_button">
    <property name="geometry">
     <rect>
-     <x>760</x>
-     <y>330</y>
-     <width>150</width>
-     <height>40</height>
+     <x>985</x>
+     <y>425</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -538,10 +527,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c5_1000_button">
    <property name="geometry">
     <rect>
-     <x>920</x>
-     <y>330</y>
-     <width>150</width>
-     <height>40</height>
+     <x>1160</x>
+     <y>425</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -551,10 +540,10 @@ QPushButton:hover {
   <widget class="QPushButton" name="c6_1000_button">
    <property name="geometry">
     <rect>
-     <x>1080</x>
-     <y>330</y>
-     <width>151</width>
-     <height>41</height>
+     <x>1335</x>
+     <y>425</y>
+     <width>165</width>
+     <height>52</height>
     </rect>
    </property>
    <property name="text">
@@ -562,6 +551,13 @@ QPushButton:hover {
    </property>
   </widget>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>WheelWidget</class>
+   <extends>QWidget</extends>
+   <header>wheel_widget</header>
+  </customwidget>
+ </customwidgets>
  <resources/>
  <connections/>
 </ui>

@@ -77,7 +77,6 @@ class Controller:
     def show_main_game(self):
         self.answer_result.hide()
         self.question_prompt.hide()
-        self.main_ui.spin_label.setText(f"")
         self.main_game.show()
     
     # This function shows the question prompt dialog and hides the main game window.
@@ -103,4 +102,3 @@ class Controller:
     def show_random_category(self):
         wheel_sectors = ["Category 1", "Category 2", "Category 3", "Category 4", "Category 5", "Category 6"]
         category = random.choice(wheel_sectors)
-        self.main_ui.spin_label.setText(f"{category}")
