@@ -1,6 +1,6 @@
 class Question:
-    def __init__(self, question_id, question_text, correct_answer_text, incorrect_answer_1, 
-                 incorrect_answer_2, base_score_value, multiplier, fandom_id, category_id):
+    def __init__(self, question_id: int, question_text: str, correct_answer_text: str, incorrect_answer_1: str,
+                 incorrect_answer_2: str, base_score_value: int, multiplier: int, fandom_id: int, category_id: int):
         self.__question_id = question_id
         self.__question_text = question_text
         self.__correct_answer_text = correct_answer_text
@@ -11,3 +11,16 @@ class Question:
         self.__fandom_id = fandom_id
         self.__category_id = category_id
         self.__used = False
+
+    def is_used(self) -> bool:
+        return self.__used
+
+    def mark_used(self):
+        self.__used = True
+
+    def get_score_value(self) -> int:
+        return self.__base_score_value * self.__multiplier
+
+    def get_correct_answer_text(self) -> str:
+        return self.__correct_answer_text
+    
