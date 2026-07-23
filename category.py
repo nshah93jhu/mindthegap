@@ -1,3 +1,5 @@
+from question import Question
+
 class Category:
     def __init__(self, category_id: int, fandom_id: int, name: str, questions: list):
         self.__category_id = category_id

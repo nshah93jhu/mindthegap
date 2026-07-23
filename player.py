@@ -4,12 +4,8 @@ class Player:
         self.__score = 0    
         self.__token = 0
 
-    def update_score(self, response: 'PlayerResponse', round_id: int):
-        value = response.question.get_value(round_id)
-        if response.is_scored():
-            self.__score += value
-        else:
-            self.__score -= value
+    def update_score(self, integer: int):
+        self.__score += integer
 
     def update_token(self, integer: int):
         self.__token += integer
@@ -22,3 +18,6 @@ class Player:
 
     def declare_bankruptcy(self):
         self.__score = 0
+
+    def get_name(self) -> str:
+        return self.__name

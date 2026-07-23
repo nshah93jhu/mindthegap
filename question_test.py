@@ -2,6 +2,14 @@ import unittest
 from question import Question
 
 
+class MockTimer:
+    def __init__(self, expired=False):
+        self.expired = expired
+
+    def is_expired(self):
+        return self.expired
+
+
 class TestQuestion(unittest.TestCase):
 
     def setUp(self):
@@ -29,6 +37,56 @@ class TestQuestion(unittest.TestCase):
 
     def test_get_correct_answer_text_returns_correct_answer(self):
         self.assertEqual(self.question.get_correct_answer_text(), "Paris")
+
+    def test_initial_response_is_none(self):
+        self.assertIsNone(self.question.get_response())
+
+    def test_set_response_stores_response(self):
+        self.question.set_response("Paris")
+        self.assertEqual(self.question.get_response(), "Paris")
+
+    def test_set_response_can_change_existing_response(self):
+        self.question.set_response("London")
+        self.assertEqual(self.question.get_response(), "London")
+
+        self.question.set_response("Paris")
+        self.assertEqual(self.question.get_response(), "Paris")
+
+    def test_is_scored_without_timer_initially_returns_false(self):
+        self.assertFalse(self.question.is_scored())
+
+    def test_is_scored_with_timer_returns_true_when_response_correct_and_timer_not_expired(self):
+        timer = MockTimer(expired=False)
+
+        self.question.set_response("Paris")
+
+        self.assertTrue(self.question.is_scored(timer))
+
+    def test_is_scored_with_timer_returns_false_when_response_correct_but_timer_expired(self):
+        timer = MockTimer(expired=True)
+
+        self.question.set_response("Paris")
+
+        self.assertFalse(self.question.is_scored(timer))
+
+    def test_is_scored_with_timer_returns_false_when_response_incorrect_and_timer_not_expired(self):
+        timer = MockTimer(expired=False)
+
+        self.question.set_response("London")
+
+        self.assertFalse(self.question.is_scored(timer))
+
+    def test_is_scored_with_timer_returns_false_when_response_incorrect_and_timer_expired(self):
+        timer = MockTimer(expired=True)
+
+        self.question.set_response("London")
+
+        self.assertFalse(self.question.is_scored(timer))
+
+    def test_is_scored_with_timer_returns_false_when_no_response_set(self):
+        timer = MockTimer(expired=False)
+
+        self.assertFalse(self.question.is_scored(timer))
 
     def test_get_score_value_with_multiplier_one(self):
         question = Question(

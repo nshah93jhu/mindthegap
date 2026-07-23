@@ -2,85 +2,68 @@ import unittest
 from player import Player
 
 
-class MockQuestion:
-    def __init__(self, value):
-        self.value = value
-
-    def get_value(self, round_id):
-        return self.value * round_id
-
-
-class MockResponse:
-    def __init__(self, question_value, scored):
-        self.question = MockQuestion(question_value)
-        self.scored = scored
-
-    def is_scored(self):
-        return self.scored
-
-
 class TestPlayer(unittest.TestCase):
 
+    def setUp(self):
+        self.player = Player("Alice")
+
     def test_player_initial_score_is_zero(self):
-        player = Player("Alice")
-        self.assertEqual(player.get_score(), 0)
+        self.assertEqual(self.player.get_score(), 0)
 
     def test_player_initial_token_is_zero(self):
-        player = Player("Alice")
-        self.assertEqual(player.get_token(), 0)
+        self.assertEqual(self.player.get_token(), 0)
 
-    def test_update_score_correct_response(self):
-        player = Player("Alice")
-        response = MockResponse(question_value=100, scored=True)
+    def test_get_name_returns_player_name(self):
+        self.assertEqual(self.player.get_name(), "Alice")
 
-        player.update_score(response, round_id=1)
+    def test_update_score_positive_value(self):
+        self.player.update_score(100)
+        self.assertEqual(self.player.get_score(), 100)
 
-        self.assertEqual(player.get_score(), 100)
-
-    def test_update_score_incorrect_response(self):
-        player = Player("Alice")
-        response = MockResponse(question_value=100, scored=False)
-
-        player.update_score(response, round_id=1)
-
-        self.assertEqual(player.get_score(), -100)
+    def test_update_score_negative_value(self):
+        self.player.update_score(-50)
+        self.assertEqual(self.player.get_score(), -50)
 
     def test_update_score_multiple_times(self):
-        player = Player("Alice")
+        self.player.update_score(100)
+        self.player.update_score(200)
+        self.player.update_score(-50)
 
-        correct_response = MockResponse(question_value=200, scored=True)
-        incorrect_response = MockResponse(question_value=50, scored=False)
-
-        player.update_score(correct_response, round_id=1)
-        player.update_score(incorrect_response, round_id=1)
-
-        self.assertEqual(player.get_score(), 150)
+        self.assertEqual(self.player.get_score(), 250)
 
     def test_update_token_positive_value(self):
-        player = Player("Alice")
-
-        player.update_token(1)
-
-        self.assertEqual(player.get_token(), 1)
+        self.player.update_token(3)
+        self.assertEqual(self.player.get_token(), 3)
 
     def test_update_token_negative_value(self):
-        player = Player("Alice")
+        self.player.update_token(5)
+        self.player.update_token(-2)
 
-        player.update_token(-1)
-        player.update_token(-1)
+        self.assertEqual(self.player.get_token(), 3)
 
-        self.assertEqual(player.get_token(), -2)
+    def test_update_token_multiple_times(self):
+        self.player.update_token(1)
+        self.player.update_token(2)
+        self.player.update_token(3)
 
-    def test_declare_bankruptcy(self):
-        player = Player("Alice")
-        response = MockResponse(question_value=500, scored=True)
+        self.assertEqual(self.player.get_token(), 6)
 
-        player.update_score(response, round_id=2)
-        self.assertEqual(player.get_score(), 1000)
+    def test_declare_bankruptcy_resets_score_to_zero(self):
+        self.player.update_score(500)
+        self.assertEqual(self.player.get_score(), 500)
 
-        player.declare_bankruptcy()
+        self.player.declare_bankruptcy()
 
-        self.assertEqual(player.get_score(), 0)
+        self.assertEqual(self.player.get_score(), 0)
+
+    def test_declare_bankruptcy_does_not_reset_tokens(self):
+        self.player.update_score(500)
+        self.player.update_token(4)
+
+        self.player.declare_bankruptcy()
+
+        self.assertEqual(self.player.get_score(), 0)
+        self.assertEqual(self.player.get_token(), 4)
 
 
 if __name__ == "__main__":
