@@ -38,3 +38,10 @@ class Question:
             return self.__scored
         else:
             return (self.__response == self.__correct_answer_text and not timer.is_expired())
+
+    def get_question_id(self) -> int:
+        return self.__question_id
+
+    def get_category_id(self) -> int:
+        return self.__category_id
+    

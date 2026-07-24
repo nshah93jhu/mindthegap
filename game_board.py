@@ -5,7 +5,7 @@ from question import Question
 class GameBoard:
     def __init__(self):
         self.__active_category = None
-        self.__categories = None
+        self.__categories = []
 
     def set_active_category(self, category: 'Category'):
         self.__active_category = category
@@ -16,8 +16,13 @@ class GameBoard:
     def is_category_complete(self, category: 'Category') -> bool:
         return self.__active_category.is_category_complete()
 
-    def initialize_categories(self, categories: list):
-        self.__categories = categories
+    # add a category to the game board, checking for 2 errors
+    def add_category(self, category: Category):
+        if len(self.__categories) == 6:
+            raise ValueError("Cannot add more than 6 categories to the game board.")
+        if category.get_category_id() in [cat.get_category_id() for cat in self.__categories]:
+            raise ValueError("Category with this ID already exists on the game board.")
+        self.__categories.append(category)
 
     def mark_question_used(self, question: 'Question'):
         question.mark_used()

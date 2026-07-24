@@ -52,7 +52,7 @@ class TestQuestion(unittest.TestCase):
         self.question.set_response("Paris")
         self.assertEqual(self.question.get_response(), "Paris")
 
-    def test_is_scored_without_timer_initially_returns_false(self):
+    def test_is_scored_without_timer_initially_false(self):
         self.assertFalse(self.question.is_scored())
 
     def test_is_scored_with_timer_returns_true_when_response_correct_and_timer_not_expired(self):
@@ -87,6 +87,12 @@ class TestQuestion(unittest.TestCase):
         timer = MockTimer(expired=False)
 
         self.assertFalse(self.question.is_scored(timer))
+
+    def test_get_question_id_returns_question_id(self):
+        self.assertEqual(self.question.get_question_id(), 1)
+
+    def test_get_category_id_returns_category_id(self):
+        self.assertEqual(self.question.get_category_id(), 5)
 
     def test_get_score_value_with_multiplier_one(self):
         question = Question(
