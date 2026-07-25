@@ -1,5 +1,6 @@
 from enum import Enum, auto
 
+
 class SectorType(Enum):
     LOSE_TURN = auto()
     FREE_SPIN = auto()
