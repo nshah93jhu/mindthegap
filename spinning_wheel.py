@@ -3,7 +3,6 @@ from random import random
 import game_state
 import sector_type
 import wheel_sector
-import category_test
 
 
 # import category
