@@ -44,4 +44,13 @@ class Question:
 
     def get_category_id(self) -> int:
         return self.__category_id
+
+    def get_question_text(self) -> str:
+        return self.__question_text
+
+    def get_incorrect_answer_1(self) -> str:
+        return self.__incorrect_answer_1
+
+    def get_incorrect_answer_2(self) -> str:
+        return self.__incorrect_answer_2
     

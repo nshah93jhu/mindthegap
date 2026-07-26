@@ -1,6 +1,5 @@
 import random
 import sys
-import data_loading
 from PyQt5.QtWidgets import QApplication, QDialog
 from PyQt5.QtCore import Qt
 from end_window import Ui_EndWindow
@@ -12,6 +11,12 @@ from session import Session
 from database_manager import DatabaseManager
 from player import Player
 
+from database_manager import DatabaseManager
+from game_board import GameBoard
+from category import Category
+from question import Question
+from session import Session
+from player import Player 
 
 # This class is responsible for managing the flow of the game.
 class Controller:
@@ -20,11 +25,18 @@ class Controller:
     # each dialog and connects the buttons to the appropriate methods for
     # showing and hiding the dialogs.
     def __init__(self):
+        # Setup Class Connections
+        self.db_manager = DatabaseManager(fandom_id=1)
+        self.db_manager.connect_database()
+        self.fandom = "Harry Potter"
+
+        self.game_board = GameBoard()
+
         # Create actual dialog windows
         self.main_game = QDialog()
         self.question_prompt = QDialog()
         self.answer_result = QDialog()
-        self.start_game = QDialog()
+        self.start_game_dialog = QDialog()
         self.end_game = QDialog()
 
         # Create UI objects
@@ -38,47 +50,14 @@ class Controller:
         self.main_ui.setupUi(self.main_game)
         self.question_ui.setupUi(self.question_prompt)
         self.answer_ui.setupUi(self.answer_result)
-        self.start_game_ui.setupUi(self.start_game)
+        self.start_game_ui.setupUi(self.start_game_dialog)
         self.end_game_ui.setupUi(self.end_game)
-
-        # Pull cateogories and questions from the database and update category buttons with the names
-        self.question_list = data_loading.pull_question_list("Harry Potter")
 
         # Connect buttons directly to controller methods
         self.main_ui.spin_button.clicked.connect(self.show_random_category)
 
-        # Individual question category buttons connected to show_question_prompt method
-        self.main_ui.c1_200_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c2_200_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c3_200_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c4_200_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c5_200_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c6_200_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c1_400_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c2_400_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c3_400_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c4_400_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c5_400_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c6_400_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c1_600_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c2_600_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c3_600_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c4_600_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c5_600_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c6_600_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c1_800_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c2_800_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c3_800_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c4_800_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c5_800_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c6_800_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c1_1000_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c2_1000_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c3_1000_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c4_1000_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c5_1000_button.clicked.connect(self.show_question_prompt)
-        self.main_ui.c6_1000_button.clicked.connect(self.show_question_prompt)
-
+        # Connect Answer choice buttons to controller methods
+        # TODO: Add logic for if button clicked aligns with correct answer
         self.question_ui.choice1.clicked.connect(self.show_answer_result)
         self.question_ui.choice2.clicked.connect(self.show_answer_result)
         self.question_ui.choice3.clicked.connect(self.show_answer_result)
@@ -87,7 +66,6 @@ class Controller:
 
         # set up session and database
         self.session = None
-        self.database_manager = None
 
     # This function shows the main game window and hides the question prompt and answer result dialogs.
     def show_main_game(self):
@@ -95,14 +73,22 @@ class Controller:
         self.question_prompt.hide()
         self.main_game.show()
 
+
+    def populate_categories_ui(self, categories):
+        for num in range(1, 7):
+            button = getattr(self.main_ui, f"category{num}")
+            button.setText(categories[num - 1][1])
+    
     # This function shows the question prompt dialog and hides the main game window.
-    def show_question_prompt(self):
+    def show_question_prompt(self, category_id, score):
+        question = self.session.get_active_game_board().get_question(category_id, score)
+
         self.question_ui.question.setWordWrap(True)
         self.question_ui.question.setAlignment(Qt.AlignCenter)
-        self.question_ui.question.setText(self.question_list[0][1])
-        self.question_ui.choice1.setText(self.question_list[0][2])
-        self.question_ui.choice2.setText(self.question_list[0][3])
-        self.question_ui.choice3.setText(self.question_list[0][4])
+        self.question_ui.question.setText(question.get_question_text())
+        self.question_ui.choice1.setText(question.get_correct_answer_text())
+        self.question_ui.choice2.setText(question.get_incorrect_answer_1())
+        self.question_ui.choice3.setText(question.get_incorrect_answer_2())
         self.main_game.hide()
         self.question_prompt.show()
 
@@ -157,3 +143,38 @@ class Controller:
         self.end_game_ui.winner_label.setText(self.print_winner())
         self.end_game_ui.ranking_label.setText(self.print_rankings())
         self.end_game.show()
+
+    
+    def start_game(self):
+        players = []
+        player1 = Player("Emily")         
+        players.append(player1)              
+
+        self.session = Session(fandom_id=1, players=players)
+        self.db_manager.connect_database()
+
+        # Pull categories and questions from the database and update category buttons with the names
+        if self.db_manager.connection_status:
+            categories1 = self.db_manager.get_categories()
+            self.session.populate_questions(self.db_manager, categories=categories1, fandom_id=1, round=1)
+
+            categories2 = self.db_manager.get_categories()
+            self.session.populate_questions(self.db_manager, categories=categories2, fandom_id=1, round=2)
+
+            self.db_manager.disconnect_database()
+            self.populate_categories_ui(categories1)
+        else:
+            local_questions = self.db_manager.pull_local_question_list(target_fandom="Harry Potter")
+            self.session.populate_questions_local(local_questions, fandom_id=1)
+            local_categories = [(cat_id, name) for cat_id, name in enumerate(
+                dict.fromkeys(q[0] for q in local_questions), start=1)]
+            self.populate_categories_ui(local_categories)
+
+        # Individual question category buttons connected to show_question_prompt method
+        for score in [200, 400, 600, 800, 1000]:
+            for category in range(1, 7):
+                button = getattr(self.main_ui, f"c{category}_{score}_button")
+                button.clicked.connect(lambda checked, c=category, s=score: self.show_question_prompt(c, s))
+
+        self.show_main_game()
+       

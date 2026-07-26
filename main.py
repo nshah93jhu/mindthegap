@@ -10,7 +10,7 @@ def main():
     
     # Initialize the controller to hold everything in memory
     controller = Controller()
-    controller.main_game.show()
+    controller.start_game()
     
     sys.exit(app.exec_())
 
