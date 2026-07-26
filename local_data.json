@@ -1,0 +1,3376 @@
+{
+  "fandoms": [
+    {
+      "fandom_id": 1,
+      "fandom": "Harry Potter"
+    },
+    {
+      "fandom_id": 2,
+      "fandom": "Star Wars"
+    }
+  ],
+  "categories": [
+    {
+      "category_id": 1,
+      "fandom_id": 1,
+      "name": "Spells"
+    },
+    {
+      "category_id": 2,
+      "fandom_id": 1,
+      "name": "Students"
+    },
+    {
+      "category_id": 3,
+      "fandom_id": 1,
+      "name": "Potions"
+    },
+    {
+      "category_id": 4,
+      "fandom_id": 1,
+      "name": "Villians"
+    },
+    {
+      "category_id": 5,
+      "fandom_id": 1,
+      "name": "Quidditch"
+    },
+    {
+      "category_id": 6,
+      "fandom_id": 1,
+      "name": "Teachers"
+    },
+    {
+      "category_id": 7,
+      "fandom_id": 1,
+      "name": "Magical Creatures"
+    },
+    {
+      "category_id": 8,
+      "fandom_id": 1,
+      "name": "Horcruxes"
+    },
+    {
+      "category_id": 9,
+      "fandom_id": 1,
+      "name": "Hogwarts Houses"
+    },
+    {
+      "category_id": 10,
+      "fandom_id": 1,
+      "name": "Weasley Family"
+    },
+    {
+      "category_id": 11,
+      "fandom_id": 1,
+      "name": "Ministry of Magic"
+    },
+    {
+      "category_id": 12,
+      "fandom_id": 1,
+      "name": "Magical Objects"
+    },
+    {
+      "category_id": 13,
+      "fandom_id": 2,
+      "name": "Jedi Order"
+    },
+    {
+      "category_id": 14,
+      "fandom_id": 2,
+      "name": "Sith"
+    },
+    {
+      "category_id": 15,
+      "fandom_id": 2,
+      "name": "Iconic Characters"
+    },
+    {
+      "category_id": 16,
+      "fandom_id": 2,
+      "name": "Planets and Locations"
+    },
+    {
+      "category_id": 17,
+      "fandom_id": 2,
+      "name": "Starships and Vehicles"
+    },
+    {
+      "category_id": 18,
+      "fandom_id": 2,
+      "name": "Weapons and Lightsabers"
+    },
+    {
+      "category_id": 19,
+      "fandom_id": 2,
+      "name": "The Force"
+    },
+    {
+      "category_id": 20,
+      "fandom_id": 2,
+      "name": "The Clone Wars"
+    },
+    {
+      "category_id": 21,
+      "fandom_id": 2,
+      "name": "Galactic Empire"
+    },
+    {
+      "category_id": 22,
+      "fandom_id": 2,
+      "name": "Rebel Alliance"
+    },
+    {
+      "category_id": 23,
+      "fandom_id": 2,
+      "name": "Mandalorians"
+    },
+    {
+      "category_id": 24,
+      "fandom_id": 2,
+      "name": "Droids"
+    }
+  ],
+  "questions": [
+    {
+      "question_id": 1,
+      "category_id": 1,
+      "question_text": "What is the incantation for the Levitation Charm?",
+      "answer_text": "Wingardium Leviosa",
+      "incorrect_answer_1": "Avada Kedavra",
+      "incorrect_answer_2": "Accio",
+      "score_value": 200
+    },
+    {
+      "question_id": 2,
+      "category_id": 1,
+      "question_text": "Which Unforgivable Curse is the Killing Curse?",
+      "answer_text": "Avada Kedavra",
+      "incorrect_answer_1": "Wingardium Leviosa",
+      "incorrect_answer_2": "Expecto Patronum",
+      "score_value": 400
+    },
+    {
+      "question_id": 3,
+      "category_id": 1,
+      "question_text": "What spell summons objects to the caster?",
+      "answer_text": "Accio",
+      "incorrect_answer_1": "Reparo",
+      "incorrect_answer_2": "Expecto Patronum",
+      "score_value": 600
+    },
+    {
+      "question_id": 4,
+      "category_id": 1,
+      "question_text": "Which spell produces a Patronus to repel Dementors?",
+      "answer_text": "Expecto Patronum",
+      "incorrect_answer_1": "Petrificus Totalus",
+      "incorrect_answer_2": "Avada Kedavra",
+      "score_value": 800
+    },
+    {
+      "question_id": 5,
+      "category_id": 1,
+      "question_text": "What spell mends broken objects such as glasses?",
+      "answer_text": "Reparo",
+      "incorrect_answer_1": "Wingardium Leviosa",
+      "incorrect_answer_2": "Accio",
+      "score_value": 1000
+    },
+    {
+      "question_id": 6,
+      "category_id": 1,
+      "question_text": "What spell unlocks doors?",
+      "answer_text": "Alohomora",
+      "incorrect_answer_1": "Colloportus",
+      "incorrect_answer_2": "Dissendium",
+      "score_value": 200
+    },
+    {
+      "question_id": 7,
+      "category_id": 1,
+      "question_text": "What is the Disarming Charm incantation?",
+      "answer_text": "Expelliarmus",
+      "incorrect_answer_1": "Stupefy",
+      "incorrect_answer_2": "Protego",
+      "score_value": 400
+    },
+    {
+      "question_id": 8,
+      "category_id": 1,
+      "question_text": "What incantation produces light from the wand tip?",
+      "answer_text": "Lumos",
+      "incorrect_answer_1": "Nox",
+      "incorrect_answer_2": "Incendio",
+      "score_value": 600
+    },
+    {
+      "question_id": 9,
+      "category_id": 1,
+      "question_text": "Which Unforgivable Curse forces the victim to obey any command?",
+      "answer_text": "Imperius Curse",
+      "incorrect_answer_1": "Cruciatus Curse",
+      "incorrect_answer_2": "Confundus Charm",
+      "score_value": 800
+    },
+    {
+      "question_id": 10,
+      "category_id": 1,
+      "question_text": "What is the Stunning Spell incantation?",
+      "answer_text": "Stupefy",
+      "incorrect_answer_1": "Expelliarmus",
+      "incorrect_answer_2": "Impedimenta",
+      "score_value": 1000
+    },
+    {
+      "question_id": 11,
+      "category_id": 1,
+      "question_text": "What spell makes a Boggart appear comical?",
+      "answer_text": "Riddikulus",
+      "incorrect_answer_1": "Expecto Patronum",
+      "incorrect_answer_2": "Finite Incantatem",
+      "score_value": 200
+    },
+    {
+      "question_id": 12,
+      "category_id": 1,
+      "question_text": "What charm silences a target completely?",
+      "answer_text": "Silencio",
+      "incorrect_answer_1": "Muffliato",
+      "incorrect_answer_2": "Quietus",
+      "score_value": 400
+    },
+    {
+      "question_id": 13,
+      "category_id": 1,
+      "question_text": "What is the Severing Charm incantation?",
+      "answer_text": "Diffindo",
+      "incorrect_answer_1": "Reducto",
+      "incorrect_answer_2": "Incendio",
+      "score_value": 600
+    },
+    {
+      "question_id": 14,
+      "category_id": 1,
+      "question_text": "What charm creates a magical shield deflecting jinxes?",
+      "answer_text": "Protego",
+      "incorrect_answer_1": "Stupefy",
+      "incorrect_answer_2": "Depulso",
+      "score_value": 800
+    },
+    {
+      "question_id": 15,
+      "category_id": 1,
+      "question_text": "What spell erases a person's memories?",
+      "answer_text": "Obliviate",
+      "incorrect_answer_1": "Legilimens",
+      "incorrect_answer_2": "Confundo",
+      "score_value": 1000
+    },
+    {
+      "question_id": 16,
+      "category_id": 2,
+      "question_text": "Which Slytherin was Harry Potter's main rival at Hogwarts?",
+      "answer_text": "Draco Malfoy",
+      "incorrect_answer_1": "Vincent Crabbe",
+      "incorrect_answer_2": "Gregory Goyle",
+      "score_value": 200
+    },
+    {
+      "question_id": 17,
+      "category_id": 2,
+      "question_text": "Which Hufflepuff competed alongside Harry in the Triwizard Tournament?",
+      "answer_text": "Cedric Diggory",
+      "incorrect_answer_1": "Neville Longbottom",
+      "incorrect_answer_2": "Katie Bell",
+      "score_value": 400
+    },
+    {
+      "question_id": 18,
+      "category_id": 2,
+      "question_text": "Which student was nearly sorted into Ravenclaw for her high intelligence?",
+      "answer_text": "Hermione Granger",
+      "incorrect_answer_1": "Cedric Diggory",
+      "incorrect_answer_2": "Draco Malfoy",
+      "score_value": 600
+    },
+    {
+      "question_id": 19,
+      "category_id": 2,
+      "question_text": "Which student was possessed by Tom Riddle's diary in her first year?",
+      "answer_text": "Ginny Weasley",
+      "incorrect_answer_1": "Cho Chang",
+      "incorrect_answer_2": "Hermione Granger",
+      "score_value": 800
+    },
+    {
+      "question_id": 20,
+      "category_id": 2,
+      "question_text": "Which Ravenclaw seeker later dated Harry Potter?",
+      "answer_text": "Cho Chang",
+      "incorrect_answer_1": "Hermione Granger",
+      "incorrect_answer_2": "Luna Lovegood",
+      "score_value": 1000
+    },
+    {
+      "question_id": 21,
+      "category_id": 2,
+      "question_text": "What is the name of Harry Potter's snowy owl?",
+      "answer_text": "Hedwig",
+      "incorrect_answer_1": "Errol",
+      "incorrect_answer_2": "Pigwidgeon",
+      "score_value": 200
+    },
+    {
+      "question_id": 22,
+      "category_id": 2,
+      "question_text": "Which student pulled the Sword of Gryffindor to destroy Nagini?",
+      "answer_text": "Neville Longbottom",
+      "incorrect_answer_1": "Harry Potter",
+      "incorrect_answer_2": "Ron Weasley",
+      "score_value": 400
+    },
+    {
+      "question_id": 23,
+      "category_id": 2,
+      "question_text": "By what nickname were the four creators of the Marauder's Map collectively known?",
+      "answer_text": "The Marauders",
+      "incorrect_answer_1": "The Order",
+      "incorrect_answer_2": "Dumbledore's Army",
+      "score_value": 600
+    },
+    {
+      "question_id": 24,
+      "category_id": 2,
+      "question_text": "What was the name of Fred and George Weasley's joke shop?",
+      "answer_text": "Weasleys' Wizard Wheezes",
+      "incorrect_answer_1": "Zonko's Joke Shop",
+      "incorrect_answer_2": "The Prank Cauldron",
+      "score_value": 800
+    },
+    {
+      "question_id": 25,
+      "category_id": 2,
+      "question_text": "Which eccentric Ravenclaw believed in Nargles and Wrackspurts?",
+      "answer_text": "Luna Lovegood",
+      "incorrect_answer_1": "Cho Chang",
+      "incorrect_answer_2": "Padma Patil",
+      "score_value": 1000
+    },
+    {
+      "question_id": 26,
+      "category_id": 2,
+      "question_text": "Which Weasley sibling became Head Boy at Hogwarts?",
+      "answer_text": "Percy Weasley",
+      "incorrect_answer_1": "Bill Weasley",
+      "incorrect_answer_2": "Charlie Weasley",
+      "score_value": 200
+    },
+    {
+      "question_id": 27,
+      "category_id": 2,
+      "question_text": "Which student represented Durmstrang in the Triwizard Tournament?",
+      "answer_text": "Viktor Krum",
+      "incorrect_answer_1": "Cedric Diggory",
+      "incorrect_answer_2": "Fleur Delacour",
+      "score_value": 400
+    },
+    {
+      "question_id": 28,
+      "category_id": 2,
+      "question_text": "Which Gryffindor student eventually became the Herbology professor?",
+      "answer_text": "Neville Longbottom",
+      "incorrect_answer_1": "Seamus Finnigan",
+      "incorrect_answer_2": "Dean Thomas",
+      "score_value": 600
+    },
+    {
+      "question_id": 29,
+      "category_id": 2,
+      "question_text": "Which student received a Howler after flying a car to Hogwarts?",
+      "answer_text": "Ron Weasley",
+      "incorrect_answer_1": "Harry Potter",
+      "incorrect_answer_2": "Neville Longbottom",
+      "score_value": 800
+    },
+    {
+      "question_id": 30,
+      "category_id": 2,
+      "question_text": "What is the name of Draco Malfoy's mother who lied to Voldemort to save Draco?",
+      "answer_text": "Narcissa Malfoy",
+      "incorrect_answer_1": "Bellatrix Lestrange",
+      "incorrect_answer_2": "Pansy Parkinson",
+      "score_value": 1000
+    },
+    {
+      "question_id": 31,
+      "category_id": 3,
+      "question_text": "What potion grants the drinker exceptional good luck?",
+      "answer_text": "Felix Felicis",
+      "incorrect_answer_1": "Skele-Gro",
+      "incorrect_answer_2": "Veritaserum",
+      "score_value": 200
+    },
+    {
+      "question_id": 32,
+      "category_id": 3,
+      "question_text": "What potion lets you take on another person's physical appearance?",
+      "answer_text": "Polyjuice Potion",
+      "incorrect_answer_1": "Veritaserum",
+      "incorrect_answer_2": "Wolfsbane Potion",
+      "score_value": 400
+    },
+    {
+      "question_id": 33,
+      "category_id": 3,
+      "question_text": "What potion rapidly regrows bones?",
+      "answer_text": "Skele-Gro",
+      "incorrect_answer_1": "Polyjuice Potion",
+      "incorrect_answer_2": "Veritaserum",
+      "score_value": 600
+    },
+    {
+      "question_id": 34,
+      "category_id": 3,
+      "question_text": "What potion helped Remus Lupin retain sanity during full moons?",
+      "answer_text": "Wolfsbane Potion",
+      "incorrect_answer_1": "Skele-Gro",
+      "incorrect_answer_2": "Veritaserum",
+      "score_value": 800
+    },
+    {
+      "question_id": 35,
+      "category_id": 3,
+      "question_text": "What stomach ingredient acts as an antidote to most poisons?",
+      "answer_text": "Bezoar",
+      "incorrect_answer_1": "Amortentia",
+      "incorrect_answer_2": "Wolfsbane Potion",
+      "score_value": 1000
+    },
+    {
+      "question_id": 36,
+      "category_id": 3,
+      "question_text": "What is the world's most powerful love potion that smells different to each person?",
+      "answer_text": "Amortentia",
+      "incorrect_answer_1": "Felix Felicis",
+      "incorrect_answer_2": "Veritaserum",
+      "score_value": 200
+    },
+    {
+      "question_id": 37,
+      "category_id": 3,
+      "question_text": "What sleeping potion produces a death-like sleep?",
+      "answer_text": "Draught of Living Death",
+      "incorrect_answer_1": "Dreamless Sleep Potion",
+      "incorrect_answer_2": "Pepperup Potion",
+      "score_value": 400
+    },
+    {
+      "question_id": 38,
+      "category_id": 3,
+      "question_text": "What colorless odorless truth serum forces the drinker to tell the truth?",
+      "answer_text": "Veritaserum",
+      "incorrect_answer_1": "Amortentia",
+      "incorrect_answer_2": "Polyjuice Potion",
+      "score_value": 600
+    },
+    {
+      "question_id": 39,
+      "category_id": 3,
+      "question_text": "What potion cures colds but causes steam to pour from the ears?",
+      "answer_text": "Pepperup Potion",
+      "incorrect_answer_1": "Strengthening Solution",
+      "incorrect_answer_2": "Sleeping Draught",
+      "score_value": 800
+    },
+    {
+      "question_id": 40,
+      "category_id": 3,
+      "question_text": "What potion causes the drinker to shrink to a young child?",
+      "answer_text": "Shrinking Solution",
+      "incorrect_answer_1": "Swelling Solution",
+      "incorrect_answer_2": "Ageing Potion",
+      "score_value": 1000
+    },
+    {
+      "question_id": 41,
+      "category_id": 3,
+      "question_text": "What plant did Harry consume to breathe underwater in the second Triwizard task?",
+      "answer_text": "Gillyweed",
+      "incorrect_answer_1": "Mandrake",
+      "incorrect_answer_2": "Fluxweed",
+      "score_value": 200
+    },
+    {
+      "question_id": 42,
+      "category_id": 3,
+      "question_text": "What rare Polyjuice Potion ingredient comes from a snake?",
+      "answer_text": "Boomslang skin",
+      "incorrect_answer_1": "Lacewing flies",
+      "incorrect_answer_2": "Fluxweed",
+      "score_value": 400
+    },
+    {
+      "question_id": 43,
+      "category_id": 3,
+      "question_text": "What restorative draught revived Petrified students after the Basilisk attack?",
+      "answer_text": "Mandrake Restorative Draught",
+      "incorrect_answer_1": "Sleeping Draught",
+      "incorrect_answer_2": "Pepperup Potion",
+      "score_value": 600
+    },
+    {
+      "question_id": 44,
+      "category_id": 3,
+      "question_text": "What potion makes the drinker reckless and prone to foolhardy actions?",
+      "answer_text": "Befuddlement Draught",
+      "incorrect_answer_1": "Forgetfulness Potion",
+      "incorrect_answer_2": "Confusing Concoction",
+      "score_value": 800
+    },
+    {
+      "question_id": 45,
+      "category_id": 3,
+      "question_text": "What does Golpalott's Third Law state about antidotes to blended poisons?",
+      "answer_text": "The antidote is more than the sum of its parts",
+      "incorrect_answer_1": "A poison and antidote share the same base",
+      "incorrect_answer_2": "Every poison has exactly one antidote",
+      "score_value": 1000
+    },
+    {
+      "question_id": 46,
+      "category_id": 4,
+      "question_text": "What was Voldemort's original name before he became a Dark Lord?",
+      "answer_text": "Tom Marvolo Riddle",
+      "incorrect_answer_1": "Fenrir Greyback",
+      "incorrect_answer_2": "Amycus Carrow",
+      "score_value": 200
+    },
+    {
+      "question_id": 47,
+      "category_id": 4,
+      "question_text": "Which Death Eater tortured Neville Longbottom's parents into insanity?",
+      "answer_text": "Bellatrix Lestrange",
+      "incorrect_answer_1": "Lucius Malfoy",
+      "incorrect_answer_2": "Barty Crouch Jr.",
+      "score_value": 400
+    },
+    {
+      "question_id": 48,
+      "category_id": 4,
+      "question_text": "Which Ministry official forced Harry to write lines with a Blood Quill?",
+      "answer_text": "Dolores Umbridge",
+      "incorrect_answer_1": "Walden Macnair",
+      "incorrect_answer_2": "Lucius Malfoy",
+      "score_value": 600
+    },
+    {
+      "question_id": 49,
+      "category_id": 4,
+      "question_text": "Who disguised himself as Mad-Eye Moody during Harry's fourth year?",
+      "answer_text": "Barty Crouch Jr.",
+      "incorrect_answer_1": "Peter Pettigrew",
+      "incorrect_answer_2": "Amycus Carrow",
+      "score_value": 800
+    },
+    {
+      "question_id": 50,
+      "category_id": 4,
+      "question_text": "Whose father planted Tom Riddle's diary on Ginny Weasley?",
+      "answer_text": "Lucius Malfoy",
+      "incorrect_answer_1": "Barty Crouch Jr.",
+      "incorrect_answer_2": "Peter Pettigrew",
+      "score_value": 1000
+    },
+    {
+      "question_id": 51,
+      "category_id": 4,
+      "question_text": "Which Dark wizard was defeated by Dumbledore in a famous 1945 duel?",
+      "answer_text": "Gellert Grindelwald",
+      "incorrect_answer_1": "Tom Riddle",
+      "incorrect_answer_2": "Salazar Slytherin",
+      "score_value": 200
+    },
+    {
+      "question_id": 52,
+      "category_id": 4,
+      "question_text": "What was the name of Voldemort's giant snake Horcrux?",
+      "answer_text": "Nagini",
+      "incorrect_answer_1": "Basilisk",
+      "incorrect_answer_2": "Fang",
+      "score_value": 400
+    },
+    {
+      "question_id": 53,
+      "category_id": 4,
+      "question_text": "What dark creature guards Azkaban by feeding on human happiness?",
+      "answer_text": "Dementor",
+      "incorrect_answer_1": "Acromantula",
+      "incorrect_answer_2": "Hungarian Horntail",
+      "score_value": 600
+    },
+    {
+      "question_id": 54,
+      "category_id": 4,
+      "question_text": "Which Death Eater werewolf infected Remus Lupin as a child?",
+      "answer_text": "Fenrir Greyback",
+      "incorrect_answer_1": "Lucius Malfoy",
+      "incorrect_answer_2": "Antonin Dolohov",
+      "score_value": 800
+    },
+    {
+      "question_id": 55,
+      "category_id": 4,
+      "question_text": "What dark curse invented by Snape causes severe lacerations and bleeding?",
+      "answer_text": "Sectumsempra",
+      "incorrect_answer_1": "Diffindo",
+      "incorrect_answer_2": "Reducto",
+      "score_value": 1000
+    },
+    {
+      "question_id": 56,
+      "category_id": 4,
+      "question_text": "Which professor harbored Voldemort beneath his turban in Harry's first year?",
+      "answer_text": "Quirinus Quirrell",
+      "incorrect_answer_1": "Gilderoy Lockhart",
+      "incorrect_answer_2": "Dolores Umbridge",
+      "score_value": 200
+    },
+    {
+      "question_id": 57,
+      "category_id": 4,
+      "question_text": "Which Death Eater mother secretly told Voldemort Harry was dead to protect her son?",
+      "answer_text": "Narcissa Malfoy",
+      "incorrect_answer_1": "Bellatrix Lestrange",
+      "incorrect_answer_2": "Rita Skeeter",
+      "score_value": 400
+    },
+    {
+      "question_id": 58,
+      "category_id": 4,
+      "question_text": "Which Death Eater known as Wormtail betrayed Harry's parents to Voldemort?",
+      "answer_text": "Peter Pettigrew",
+      "incorrect_answer_1": "Barty Crouch Jr.",
+      "incorrect_answer_2": "Severus Snape",
+      "score_value": 600
+    },
+    {
+      "question_id": 59,
+      "category_id": 4,
+      "question_text": "What is the term for an object in which a dark wizard has hidden a soul fragment?",
+      "answer_text": "Horcrux",
+      "incorrect_answer_1": "Hallow",
+      "incorrect_answer_2": "Portkey",
+      "score_value": 800
+    },
+    {
+      "question_id": 60,
+      "category_id": 4,
+      "question_text": "Who was the Death Eater executioner who worked for the Committee for the Disposal of Dangerous Creatures?",
+      "answer_text": "Walden Macnair",
+      "incorrect_answer_1": "Fenrir Greyback",
+      "incorrect_answer_2": "Lucius Malfoy",
+      "score_value": 1000
+    },
+    {
+      "question_id": 61,
+      "category_id": 5,
+      "question_text": "How many players are on a standard Quidditch team?",
+      "answer_text": "7",
+      "incorrect_answer_1": "10",
+      "incorrect_answer_2": "3",
+      "score_value": 200
+    },
+    {
+      "question_id": 62,
+      "category_id": 5,
+      "question_text": "What is the golden winged ball used in Quidditch?",
+      "answer_text": "Golden Snitch",
+      "incorrect_answer_1": "Bludger",
+      "incorrect_answer_2": "Quaffle",
+      "score_value": 400
+    },
+    {
+      "question_id": 63,
+      "category_id": 5,
+      "question_text": "How many points is catching the Golden Snitch worth?",
+      "answer_text": "150",
+      "incorrect_answer_1": "100",
+      "incorrect_answer_2": "50",
+      "score_value": 600
+    },
+    {
+      "question_id": 64,
+      "category_id": 5,
+      "question_text": "What position did Harry play for Gryffindor?",
+      "answer_text": "Seeker",
+      "incorrect_answer_1": "Keeper",
+      "incorrect_answer_2": "Chaser",
+      "score_value": 800
+    },
+    {
+      "question_id": 65,
+      "category_id": 5,
+      "question_text": "Who replaced Oliver Wood as Gryffindor Keeper in Harry's fifth year?",
+      "answer_text": "Ron Weasley",
+      "incorrect_answer_1": "Marcus Flint",
+      "incorrect_answer_2": "Viktor Krum",
+      "score_value": 1000
+    },
+    {
+      "question_id": 66,
+      "category_id": 5,
+      "question_text": "What heavy black ball knocks Quidditch players off their brooms?",
+      "answer_text": "Bludger",
+      "incorrect_answer_1": "Quaffle",
+      "incorrect_answer_2": "Golden Snitch",
+      "score_value": 200
+    },
+    {
+      "question_id": 67,
+      "category_id": 5,
+      "question_text": "What position uses a bat to hit Bludgers at the opposing team?",
+      "answer_text": "Beater",
+      "incorrect_answer_1": "Keeper",
+      "incorrect_answer_2": "Chaser",
+      "score_value": 400
+    },
+    {
+      "question_id": 68,
+      "category_id": 5,
+      "question_text": "What broomstick did Harry receive as an anonymous gift in his third year?",
+      "answer_text": "Firebolt",
+      "incorrect_answer_1": "Nimbus 2000",
+      "incorrect_answer_2": "Cleansweep Seven",
+      "score_value": 600
+    },
+    {
+      "question_id": 69,
+      "category_id": 5,
+      "question_text": "Who is the Quidditch referee and flying instructor at Hogwarts?",
+      "answer_text": "Madam Hooch",
+      "incorrect_answer_1": "Madam Pomfrey",
+      "incorrect_answer_2": "Professor Sprout",
+      "score_value": 800
+    },
+    {
+      "question_id": 70,
+      "category_id": 5,
+      "question_text": "Which famous Seeker caught the Snitch yet caused his team Bulgaria to lose?",
+      "answer_text": "Viktor Krum",
+      "incorrect_answer_1": "Harry Potter",
+      "incorrect_answer_2": "Cho Chang",
+      "score_value": 1000
+    },
+    {
+      "question_id": 71,
+      "category_id": 5,
+      "question_text": "Who captained the Gryffindor Quidditch team during Harry's first two years?",
+      "answer_text": "Oliver Wood",
+      "incorrect_answer_1": "Marcus Flint",
+      "incorrect_answer_2": "Angelina Johnson",
+      "score_value": 200
+    },
+    {
+      "question_id": 72,
+      "category_id": 5,
+      "question_text": "What Quidditch position throws the Quaffle through hoops to score?",
+      "answer_text": "Chaser",
+      "incorrect_answer_1": "Beater",
+      "incorrect_answer_2": "Keeper",
+      "score_value": 400
+    },
+    {
+      "question_id": 73,
+      "category_id": 5,
+      "question_text": "What broomstick did Lucius Malfoy buy for the entire Slytherin team?",
+      "answer_text": "Nimbus 2001",
+      "incorrect_answer_1": "Firebolt",
+      "incorrect_answer_2": "Cleansweep 7",
+      "score_value": 600
+    },
+    {
+      "question_id": 74,
+      "category_id": 5,
+      "question_text": "Which national team won the Quidditch World Cup despite Krum catching the Snitch?",
+      "answer_text": "Ireland",
+      "incorrect_answer_1": "England",
+      "incorrect_answer_2": "Bulgaria",
+      "score_value": 800
+    },
+    {
+      "question_id": 75,
+      "category_id": 5,
+      "question_text": "What is the large red ball used by Chasers to score goals?",
+      "answer_text": "Quaffle",
+      "incorrect_answer_1": "Golden Snitch",
+      "incorrect_answer_2": "Bludger",
+      "score_value": 1000
+    },
+    {
+      "question_id": 76,
+      "category_id": 6,
+      "question_text": "Who was the Headmaster when Harry first enrolled at Hogwarts?",
+      "answer_text": "Albus Dumbledore",
+      "incorrect_answer_1": "Gilderoy Lockhart",
+      "incorrect_answer_2": "Minerva McGonagall",
+      "score_value": 200
+    },
+    {
+      "question_id": 77,
+      "category_id": 6,
+      "question_text": "Which professor taught Transfiguration and headed Gryffindor House?",
+      "answer_text": "Professor Minerva McGonagall",
+      "incorrect_answer_1": "Professor Severus Snape",
+      "incorrect_answer_2": "Albus Dumbledore",
+      "score_value": 400
+    },
+    {
+      "question_id": 78,
+      "category_id": 6,
+      "question_text": "Who was the long-time Potions Master and Head of Slytherin?",
+      "answer_text": "Professor Severus Snape",
+      "incorrect_answer_1": "Professor Remus Lupin",
+      "incorrect_answer_2": "Professor Minerva McGonagall",
+      "score_value": 600
+    },
+    {
+      "question_id": 79,
+      "category_id": 6,
+      "question_text": "Who taught DADA in Harry's third year and was secretly a werewolf?",
+      "answer_text": "Professor Remus Lupin",
+      "incorrect_answer_1": "Professor Gilderoy Lockhart",
+      "incorrect_answer_2": "Professor Pomona Sprout",
+      "score_value": 800
+    },
+    {
+      "question_id": 80,
+      "category_id": 6,
+      "question_text": "Which DADA teacher wrote \"Magical Me\" and was obsessed with his own fame?",
+      "answer_text": "Professor Gilderoy Lockhart",
+      "incorrect_answer_1": "Professor Pomona Sprout",
+      "incorrect_answer_2": "Professor Severus Snape",
+      "score_value": 1000
+    },
+    {
+      "question_id": 81,
+      "category_id": 6,
+      "question_text": "Which DADA professor in Harry's fourth year was actually an imposter?",
+      "answer_text": "Alastor Mad-Eye Moody",
+      "incorrect_answer_1": "Quirinus Quirrell",
+      "incorrect_answer_2": "Gilderoy Lockhart",
+      "score_value": 200
+    },
+    {
+      "question_id": 82,
+      "category_id": 6,
+      "question_text": "Which professor taught Herbology and headed Hufflepuff House?",
+      "answer_text": "Pomona Sprout",
+      "incorrect_answer_1": "Bathsheda Babbling",
+      "incorrect_answer_2": "Charity Burbage",
+      "score_value": 400
+    },
+    {
+      "question_id": 83,
+      "category_id": 6,
+      "question_text": "Which small part-goblin professor taught Charms at Hogwarts?",
+      "answer_text": "Filius Flitwick",
+      "incorrect_answer_1": "Rolanda Hooch",
+      "incorrect_answer_2": "Aurora Sinistra",
+      "score_value": 600
+    },
+    {
+      "question_id": 84,
+      "category_id": 6,
+      "question_text": "Which Divination professor made the prophecy about Harry and Voldemort?",
+      "answer_text": "Sybill Trelawney",
+      "incorrect_answer_1": "Firenze",
+      "incorrect_answer_2": "Septima Vector",
+      "score_value": 800
+    },
+    {
+      "question_id": 85,
+      "category_id": 6,
+      "question_text": "Who was Hogwarts Headmaster immediately before Albus Dumbledore?",
+      "answer_text": "Armando Dippet",
+      "incorrect_answer_1": "Phineas Nigellus Black",
+      "incorrect_answer_2": "Everard",
+      "score_value": 1000
+    },
+    {
+      "question_id": 86,
+      "category_id": 6,
+      "question_text": "Who taught Care of Magical Creatures before Hagrid took the position?",
+      "answer_text": "Silvanus Kettleburn",
+      "incorrect_answer_1": "Charlie Weasley",
+      "incorrect_answer_2": "Newt Scamander",
+      "score_value": 200
+    },
+    {
+      "question_id": 87,
+      "category_id": 6,
+      "question_text": "Which Ministry official became Hogwarts High Inquisitor in Harry's fifth year?",
+      "answer_text": "Dolores Umbridge",
+      "incorrect_answer_1": "Cornelius Fudge",
+      "incorrect_answer_2": "Percy Weasley",
+      "score_value": 400
+    },
+    {
+      "question_id": 88,
+      "category_id": 6,
+      "question_text": "Which Hogwarts professor is the only known ghost teacher?",
+      "answer_text": "Professor Binns",
+      "incorrect_answer_1": "Professor Flitwick",
+      "incorrect_answer_2": "Professor Trelawney",
+      "score_value": 600
+    },
+    {
+      "question_id": 89,
+      "category_id": 6,
+      "question_text": "Which Potions professor returned to Hogwarts after Harry used Felix Felicis on him?",
+      "answer_text": "Horace Slughorn",
+      "incorrect_answer_1": "Severus Snape",
+      "incorrect_answer_2": "Albus Dumbledore",
+      "score_value": 800
+    },
+    {
+      "question_id": 90,
+      "category_id": 6,
+      "question_text": "Which professor taught Muggle Studies before being killed by Voldemort?",
+      "answer_text": "Charity Burbage",
+      "incorrect_answer_1": "Dolores Umbridge",
+      "incorrect_answer_2": "Gilderoy Lockhart",
+      "score_value": 1000
+    },
+    {
+      "question_id": 91,
+      "category_id": 7,
+      "question_text": "What half-horse half-eagle creature did Hagrid teach about?",
+      "answer_text": "Hippogriff",
+      "incorrect_answer_1": "Griffin",
+      "incorrect_answer_2": "Thestral",
+      "score_value": 200
+    },
+    {
+      "question_id": 92,
+      "category_id": 7,
+      "question_text": "What dark horse-like creature can only be seen by those who witnessed death?",
+      "answer_text": "Thestral",
+      "incorrect_answer_1": "Hippogriff",
+      "incorrect_answer_2": "Pegasus",
+      "score_value": 400
+    },
+    {
+      "question_id": 93,
+      "category_id": 7,
+      "question_text": "What giant serpent controlled by Parselmouths can kill with its gaze?",
+      "answer_text": "Basilisk",
+      "incorrect_answer_1": "Dragon",
+      "incorrect_answer_2": "Manticore",
+      "score_value": 600
+    },
+    {
+      "question_id": 94,
+      "category_id": 7,
+      "question_text": "What magical creature is bound to serve a wizarding family and freed by clothing?",
+      "answer_text": "House-elf",
+      "incorrect_answer_1": "Brownie",
+      "incorrect_answer_2": "Pixie",
+      "score_value": 800
+    },
+    {
+      "question_id": 95,
+      "category_id": 7,
+      "question_text": "What platypus-like creature is attracted to shiny objects and used to find treasure?",
+      "answer_text": "Niffler",
+      "incorrect_answer_1": "Bowtruckle",
+      "incorrect_answer_2": "Puffskein",
+      "score_value": 1000
+    },
+    {
+      "question_id": 96,
+      "category_id": 7,
+      "question_text": "What is the wizarding name for a giant magical spider capable of human speech?",
+      "answer_text": "Acromantula",
+      "incorrect_answer_1": "Giant Spider",
+      "incorrect_answer_2": "Arachnia",
+      "score_value": 200
+    },
+    {
+      "question_id": 97,
+      "category_id": 7,
+      "question_text": "What magical bird regenerates from its own ashes and has healing tears?",
+      "answer_text": "Phoenix",
+      "incorrect_answer_1": "Thunderbird",
+      "incorrect_answer_2": "Fwooper",
+      "score_value": 400
+    },
+    {
+      "question_id": 98,
+      "category_id": 7,
+      "question_text": "What plant's cry is fatal to humans and was used to restore Petrified students?",
+      "answer_text": "Mandrake",
+      "incorrect_answer_1": "Screechsnap",
+      "incorrect_answer_2": "Fanged Geranium",
+      "score_value": 600
+    },
+    {
+      "question_id": 99,
+      "category_id": 7,
+      "question_text": "What dragon breed did Harry face in the first Triwizard Tournament task?",
+      "answer_text": "Hungarian Horntail",
+      "incorrect_answer_1": "Norwegian Ridgeback",
+      "incorrect_answer_2": "Chinese Fireball",
+      "score_value": 800
+    },
+    {
+      "question_id": 100,
+      "category_id": 7,
+      "question_text": "What shapeshifting creature transforms into the viewer's greatest fear?",
+      "answer_text": "Boggart",
+      "incorrect_answer_1": "Dementor",
+      "incorrect_answer_2": "Poltergeist",
+      "score_value": 1000
+    },
+    {
+      "question_id": 101,
+      "category_id": 7,
+      "question_text": "What dangerous hybrid did Hagrid breed from Fire Crabs and Manticores?",
+      "answer_text": "Blast-Ended Skrewt",
+      "incorrect_answer_1": "Niffler",
+      "incorrect_answer_2": "Flobberworm",
+      "score_value": 200
+    },
+    {
+      "question_id": 102,
+      "category_id": 7,
+      "question_text": "What transforms involuntarily into a wolf during the full moon?",
+      "answer_text": "Werewolf",
+      "incorrect_answer_1": "Vampire",
+      "incorrect_answer_2": "Animagus",
+      "score_value": 400
+    },
+    {
+      "question_id": 103,
+      "category_id": 7,
+      "question_text": "What half-human half-horse creature inhabits the Forbidden Forest?",
+      "answer_text": "Centaur",
+      "incorrect_answer_1": "Merman",
+      "incorrect_answer_2": "Minotaur",
+      "score_value": 600
+    },
+    {
+      "question_id": 104,
+      "category_id": 7,
+      "question_text": "What small tree-dwelling creature acts as a wand guardian and picks locks?",
+      "answer_text": "Bowtruckle",
+      "incorrect_answer_1": "Niffler",
+      "incorrect_answer_2": "Pixie",
+      "score_value": 800
+    },
+    {
+      "question_id": 105,
+      "category_id": 7,
+      "question_text": "What three-headed dog guarded the trapdoor leading to the Philosopher's Stone?",
+      "answer_text": "Fluffy",
+      "incorrect_answer_1": "Fang",
+      "incorrect_answer_2": "Norbert",
+      "score_value": 1000
+    },
+    {
+      "question_id": 106,
+      "category_id": 8,
+      "question_text": "What was the first Horcrux Harry Potter destroyed?",
+      "answer_text": "Tom Riddle's Diary",
+      "incorrect_answer_1": "Nagini",
+      "incorrect_answer_2": "Hufflepuff's Cup",
+      "score_value": 200
+    },
+    {
+      "question_id": 107,
+      "category_id": 8,
+      "question_text": "How many Horcruxes did Voldemort intend to create?",
+      "answer_text": "7",
+      "incorrect_answer_1": "6",
+      "incorrect_answer_2": "8",
+      "score_value": 400
+    },
+    {
+      "question_id": 108,
+      "category_id": 8,
+      "question_text": "Which Horcrux did Regulus Black attempt to steal and destroy before his death?",
+      "answer_text": "Slytherin's Locket",
+      "incorrect_answer_1": "Hufflepuff's Cup",
+      "incorrect_answer_2": "Ravenclaw's Diadem",
+      "score_value": 600
+    },
+    {
+      "question_id": 109,
+      "category_id": 8,
+      "question_text": "Which Horcrux was unintentionally created when Voldemort attacked baby Harry?",
+      "answer_text": "Harry Potter himself",
+      "incorrect_answer_1": "Nagini",
+      "incorrect_answer_2": "Tom Riddle's Diary",
+      "score_value": 800
+    },
+    {
+      "question_id": 110,
+      "category_id": 8,
+      "question_text": "What weapon destroyed Tom Riddle's Diary?",
+      "answer_text": "Basilisk Fang",
+      "incorrect_answer_1": "Sword of Gryffindor",
+      "incorrect_answer_2": "Fiendfyre",
+      "score_value": 1000
+    },
+    {
+      "question_id": 111,
+      "category_id": 8,
+      "question_text": "Which Horcrux was kept in Bellatrix Lestrange's vault at Gringotts?",
+      "answer_text": "Hufflepuff's Cup",
+      "incorrect_answer_1": "Ravenclaw's Diadem",
+      "incorrect_answer_2": "Slytherin's Locket",
+      "score_value": 200
+    },
+    {
+      "question_id": 112,
+      "category_id": 8,
+      "question_text": "Which Horcrux was hidden in the Room of Requirement at Hogwarts?",
+      "answer_text": "Ravenclaw's Diadem",
+      "incorrect_answer_1": "Hufflepuff's Cup",
+      "incorrect_answer_2": "Slytherin's Locket",
+      "score_value": 400
+    },
+    {
+      "question_id": 113,
+      "category_id": 8,
+      "question_text": "Which Horcrux contained the Resurrection Stone?",
+      "answer_text": "Marvolo Gaunt's Ring",
+      "incorrect_answer_1": "Tom Riddle's Diary",
+      "incorrect_answer_2": "Slytherin's Locket",
+      "score_value": 600
+    },
+    {
+      "question_id": 114,
+      "category_id": 8,
+      "question_text": "Who destroyed Marvolo Gaunt's Ring and was cursed by the dark magic within it?",
+      "answer_text": "Albus Dumbledore",
+      "incorrect_answer_1": "Severus Snape",
+      "incorrect_answer_2": "Harry Potter",
+      "score_value": 800
+    },
+    {
+      "question_id": 115,
+      "category_id": 8,
+      "question_text": "Who killed Nagini the final Horcrux during the Battle of Hogwarts?",
+      "answer_text": "Neville Longbottom",
+      "incorrect_answer_1": "Harry Potter",
+      "incorrect_answer_2": "Ron Weasley",
+      "score_value": 1000
+    },
+    {
+      "question_id": 116,
+      "category_id": 8,
+      "question_text": "Where was Hufflepuff's Cup stored as a Horcrux?",
+      "answer_text": "Gringotts Bank, Bellatrix's vault",
+      "incorrect_answer_1": "Azkaban",
+      "incorrect_answer_2": "Malfoy Manor",
+      "score_value": 200
+    },
+    {
+      "question_id": 117,
+      "category_id": 8,
+      "question_text": "Where was Ravenclaw's Diadem hidden by Voldemort?",
+      "answer_text": "The Room of Requirement at Hogwarts",
+      "incorrect_answer_1": "A forest in Albania",
+      "incorrect_answer_2": "The Chamber of Secrets",
+      "score_value": 400
+    },
+    {
+      "question_id": 118,
+      "category_id": 8,
+      "question_text": "What did R.A.B. steal from the dark cave and replace with a fake?",
+      "answer_text": "Slytherin's Locket",
+      "incorrect_answer_1": "Hufflepuff's Cup",
+      "incorrect_answer_2": "Marvolo Gaunt's Ring",
+      "score_value": 600
+    },
+    {
+      "question_id": 119,
+      "category_id": 8,
+      "question_text": "What do the initials R.A.B. stand for in the note inside the fake Horcrux locket?",
+      "answer_text": "Regulus Arcturus Black",
+      "incorrect_answer_1": "Rodolphus Arcturus Bellatrix",
+      "incorrect_answer_2": "Rufus Aldous Bones",
+      "score_value": 800
+    },
+    {
+      "question_id": 120,
+      "category_id": 8,
+      "question_text": "Which of the following can destroy a Horcrux?",
+      "answer_text": "Basilisk venom",
+      "incorrect_answer_1": "Avada Kedavra",
+      "incorrect_answer_2": "Floo Powder",
+      "score_value": 1000
+    },
+    {
+      "question_id": 121,
+      "category_id": 9,
+      "question_text": "Which Hogwarts house values bravery, nerve, and chivalry?",
+      "answer_text": "Gryffindor",
+      "incorrect_answer_1": "Hufflepuff",
+      "incorrect_answer_2": "Slytherin",
+      "score_value": 200
+    },
+    {
+      "question_id": 122,
+      "category_id": 9,
+      "question_text": "Which house values intelligence, wit, and love of learning?",
+      "answer_text": "Ravenclaw",
+      "incorrect_answer_1": "Gryffindor",
+      "incorrect_answer_2": "Slytherin",
+      "score_value": 400
+    },
+    {
+      "question_id": 123,
+      "category_id": 9,
+      "question_text": "Which house values hard work, patience, loyalty, and fair play?",
+      "answer_text": "Hufflepuff",
+      "incorrect_answer_1": "Gryffindor",
+      "incorrect_answer_2": "Ravenclaw",
+      "score_value": 600
+    },
+    {
+      "question_id": 124,
+      "category_id": 9,
+      "question_text": "Which house values ambition, cunning, and resourcefulness?",
+      "answer_text": "Slytherin",
+      "incorrect_answer_1": "Gryffindor",
+      "incorrect_answer_2": "Hufflepuff",
+      "score_value": 800
+    },
+    {
+      "question_id": 125,
+      "category_id": 9,
+      "question_text": "What magical object assigns students to their Hogwarts house?",
+      "answer_text": "Sorting Hat",
+      "incorrect_answer_1": "Mirror of Erised",
+      "incorrect_answer_2": "Pensieve",
+      "score_value": 1000
+    },
+    {
+      "question_id": 126,
+      "category_id": 9,
+      "question_text": "What is the house animal of Gryffindor?",
+      "answer_text": "Lion",
+      "incorrect_answer_1": "Eagle",
+      "incorrect_answer_2": "Badger",
+      "score_value": 200
+    },
+    {
+      "question_id": 127,
+      "category_id": 9,
+      "question_text": "What is the house animal of Hufflepuff?",
+      "answer_text": "Badger",
+      "incorrect_answer_1": "Lion",
+      "incorrect_answer_2": "Snake",
+      "score_value": 400
+    },
+    {
+      "question_id": 128,
+      "category_id": 9,
+      "question_text": "Where in Hogwarts are the Slytherin dormitories located?",
+      "answer_text": "In the dungeons",
+      "incorrect_answer_1": "In a tower",
+      "incorrect_answer_2": "Underground near the lake",
+      "score_value": 600
+    },
+    {
+      "question_id": 129,
+      "category_id": 9,
+      "question_text": "Who guards the entrance to the Gryffindor common room?",
+      "answer_text": "The Fat Lady",
+      "incorrect_answer_1": "The Grey Lady",
+      "incorrect_answer_2": "Sir Cadogan",
+      "score_value": 800
+    },
+    {
+      "question_id": 130,
+      "category_id": 9,
+      "question_text": "What animal actually appears on Ravenclaw's crest despite the house name?",
+      "answer_text": "Eagle",
+      "incorrect_answer_1": "Raven",
+      "incorrect_answer_2": "Owl",
+      "score_value": 1000
+    },
+    {
+      "question_id": 131,
+      "category_id": 9,
+      "question_text": "Which famous Slytherin alumnus became the Dark Lord Voldemort?",
+      "answer_text": "Tom Riddle",
+      "incorrect_answer_1": "Lucius Malfoy",
+      "incorrect_answer_2": "Salazar Slytherin",
+      "score_value": 200
+    },
+    {
+      "question_id": 132,
+      "category_id": 9,
+      "question_text": "Which house ghost is the Bloody Baron?",
+      "answer_text": "Slytherin",
+      "incorrect_answer_1": "Gryffindor",
+      "incorrect_answer_2": "Hufflepuff",
+      "score_value": 400
+    },
+    {
+      "question_id": 133,
+      "category_id": 9,
+      "question_text": "Which house ghost is Nearly Headless Nick?",
+      "answer_text": "Gryffindor",
+      "incorrect_answer_1": "Hufflepuff",
+      "incorrect_answer_2": "Ravenclaw",
+      "score_value": 600
+    },
+    {
+      "question_id": 134,
+      "category_id": 9,
+      "question_text": "The Fat Friar is the house ghost of which Hogwarts house?",
+      "answer_text": "Hufflepuff",
+      "incorrect_answer_1": "Gryffindor",
+      "incorrect_answer_2": "Slytherin",
+      "score_value": 800
+    },
+    {
+      "question_id": 135,
+      "category_id": 9,
+      "question_text": "The Grey Lady, also known as Helena Ravenclaw, is the ghost of which house?",
+      "answer_text": "Ravenclaw",
+      "incorrect_answer_1": "Slytherin",
+      "incorrect_answer_2": "Gryffindor",
+      "score_value": 1000
+    },
+    {
+      "question_id": 136,
+      "category_id": 10,
+      "question_text": "How many children do Arthur and Molly Weasley have?",
+      "answer_text": "7",
+      "incorrect_answer_1": "5",
+      "incorrect_answer_2": "9",
+      "score_value": 200
+    },
+    {
+      "question_id": 137,
+      "category_id": 10,
+      "question_text": "What is the name of the Weasley family home near Ottery St Catchpole?",
+      "answer_text": "The Burrow",
+      "incorrect_answer_1": "The Hollow",
+      "incorrect_answer_2": "Godric's Hollow",
+      "score_value": 400
+    },
+    {
+      "question_id": 138,
+      "category_id": 10,
+      "question_text": "Which Weasley sibling worked with dragons in Romania?",
+      "answer_text": "Charlie Weasley",
+      "incorrect_answer_1": "Bill Weasley",
+      "incorrect_answer_2": "Percy Weasley",
+      "score_value": 600
+    },
+    {
+      "question_id": 139,
+      "category_id": 10,
+      "question_text": "Which Weasley sibling briefly sided against Dumbledore while at the Ministry?",
+      "answer_text": "Percy Weasley",
+      "incorrect_answer_1": "Bill Weasley",
+      "incorrect_answer_2": "Ron Weasley",
+      "score_value": 800
+    },
+    {
+      "question_id": 140,
+      "category_id": 10,
+      "question_text": "Which Weasley twin died during the Battle of Hogwarts?",
+      "answer_text": "Fred Weasley",
+      "incorrect_answer_1": "George Weasley",
+      "incorrect_answer_2": "Charlie Weasley",
+      "score_value": 1000
+    },
+    {
+      "question_id": 141,
+      "category_id": 10,
+      "question_text": "Arthur Weasley worked in which Ministry of Magic department?",
+      "answer_text": "Misuse of Muggle Artifacts Office",
+      "incorrect_answer_1": "Magical Law Enforcement",
+      "incorrect_answer_2": "Magical Games and Sports",
+      "score_value": 200
+    },
+    {
+      "question_id": 142,
+      "category_id": 10,
+      "question_text": "Which Weasley sibling married Harry Potter?",
+      "answer_text": "Ginny Weasley",
+      "incorrect_answer_1": "Hermione Granger",
+      "incorrect_answer_2": "Luna Lovegood",
+      "score_value": 400
+    },
+    {
+      "question_id": 143,
+      "category_id": 10,
+      "question_text": "Who killed Bellatrix Lestrange during the Battle of Hogwarts?",
+      "answer_text": "Molly Weasley",
+      "incorrect_answer_1": "Hermione Granger",
+      "incorrect_answer_2": "Narcissa Malfoy",
+      "score_value": 600
+    },
+    {
+      "question_id": 144,
+      "category_id": 10,
+      "question_text": "Which Weasley curse-breaker for Gringotts married Fleur Delacour?",
+      "answer_text": "Bill Weasley",
+      "incorrect_answer_1": "Arthur Weasley",
+      "incorrect_answer_2": "Charlie Weasley",
+      "score_value": 800
+    },
+    {
+      "question_id": 145,
+      "category_id": 10,
+      "question_text": "What was the name of the Weasleys' pet rat secretly Peter Pettigrew?",
+      "answer_text": "Scabbers",
+      "incorrect_answer_1": "Crookshanks",
+      "incorrect_answer_2": "Hedwig",
+      "score_value": 1000
+    },
+    {
+      "question_id": 146,
+      "category_id": 10,
+      "question_text": "Which secret organisation were Arthur and Molly Weasley members of?",
+      "answer_text": "Order of the Phoenix",
+      "incorrect_answer_1": "Dumbledore's Army",
+      "incorrect_answer_2": "The Marauders",
+      "score_value": 200
+    },
+    {
+      "question_id": 147,
+      "category_id": 10,
+      "question_text": "What magical clock at The Burrow tracks each family member's location?",
+      "answer_text": "The Weasley Family Clock",
+      "incorrect_answer_1": "The Grandfather Clock",
+      "incorrect_answer_2": "The Tracking Dial",
+      "score_value": 400
+    },
+    {
+      "question_id": 148,
+      "category_id": 10,
+      "question_text": "What garden chore involves throwing gnomes over the garden fence?",
+      "answer_text": "De-gnoming the garden",
+      "incorrect_answer_1": "Weeding the vegetable patch",
+      "incorrect_answer_2": "Tending to the ghoul",
+      "score_value": 600
+    },
+    {
+      "question_id": 149,
+      "category_id": 10,
+      "question_text": "Who is Molly Weasley's favourite singing sorceress?",
+      "answer_text": "Celestina Warbeck",
+      "incorrect_answer_1": "Myron Wagtail",
+      "incorrect_answer_2": "Donaghan Tremlett",
+      "score_value": 800
+    },
+    {
+      "question_id": 150,
+      "category_id": 10,
+      "question_text": "What creature lived in the attic of The Burrow?",
+      "answer_text": "The Weasley Family Ghoul",
+      "incorrect_answer_1": "Peeves",
+      "incorrect_answer_2": "Moaning Myrtle",
+      "score_value": 1000
+    },
+    {
+      "question_id": 151,
+      "category_id": 11,
+      "question_text": "Who was Minister for Magic during Harry's first four years at Hogwarts?",
+      "answer_text": "Cornelius Fudge",
+      "incorrect_answer_1": "Rufus Scrimgeour",
+      "incorrect_answer_2": "Bartemius Crouch Sr.",
+      "score_value": 200
+    },
+    {
+      "question_id": 152,
+      "category_id": 11,
+      "question_text": "What is the term for a Dark wizard catcher employed by the Ministry?",
+      "answer_text": "Auror",
+      "incorrect_answer_1": "Hit Wizard",
+      "incorrect_answer_2": "Obliviator",
+      "score_value": 400
+    },
+    {
+      "question_id": 153,
+      "category_id": 11,
+      "question_text": "What secretive Ministry department studies mysterious aspects of magic?",
+      "answer_text": "Department of Mysteries",
+      "incorrect_answer_1": "Magical Law Enforcement",
+      "incorrect_answer_2": "Regulation of Magical Creatures",
+      "score_value": 600
+    },
+    {
+      "question_id": 154,
+      "category_id": 11,
+      "question_text": "Who was appointed Minister for Magic after Cornelius Fudge resigned?",
+      "answer_text": "Rufus Scrimgeour",
+      "incorrect_answer_1": "Kingsley Shacklebolt",
+      "incorrect_answer_2": "Cornelius Fudge",
+      "score_value": 800
+    },
+    {
+      "question_id": 155,
+      "category_id": 11,
+      "question_text": "Which Minister for Magic was murdered by Voldemort in Deathly Hallows?",
+      "answer_text": "Rufus Scrimgeour",
+      "incorrect_answer_1": "Cornelius Fudge",
+      "incorrect_answer_2": "Bartemius Crouch Sr.",
+      "score_value": 1000
+    },
+    {
+      "question_id": 156,
+      "category_id": 11,
+      "question_text": "What is the name of the wizarding prison guarded by Dementors?",
+      "answer_text": "Azkaban",
+      "incorrect_answer_1": "Nurmengard",
+      "incorrect_answer_2": "The Dark Tower",
+      "score_value": 200
+    },
+    {
+      "question_id": 157,
+      "category_id": 11,
+      "question_text": "What disguised entrance to the Ministry of Magic exists on a London street?",
+      "answer_text": "A red telephone box",
+      "incorrect_answer_1": "A purple triple-decker bus",
+      "incorrect_answer_2": "An underground station",
+      "score_value": 400
+    },
+    {
+      "question_id": 158,
+      "category_id": 11,
+      "question_text": "What are Ministry employees called who modify Muggle memories of magical events?",
+      "answer_text": "Obliviators",
+      "incorrect_answer_1": "Aurors",
+      "incorrect_answer_2": "Hit Wizards",
+      "score_value": 600
+    },
+    {
+      "question_id": 159,
+      "category_id": 11,
+      "question_text": "What is the name of the wizarding high court that judges serious magic violations?",
+      "answer_text": "Wizengamot",
+      "incorrect_answer_1": "Magical Law Enforcement",
+      "incorrect_answer_2": "Hall of Records",
+      "score_value": 800
+    },
+    {
+      "question_id": 160,
+      "category_id": 11,
+      "question_text": "What room in the Department of Mysteries contains glowing prophecy spheres?",
+      "answer_text": "Hall of Prophecy",
+      "incorrect_answer_1": "Hall of Records",
+      "incorrect_answer_2": "Chamber of Thought",
+      "score_value": 1000
+    },
+    {
+      "question_id": 161,
+      "category_id": 11,
+      "question_text": "Who became Minister for Magic after the Battle of Hogwarts?",
+      "answer_text": "Kingsley Shacklebolt",
+      "incorrect_answer_1": "Rufus Scrimgeour",
+      "incorrect_answer_2": "Arthur Weasley",
+      "score_value": 200
+    },
+    {
+      "question_id": 162,
+      "category_id": 11,
+      "question_text": "What Ministry transport method uses fireplaces and green powder?",
+      "answer_text": "Floo Network",
+      "incorrect_answer_1": "Apparition",
+      "incorrect_answer_2": "Portkey",
+      "score_value": 400
+    },
+    {
+      "question_id": 163,
+      "category_id": 11,
+      "question_text": "What registry records every spell cast by underage wizards?",
+      "answer_text": "The Trace",
+      "incorrect_answer_1": "Sneakoscope",
+      "incorrect_answer_2": "Secrecy Sensor",
+      "score_value": 600
+    },
+    {
+      "question_id": 164,
+      "category_id": 11,
+      "question_text": "What derelict London store hides St Mungo's Hospital for Magical Maladies?",
+      "answer_text": "Purge and Dowse Ltd",
+      "incorrect_answer_1": "Eeylops Owl Emporium",
+      "incorrect_answer_2": "Twilfitt and Tatting's",
+      "score_value": 800
+    },
+    {
+      "question_id": 165,
+      "category_id": 11,
+      "question_text": "What Ministry department classifies and regulates magical creatures?",
+      "answer_text": "Department for the Regulation and Control of Magical Creatures",
+      "incorrect_answer_1": "Department of Magical Transportation",
+      "incorrect_answer_2": "Department of International Magical Cooperation",
+      "score_value": 1000
+    },
+    {
+      "question_id": 166,
+      "category_id": 12,
+      "question_text": "What Deathly Hallow renders its wearer invisible?",
+      "answer_text": "Invisibility Cloak",
+      "incorrect_answer_1": "Disillusionment Charm",
+      "incorrect_answer_2": "Bedazzling Hex",
+      "score_value": 200
+    },
+    {
+      "question_id": 167,
+      "category_id": 12,
+      "question_text": "What is the most powerful wand in existence, one of the three Deathly Hallows?",
+      "answer_text": "Elder Wand",
+      "incorrect_answer_1": "Wand of Destiny",
+      "incorrect_answer_2": "Ollivander's Special",
+      "score_value": 400
+    },
+    {
+      "question_id": 168,
+      "category_id": 12,
+      "question_text": "Which Deathly Hallow allows the user to summon spirits of the dead?",
+      "answer_text": "Resurrection Stone",
+      "incorrect_answer_1": "Philosopher's Stone",
+      "incorrect_answer_2": "Sorcerer's Stone",
+      "score_value": 600
+    },
+    {
+      "question_id": 169,
+      "category_id": 12,
+      "question_text": "What magical mirror shows the viewer their deepest heart's desire?",
+      "answer_text": "Mirror of Erised",
+      "incorrect_answer_1": "Foe-Glass",
+      "incorrect_answer_2": "Two-Way Mirror",
+      "score_value": 800
+    },
+    {
+      "question_id": 170,
+      "category_id": 12,
+      "question_text": "What document shows every person's location and movement within Hogwarts?",
+      "answer_text": "Marauder's Map",
+      "incorrect_answer_1": "Hogwarts: A History",
+      "incorrect_answer_2": "Advanced Potion Making",
+      "score_value": 1000
+    },
+    {
+      "question_id": 171,
+      "category_id": 12,
+      "question_text": "What small glass ball turns red when its owner has forgotten something?",
+      "answer_text": "Remembrall",
+      "incorrect_answer_1": "Time-Turner",
+      "incorrect_answer_2": "Sneakoscope",
+      "score_value": 200
+    },
+    {
+      "question_id": 172,
+      "category_id": 12,
+      "question_text": "What magical hourglass allowed Hermione to attend multiple classes in third year?",
+      "answer_text": "Time-Turner",
+      "incorrect_answer_1": "Portkey",
+      "incorrect_answer_2": "Pensieve",
+      "score_value": 400
+    },
+    {
+      "question_id": 173,
+      "category_id": 12,
+      "question_text": "What stone basin allows the user to revisit and review extracted memories?",
+      "answer_text": "Pensieve",
+      "incorrect_answer_1": "Legilimency Mirror",
+      "incorrect_answer_2": "Memory Vial",
+      "score_value": 600
+    },
+    {
+      "question_id": 174,
+      "category_id": 12,
+      "question_text": "What device invented by Dumbledore absorbs and releases light sources?",
+      "answer_text": "Deluminator",
+      "incorrect_answer_1": "Put-Outer",
+      "incorrect_answer_2": "Light Absorber",
+      "score_value": 800
+    },
+    {
+      "question_id": 175,
+      "category_id": 12,
+      "question_text": "What goblin-made sword appears to Harry in the Chamber of Secrets?",
+      "answer_text": "Sword of Gryffindor",
+      "incorrect_answer_1": "Sword of Slytherin",
+      "incorrect_answer_2": "Excalibur",
+      "score_value": 1000
+    },
+    {
+      "question_id": 176,
+      "category_id": 12,
+      "question_text": "What whistling device detects when someone nearby is being untrustworthy?",
+      "answer_text": "Sneakoscope",
+      "incorrect_answer_1": "Dark Detector",
+      "incorrect_answer_2": "Secrecy Sensor",
+      "score_value": 200
+    },
+    {
+      "question_id": 177,
+      "category_id": 12,
+      "question_text": "What enchanted Muggle vehicle did Arthur Weasley illegally modify to fly?",
+      "answer_text": "Flying Ford Anglia",
+      "incorrect_answer_1": "Nimbus 2000",
+      "incorrect_answer_2": "Magic Broomstick",
+      "score_value": 400
+    },
+    {
+      "question_id": 178,
+      "category_id": 12,
+      "question_text": "What two-way communication mirrors did Sirius Black give to Harry?",
+      "answer_text": "Two-Way Mirror",
+      "incorrect_answer_1": "Foe-Glass",
+      "incorrect_answer_2": "Scrying Bowl",
+      "score_value": 600
+    },
+    {
+      "question_id": 179,
+      "category_id": 12,
+      "question_text": "What Weasley family clock has hands pointing to life states such as \"mortal peril\"?",
+      "answer_text": "The Weasley Family Clock",
+      "incorrect_answer_1": "Sorting Hat Timer",
+      "incorrect_answer_2": "Hogwarts Crest",
+      "score_value": 800
+    },
+    {
+      "question_id": 180,
+      "category_id": 12,
+      "question_text": "Which magical Hogwarts artifact owned by Godric Gryffindor can speak?",
+      "answer_text": "Sorting Hat",
+      "incorrect_answer_1": "Goblin's Coif",
+      "incorrect_answer_2": "Witch's Hat",
+      "score_value": 1000
+    },
+    {
+      "question_id": 181,
+      "category_id": 13,
+      "question_text": "Who was Grand Master of the Jedi Order during the Clone Wars?",
+      "answer_text": "Yoda",
+      "incorrect_answer_1": "Mace Windu",
+      "incorrect_answer_2": "Ki-Adi-Mundi",
+      "score_value": 200
+    },
+    {
+      "question_id": 182,
+      "category_id": 13,
+      "question_text": "Who was known as \"The Chosen One\" destined to bring balance to the Force?",
+      "answer_text": "Anakin Skywalker",
+      "incorrect_answer_1": "Obi-Wan Kenobi",
+      "incorrect_answer_2": "Luke Skywalker",
+      "score_value": 400
+    },
+    {
+      "question_id": 183,
+      "category_id": 13,
+      "question_text": "What secret command caused clone troopers to execute all Jedi simultaneously?",
+      "answer_text": "Order 66",
+      "incorrect_answer_1": "Order 99",
+      "incorrect_answer_2": "Jedi Purge Command",
+      "score_value": 600
+    },
+    {
+      "question_id": 184,
+      "category_id": 13,
+      "question_text": "What title is given to a Jedi apprentice assigned to a Jedi Master?",
+      "answer_text": "Padawan",
+      "incorrect_answer_1": "Youngling",
+      "incorrect_answer_2": "Initiate",
+      "score_value": 800
+    },
+    {
+      "question_id": 185,
+      "category_id": 13,
+      "question_text": "Which Jedi Master discovered Anakin Skywalker on Tatooine and believed he was the Chosen One?",
+      "answer_text": "Qui-Gon Jinn",
+      "incorrect_answer_1": "Mace Windu",
+      "incorrect_answer_2": "Kit Fisto",
+      "score_value": 1000
+    },
+    {
+      "question_id": 186,
+      "category_id": 13,
+      "question_text": "On what planet was the Jedi Temple located during the Republic era?",
+      "answer_text": "Coruscant",
+      "incorrect_answer_1": "Dagobah",
+      "incorrect_answer_2": "Naboo",
+      "score_value": 200
+    },
+    {
+      "question_id": 187,
+      "category_id": 13,
+      "question_text": "Which Jedi Master wielded a unique purple lightsaber?",
+      "answer_text": "Mace Windu",
+      "incorrect_answer_1": "Yoda",
+      "incorrect_answer_2": "Ki-Adi-Mundi",
+      "score_value": 400
+    },
+    {
+      "question_id": 188,
+      "category_id": 13,
+      "question_text": "What microscopic life forms indicate a person's Force sensitivity?",
+      "answer_text": "Midi-chlorians",
+      "incorrect_answer_1": "Force crystals",
+      "incorrect_answer_2": "Kyber particles",
+      "score_value": 600
+    },
+    {
+      "question_id": 189,
+      "category_id": 13,
+      "question_text": "Who trained Anakin Skywalker as a Jedi Knight?",
+      "answer_text": "Obi-Wan Kenobi",
+      "incorrect_answer_1": "Qui-Gon Jinn",
+      "incorrect_answer_2": "Mace Windu",
+      "score_value": 800
+    },
+    {
+      "question_id": 190,
+      "category_id": 13,
+      "question_text": "Who was Anakin Skywalker's Padawan learner during the Clone Wars?",
+      "answer_text": "Ahsoka Tano",
+      "incorrect_answer_1": "Barriss Offee",
+      "incorrect_answer_2": "Luminara Unduli",
+      "score_value": 1000
+    },
+    {
+      "question_id": 191,
+      "category_id": 13,
+      "question_text": "Which Jedi Master left the Order, became Count Dooku, and led the Separatists?",
+      "answer_text": "Count Dooku",
+      "incorrect_answer_1": "General Grievous",
+      "incorrect_answer_2": "Asajj Ventress",
+      "score_value": 200
+    },
+    {
+      "question_id": 192,
+      "category_id": 13,
+      "question_text": "What powers the blade of a lightsaber?",
+      "answer_text": "Kyber crystal",
+      "incorrect_answer_1": "Plasma crystal",
+      "incorrect_answer_2": "Force gem",
+      "score_value": 400
+    },
+    {
+      "question_id": 193,
+      "category_id": 13,
+      "question_text": "Which Jedi survived Order 66 and became a hermit on Tatooine to watch over Luke?",
+      "answer_text": "Obi-Wan Kenobi",
+      "incorrect_answer_1": "Mace Windu",
+      "incorrect_answer_2": "Kit Fisto",
+      "score_value": 600
+    },
+    {
+      "question_id": 194,
+      "category_id": 13,
+      "question_text": "On what isolated island planet did Luke Skywalker live in exile?",
+      "answer_text": "Ahch-To",
+      "incorrect_answer_1": "Dagobah",
+      "incorrect_answer_2": "Jedha",
+      "score_value": 800
+    },
+    {
+      "question_id": 195,
+      "category_id": 13,
+      "question_text": "Which Jedi survived Order 66 and trained Ezra Bridger in Star Wars Rebels?",
+      "answer_text": "Kanan Jarrus",
+      "incorrect_answer_1": "Cal Kestis",
+      "incorrect_answer_2": "Ahsoka Tano",
+      "score_value": 1000
+    },
+    {
+      "question_id": 196,
+      "category_id": 14,
+      "question_text": "Who is the Sith Lord known as Darth Sidious?",
+      "answer_text": "Emperor Palpatine",
+      "incorrect_answer_1": "Count Dooku",
+      "incorrect_answer_2": "Darth Maul",
+      "score_value": 200
+    },
+    {
+      "question_id": 197,
+      "category_id": 14,
+      "question_text": "What was Anakin Skywalker's Sith name after turning to the dark side?",
+      "answer_text": "Darth Vader",
+      "incorrect_answer_1": "Darth Maul",
+      "incorrect_answer_2": "Darth Tyranus",
+      "score_value": 400
+    },
+    {
+      "question_id": 198,
+      "category_id": 14,
+      "question_text": "What Sith doctrine states there can only be two Sith at one time?",
+      "answer_text": "Rule of Two",
+      "incorrect_answer_1": "Rule of One",
+      "incorrect_answer_2": "Sith Code",
+      "score_value": 600
+    },
+    {
+      "question_id": 199,
+      "category_id": 14,
+      "question_text": "Which Sith Lord discovered how to cheat death through midi-chlorian manipulation?",
+      "answer_text": "Darth Plagueis",
+      "incorrect_answer_1": "Darth Sidious",
+      "incorrect_answer_2": "Darth Bane",
+      "score_value": 800
+    },
+    {
+      "question_id": 200,
+      "category_id": 14,
+      "question_text": "Which ancient Sith Lord established the Rule of Two?",
+      "answer_text": "Darth Bane",
+      "incorrect_answer_1": "Darth Revan",
+      "incorrect_answer_2": "Darth Tenebrous",
+      "score_value": 1000
+    },
+    {
+      "question_id": 201,
+      "category_id": 14,
+      "question_text": "Which Sith Lord was cut in half by Obi-Wan Kenobi at the Battle of Naboo?",
+      "answer_text": "Darth Maul",
+      "incorrect_answer_1": "Count Dooku",
+      "incorrect_answer_2": "Darth Vader",
+      "score_value": 200
+    },
+    {
+      "question_id": 202,
+      "category_id": 14,
+      "question_text": "What color are Sith lightsabers typically?",
+      "answer_text": "Red",
+      "incorrect_answer_1": "Purple",
+      "incorrect_answer_2": "Orange",
+      "score_value": 400
+    },
+    {
+      "question_id": 203,
+      "category_id": 14,
+      "question_text": "What horned species is Darth Maul?",
+      "answer_text": "Zabrak",
+      "incorrect_answer_1": "Twi'lek",
+      "incorrect_answer_2": "Togruta",
+      "score_value": 600
+    },
+    {
+      "question_id": 204,
+      "category_id": 14,
+      "question_text": "Who is the dark side villain of the sequel trilogy, grandson of Darth Vader?",
+      "answer_text": "Kylo Ren",
+      "incorrect_answer_1": "Captain Phasma",
+      "incorrect_answer_2": "General Hux",
+      "score_value": 800
+    },
+    {
+      "question_id": 205,
+      "category_id": 14,
+      "question_text": "What was Count Dooku's Sith name?",
+      "answer_text": "Darth Tyranus",
+      "incorrect_answer_1": "Darth Plagueis",
+      "incorrect_answer_2": "Darth Tenebrous",
+      "score_value": 1000
+    },
+    {
+      "question_id": 206,
+      "category_id": 14,
+      "question_text": "What is the ancient Sith home world?",
+      "answer_text": "Korriban",
+      "incorrect_answer_1": "Mustafar",
+      "incorrect_answer_2": "Exegol",
+      "score_value": 200
+    },
+    {
+      "question_id": 207,
+      "category_id": 14,
+      "question_text": "Who was Palpatine's Sith Master, whom Palpatine eventually killed in his sleep?",
+      "answer_text": "Darth Plagueis",
+      "incorrect_answer_1": "Darth Tenebrous",
+      "incorrect_answer_2": "Darth Maul",
+      "score_value": 400
+    },
+    {
+      "question_id": 208,
+      "category_id": 14,
+      "question_text": "How do Sith create the red color of their lightsaber crystals?",
+      "answer_text": "By bleeding a kyber crystal through dark side emotion",
+      "incorrect_answer_1": "By dyeing the crystal in Sith alchemical fluid",
+      "incorrect_answer_2": "By mining red crystals from Korriban",
+      "score_value": 600
+    },
+    {
+      "question_id": 209,
+      "category_id": 14,
+      "question_text": "Which Sith Lord killed Qui-Gon Jinn on Naboo?",
+      "answer_text": "Darth Maul",
+      "incorrect_answer_1": "Darth Vader",
+      "incorrect_answer_2": "Count Dooku",
+      "score_value": 800
+    },
+    {
+      "question_id": 210,
+      "category_id": 14,
+      "question_text": "On what hidden Sith planet did Palpatine rebuild his fleet of Star Destroyers?",
+      "answer_text": "Exegol",
+      "incorrect_answer_1": "Mustafar",
+      "incorrect_answer_2": "Moraband",
+      "score_value": 1000
+    },
+    {
+      "question_id": 211,
+      "category_id": 15,
+      "question_text": "Who was the smuggler captain of the Millennium Falcon?",
+      "answer_text": "Han Solo",
+      "incorrect_answer_1": "Luke Skywalker",
+      "incorrect_answer_2": "Lando Calrissian",
+      "score_value": 200
+    },
+    {
+      "question_id": 212,
+      "category_id": 15,
+      "question_text": "Who sent the distress message hidden inside R2-D2 at the start of A New Hope?",
+      "answer_text": "Princess Leia",
+      "incorrect_answer_1": "Padme Amidala",
+      "incorrect_answer_2": "Mon Mothma",
+      "score_value": 400
+    },
+    {
+      "question_id": 213,
+      "category_id": 15,
+      "question_text": "What Wookiee is Han Solo's loyal co-pilot and best friend?",
+      "answer_text": "Chewbacca",
+      "incorrect_answer_1": "Jar Jar Binks",
+      "incorrect_answer_2": "Wicket",
+      "score_value": 600
+    },
+    {
+      "question_id": 214,
+      "category_id": 15,
+      "question_text": "Which bounty hunter delivered Han Solo frozen in carbonite to Jabba the Hutt?",
+      "answer_text": "Boba Fett",
+      "incorrect_answer_1": "Jango Fett",
+      "incorrect_answer_2": "IG-88",
+      "score_value": 800
+    },
+    {
+      "question_id": 215,
+      "category_id": 15,
+      "question_text": "Which crime lord was killed by Princess Leia aboard his sail barge over the Sarlacc pit?",
+      "answer_text": "Jabba the Hutt",
+      "incorrect_answer_1": "Cad Bane",
+      "incorrect_answer_2": "Ziro the Hutt",
+      "score_value": 1000
+    },
+    {
+      "question_id": 216,
+      "category_id": 15,
+      "question_text": "Which protocol droid is fluent in over six million forms of communication?",
+      "answer_text": "C-3PO",
+      "incorrect_answer_1": "R2-D2",
+      "incorrect_answer_2": "BB-8",
+      "score_value": 200
+    },
+    {
+      "question_id": 217,
+      "category_id": 15,
+      "question_text": "Who was the former owner of the Millennium Falcon before Han Solo won it?",
+      "answer_text": "Lando Calrissian",
+      "incorrect_answer_1": "Han Solo",
+      "incorrect_answer_2": "Wedge Antilles",
+      "score_value": 400
+    },
+    {
+      "question_id": 218,
+      "category_id": 15,
+      "question_text": "Which scavenger from the desert planet Jakku becomes the hero of the sequel trilogy?",
+      "answer_text": "Rey",
+      "incorrect_answer_1": "Jyn Erso",
+      "incorrect_answer_2": "Rose Tico",
+      "score_value": 600
+    },
+    {
+      "question_id": 219,
+      "category_id": 15,
+      "question_text": "Which former First Order stormtrooper defects to join the Resistance?",
+      "answer_text": "Finn",
+      "incorrect_answer_1": "Poe Dameron",
+      "incorrect_answer_2": "Cassian Andor",
+      "score_value": 800
+    },
+    {
+      "question_id": 220,
+      "category_id": 15,
+      "question_text": "What is the real name of the Mandalorian bounty hunter known as Mando?",
+      "answer_text": "Din Djarin",
+      "incorrect_answer_1": "Boba Fett",
+      "incorrect_answer_2": "Cad Bane",
+      "score_value": 1000
+    },
+    {
+      "question_id": 221,
+      "category_id": 15,
+      "question_text": "Who was the Queen and later Senator of Naboo who secretly married Anakin Skywalker?",
+      "answer_text": "Padme Amidala",
+      "incorrect_answer_1": "Queen Jamillia",
+      "incorrect_answer_2": "Dorme",
+      "score_value": 200
+    },
+    {
+      "question_id": 222,
+      "category_id": 15,
+      "question_text": "Who raised Luke Skywalker on Tatooine?",
+      "answer_text": "Owen and Beru Lars",
+      "incorrect_answer_1": "Obi-Wan Kenobi",
+      "incorrect_answer_2": "Bail Organa",
+      "score_value": 400
+    },
+    {
+      "question_id": 223,
+      "category_id": 15,
+      "question_text": "What is the real name of the character popularly known as Baby Yoda in The Mandalorian?",
+      "answer_text": "Grogu",
+      "incorrect_answer_1": "Yoda Jr.",
+      "incorrect_answer_2": "Yaddle",
+      "score_value": 600
+    },
+    {
+      "question_id": 224,
+      "category_id": 15,
+      "question_text": "Who left the Jedi Order and later starred in their own Disney+ series?",
+      "answer_text": "Ahsoka Tano",
+      "incorrect_answer_1": "Barriss Offee",
+      "incorrect_answer_2": "Shaak Ti",
+      "score_value": 800
+    },
+    {
+      "question_id": 225,
+      "category_id": 15,
+      "question_text": "Who commanded the first Death Star and ordered the destruction of Alderaan?",
+      "answer_text": "Grand Moff Tarkin",
+      "incorrect_answer_1": "Admiral Motti",
+      "incorrect_answer_2": "Director Krennic",
+      "score_value": 1000
+    },
+    {
+      "question_id": 226,
+      "category_id": 16,
+      "question_text": "On what desert planet did Luke Skywalker grow up with his aunt and uncle?",
+      "answer_text": "Tatooine",
+      "incorrect_answer_1": "Jakku",
+      "incorrect_answer_2": "Jedha",
+      "score_value": 200
+    },
+    {
+      "question_id": 227,
+      "category_id": 16,
+      "question_text": "What ice planet served as the Rebel Alliance's Echo Base in The Empire Strikes Back?",
+      "answer_text": "Hoth",
+      "incorrect_answer_1": "Endor",
+      "incorrect_answer_2": "Yavin 4",
+      "score_value": 400
+    },
+    {
+      "question_id": 228,
+      "category_id": 16,
+      "question_text": "On what swamp planet did Yoda live in exile for nearly two decades?",
+      "answer_text": "Dagobah",
+      "incorrect_answer_1": "Ahch-To",
+      "incorrect_answer_2": "Lothal",
+      "score_value": 600
+    },
+    {
+      "question_id": 229,
+      "category_id": 16,
+      "question_text": "What city-covered planet served as the capital of the Galactic Republic?",
+      "answer_text": "Coruscant",
+      "incorrect_answer_1": "Chandrila",
+      "incorrect_answer_2": "Hosnian Prime",
+      "score_value": 800
+    },
+    {
+      "question_id": 230,
+      "category_id": 16,
+      "question_text": "Which peaceful planet was destroyed by the Death Star as a demonstration of Imperial power?",
+      "answer_text": "Alderaan",
+      "incorrect_answer_1": "Naboo",
+      "incorrect_answer_2": "Corellia",
+      "score_value": 1000
+    },
+    {
+      "question_id": 231,
+      "category_id": 16,
+      "question_text": "On what forest moon did the Ewoks live and aid the Rebel Alliance?",
+      "answer_text": "Endor",
+      "incorrect_answer_1": "Yavin 4",
+      "incorrect_answer_2": "Takodana",
+      "score_value": 200
+    },
+    {
+      "question_id": 232,
+      "category_id": 16,
+      "question_text": "On what volcanic planet did Obi-Wan Kenobi and Anakin Skywalker fight their climactic duel?",
+      "answer_text": "Mustafar",
+      "incorrect_answer_1": "Dathomir",
+      "incorrect_answer_2": "Exegol",
+      "score_value": 400
+    },
+    {
+      "question_id": 233,
+      "category_id": 16,
+      "question_text": "What planet is home to the Gungans and the human city of Theed, ruled by Queen Amidala?",
+      "answer_text": "Naboo",
+      "incorrect_answer_1": "Geonosis",
+      "incorrect_answer_2": "Rodia",
+      "score_value": 600
+    },
+    {
+      "question_id": 234,
+      "category_id": 16,
+      "question_text": "On what ocean planet were the clone troopers of the Republic created?",
+      "answer_text": "Kamino",
+      "incorrect_answer_1": "Mandalore",
+      "incorrect_answer_2": "Mon Cala",
+      "score_value": 800
+    },
+    {
+      "question_id": 235,
+      "category_id": 16,
+      "question_text": "What is the home planet of the Wookiees, covered in enormous trees?",
+      "answer_text": "Kashyyyk",
+      "incorrect_answer_1": "Umbara",
+      "incorrect_answer_2": "Felucia",
+      "score_value": 1000
+    },
+    {
+      "question_id": 236,
+      "category_id": 16,
+      "question_text": "What floating city in the clouds was administered by Lando Calrissian?",
+      "answer_text": "Cloud City",
+      "incorrect_answer_1": "Mos Eisley",
+      "incorrect_answer_2": "Canto Bight",
+      "score_value": 200
+    },
+    {
+      "question_id": 237,
+      "category_id": 16,
+      "question_text": "On what gas giant is Cloud City located?",
+      "answer_text": "Bespin",
+      "incorrect_answer_1": "Hoth",
+      "incorrect_answer_2": "Geonosis",
+      "score_value": 400
+    },
+    {
+      "question_id": 238,
+      "category_id": 16,
+      "question_text": "What ancient Mandalorian home world was devastated in the Night of a Thousand Tears?",
+      "answer_text": "Mandalore",
+      "incorrect_answer_1": "Concordia",
+      "incorrect_answer_2": "Zanbar",
+      "score_value": 600
+    },
+    {
+      "question_id": 239,
+      "category_id": 16,
+      "question_text": "On what planet did the Resistance make their last stand against the First Order in The Last Jedi?",
+      "answer_text": "Crait",
+      "incorrect_answer_1": "Lothal",
+      "incorrect_answer_2": "Malachor",
+      "score_value": 800
+    },
+    {
+      "question_id": 240,
+      "category_id": 16,
+      "question_text": "On what jungle planet did the Rebel Alliance establish their base before the Battle of Yavin?",
+      "answer_text": "Yavin 4",
+      "incorrect_answer_1": "Dantooine",
+      "incorrect_answer_2": "Tatooine",
+      "score_value": 1000
+    },
+    {
+      "question_id": 241,
+      "category_id": 17,
+      "question_text": "What is the name of Han Solo's ship that made the Kessel Run in less than 12 parsecs?",
+      "answer_text": "Millennium Falcon",
+      "incorrect_answer_1": "Slave I",
+      "incorrect_answer_2": "Ghost",
+      "score_value": 200
+    },
+    {
+      "question_id": 242,
+      "category_id": 17,
+      "question_text": "What single-pilot Rebel starfighter destroyed the first Death Star?",
+      "answer_text": "X-wing",
+      "incorrect_answer_1": "Y-wing",
+      "incorrect_answer_2": "A-wing",
+      "score_value": 400
+    },
+    {
+      "question_id": 243,
+      "category_id": 17,
+      "question_text": "What four-legged Imperial armored walker assaulted the Rebel base on Hoth?",
+      "answer_text": "AT-AT",
+      "incorrect_answer_1": "AT-ST",
+      "incorrect_answer_2": "AT-TE",
+      "score_value": 600
+    },
+    {
+      "question_id": 244,
+      "category_id": 17,
+      "question_text": "What Imperial starfighter has twin ion engines and no hyperdrive?",
+      "answer_text": "TIE Fighter",
+      "incorrect_answer_1": "TIE Interceptor",
+      "incorrect_answer_2": "TIE Bomber",
+      "score_value": 800
+    },
+    {
+      "question_id": 245,
+      "category_id": 17,
+      "question_text": "What is the name of the massive triangular Imperial warship?",
+      "answer_text": "Star Destroyer",
+      "incorrect_answer_1": "Star Dreadnought",
+      "incorrect_answer_2": "Imperial Cruiser",
+      "score_value": 1000
+    },
+    {
+      "question_id": 246,
+      "category_id": 17,
+      "question_text": "What was the name of Boba Fett's Firespray-class patrol craft?",
+      "answer_text": "Slave I",
+      "incorrect_answer_1": "Punishing One",
+      "incorrect_answer_2": "Razorcrest",
+      "score_value": 200
+    },
+    {
+      "question_id": 247,
+      "category_id": 17,
+      "question_text": "What two-legged Imperial walker was nicknamed the \"chicken walker\"?",
+      "answer_text": "AT-ST",
+      "incorrect_answer_1": "AT-AT",
+      "incorrect_answer_2": "AT-RT",
+      "score_value": 400
+    },
+    {
+      "question_id": 248,
+      "category_id": 17,
+      "question_text": "What was the name of Din Djarin's ship in The Mandalorian series?",
+      "answer_text": "Razor Crest",
+      "incorrect_answer_1": "Mandalorian Fighter",
+      "incorrect_answer_2": "Ghost",
+      "score_value": 600
+    },
+    {
+      "question_id": 249,
+      "category_id": 17,
+      "question_text": "What was the name of the main ship used by the Ghost crew in Star Wars Rebels?",
+      "answer_text": "Ghost",
+      "incorrect_answer_1": "Phantom",
+      "incorrect_answer_2": "Cavalier",
+      "score_value": 800
+    },
+    {
+      "question_id": 250,
+      "category_id": 17,
+      "question_text": "What was General Grievous's massive Separatist flagship called?",
+      "answer_text": "Invisible Hand",
+      "incorrect_answer_1": "Malevolence",
+      "incorrect_answer_2": "Devastator",
+      "score_value": 1000
+    },
+    {
+      "question_id": 251,
+      "category_id": 17,
+      "question_text": "What massive Imperial space station had enough power to destroy an entire planet?",
+      "answer_text": "Death Star",
+      "incorrect_answer_1": "Starkiller Base",
+      "incorrect_answer_2": "World Devastator",
+      "score_value": 200
+    },
+    {
+      "question_id": 252,
+      "category_id": 17,
+      "question_text": "What sleek silver ship carried Queen Amidala from Naboo during the Trade Federation blockade?",
+      "answer_text": "Naboo Royal Starship",
+      "incorrect_answer_1": "Tantive IV",
+      "incorrect_answer_2": "Nubian Cruiser",
+      "score_value": 400
+    },
+    {
+      "question_id": 253,
+      "category_id": 17,
+      "question_text": "What was Princess Leia's diplomatic vessel captured by Darth Vader in A New Hope?",
+      "answer_text": "Tantive IV",
+      "incorrect_answer_1": "Home One",
+      "incorrect_answer_2": "Redemption",
+      "score_value": 600
+    },
+    {
+      "question_id": 254,
+      "category_id": 17,
+      "question_text": "What type of cruiser was Admiral Ackbar's flagship Home One?",
+      "answer_text": "Mon Calamari Star Cruiser",
+      "incorrect_answer_1": "Republic Cruiser",
+      "incorrect_answer_2": "Acclamator-class",
+      "score_value": 800
+    },
+    {
+      "question_id": 255,
+      "category_id": 17,
+      "question_text": "What was the name of Darth Vader's personal Super Star Destroyer?",
+      "answer_text": "Executor",
+      "incorrect_answer_1": "Devastator",
+      "incorrect_answer_2": "Annihilator",
+      "score_value": 1000
+    },
+    {
+      "question_id": 256,
+      "category_id": 18,
+      "question_text": "What color is Luke Skywalker's first lightsaber inherited from his father?",
+      "answer_text": "Blue",
+      "incorrect_answer_1": "Red",
+      "incorrect_answer_2": "Green",
+      "score_value": 200
+    },
+    {
+      "question_id": 257,
+      "category_id": 18,
+      "question_text": "What crystal powers the blade of a lightsaber?",
+      "answer_text": "Kyber crystal",
+      "incorrect_answer_1": "Plasma crystal",
+      "incorrect_answer_2": "Force shard",
+      "score_value": 400
+    },
+    {
+      "question_id": 258,
+      "category_id": 18,
+      "question_text": "Which character used a distinctive double-bladed red lightsaber?",
+      "answer_text": "Darth Maul",
+      "incorrect_answer_1": "Darth Vader",
+      "incorrect_answer_2": "Asajj Ventress",
+      "score_value": 600
+    },
+    {
+      "question_id": 259,
+      "category_id": 18,
+      "question_text": "What color lightsaber does Yoda wield?",
+      "answer_text": "Green",
+      "incorrect_answer_1": "Blue",
+      "incorrect_answer_2": "Purple",
+      "score_value": 800
+    },
+    {
+      "question_id": 260,
+      "category_id": 18,
+      "question_text": "What is the name of the unique black-bladed lightsaber created by the first Mandalorian Jedi?",
+      "answer_text": "Darksaber",
+      "incorrect_answer_1": "Shadow blade",
+      "incorrect_answer_2": "Night saber",
+      "score_value": 1000
+    },
+    {
+      "question_id": 261,
+      "category_id": 18,
+      "question_text": "What is the name of Chewbacca's crossbow-like weapon?",
+      "answer_text": "Bowcaster",
+      "incorrect_answer_1": "Wookiee Rifle",
+      "incorrect_answer_2": "Crossbow Cannon",
+      "score_value": 200
+    },
+    {
+      "question_id": 262,
+      "category_id": 18,
+      "question_text": "What Force technique did Darth Vader frequently use to kill people at a distance?",
+      "answer_text": "Force choke",
+      "incorrect_answer_1": "Force crush",
+      "incorrect_answer_2": "Sith grip",
+      "score_value": 400
+    },
+    {
+      "question_id": 263,
+      "category_id": 18,
+      "question_text": "What blaster pistol model was Han Solo's signature weapon?",
+      "answer_text": "DL-44 heavy blaster pistol",
+      "incorrect_answer_1": "DH-17 blaster pistol",
+      "incorrect_answer_2": "E-11 blaster rifle",
+      "score_value": 600
+    },
+    {
+      "question_id": 264,
+      "category_id": 18,
+      "question_text": "What is the standard blaster rifle issued to Imperial stormtroopers?",
+      "answer_text": "E-11 blaster rifle",
+      "incorrect_answer_1": "DL-44 pistol",
+      "incorrect_answer_2": "SE-14 blaster",
+      "score_value": 800
+    },
+    {
+      "question_id": 265,
+      "category_id": 18,
+      "question_text": "What rare Mandalorian alloy can resist lightsaber strikes?",
+      "answer_text": "Beskar",
+      "incorrect_answer_1": "Durasteel",
+      "incorrect_answer_2": "Cortosis",
+      "score_value": 1000
+    },
+    {
+      "question_id": 266,
+      "category_id": 18,
+      "question_text": "What spherical explosive did Leia threaten Jabba with while disguised as a bounty hunter?",
+      "answer_text": "Thermal detonator",
+      "incorrect_answer_1": "Proton grenade",
+      "incorrect_answer_2": "Concussion mine",
+      "score_value": 200
+    },
+    {
+      "question_id": 267,
+      "category_id": 18,
+      "question_text": "What Force power does Emperor Palpatine use to attack opponents with electricity?",
+      "answer_text": "Force lightning",
+      "incorrect_answer_1": "Force storm",
+      "incorrect_answer_2": "Sith thunder",
+      "score_value": 400
+    },
+    {
+      "question_id": 268,
+      "category_id": 18,
+      "question_text": "What color is Luke Skywalker's second lightsaber which he constructs himself?",
+      "answer_text": "Green",
+      "incorrect_answer_1": "Blue",
+      "incorrect_answer_2": "White",
+      "score_value": 600
+    },
+    {
+      "question_id": 269,
+      "category_id": 18,
+      "question_text": "What type of weapon do Jawas use to disable and capture droids?",
+      "answer_text": "Ion blaster",
+      "incorrect_answer_1": "Cycler rifle",
+      "incorrect_answer_2": "Stunner pistol",
+      "score_value": 800
+    },
+    {
+      "question_id": 270,
+      "category_id": 18,
+      "question_text": "What ancient Mandalorian armor component allows the wearer to fly?",
+      "answer_text": "Jetpack",
+      "incorrect_answer_1": "Vambraces",
+      "incorrect_answer_2": "Antigravity boots",
+      "score_value": 1000
+    },
+    {
+      "question_id": 271,
+      "category_id": 19,
+      "question_text": "What are the two fundamental sides of the Force?",
+      "answer_text": "Light side and Dark side",
+      "incorrect_answer_1": "Order and Chaos",
+      "incorrect_answer_2": "Life and Death",
+      "score_value": 200
+    },
+    {
+      "question_id": 272,
+      "category_id": 19,
+      "question_text": "What microscopic organisms living in cells indicate a person's Force sensitivity?",
+      "answer_text": "Midi-chlorians",
+      "incorrect_answer_1": "Force cells",
+      "incorrect_answer_2": "Kyber atoms",
+      "score_value": 400
+    },
+    {
+      "question_id": 273,
+      "category_id": 19,
+      "question_text": "What technique allows Jedi to appear as spirits after death?",
+      "answer_text": "Force ghost",
+      "incorrect_answer_1": "Force apparition",
+      "incorrect_answer_2": "Spirit form",
+      "score_value": 600
+    },
+    {
+      "question_id": 274,
+      "category_id": 19,
+      "question_text": "What Force ability allows a user to move objects with their mind?",
+      "answer_text": "Telekinesis",
+      "incorrect_answer_1": "Force blast",
+      "incorrect_answer_2": "Force beam",
+      "score_value": 800
+    },
+    {
+      "question_id": 275,
+      "category_id": 19,
+      "question_text": "What rare Force ability demonstrated by Rey allows healing of fatal wounds?",
+      "answer_text": "Force healing",
+      "incorrect_answer_1": "Force restoration",
+      "incorrect_answer_2": "Force renewal",
+      "score_value": 1000
+    },
+    {
+      "question_id": 276,
+      "category_id": 19,
+      "question_text": "What Force ability allows a Jedi to influence the mind of a weak-willed individual?",
+      "answer_text": "Jedi mind trick",
+      "incorrect_answer_1": "Force suggestion",
+      "incorrect_answer_2": "Mental domination",
+      "score_value": 200
+    },
+    {
+      "question_id": 277,
+      "category_id": 19,
+      "question_text": "What Force sense gives the user visions of the future?",
+      "answer_text": "Force precognition",
+      "incorrect_answer_1": "Force vision",
+      "incorrect_answer_2": "Postcognition",
+      "score_value": 400
+    },
+    {
+      "question_id": 278,
+      "category_id": 19,
+      "question_text": "What is the term for the unique Force bond between Rey and Kylo Ren?",
+      "answer_text": "Force dyad",
+      "incorrect_answer_1": "Force bond",
+      "incorrect_answer_2": "Unifying Force",
+      "score_value": 600
+    },
+    {
+      "question_id": 279,
+      "category_id": 19,
+      "question_text": "Which Jedi was the first to learn to retain consciousness after death?",
+      "answer_text": "Qui-Gon Jinn",
+      "incorrect_answer_1": "Obi-Wan Kenobi",
+      "incorrect_answer_2": "Yoda",
+      "score_value": 800
+    },
+    {
+      "question_id": 280,
+      "category_id": 19,
+      "question_text": "What Force ability allows the user to read another's thoughts and memories?",
+      "answer_text": "Telepathy",
+      "incorrect_answer_1": "Psychometry",
+      "incorrect_answer_2": "Empathy",
+      "score_value": 1000
+    },
+    {
+      "question_id": 281,
+      "category_id": 19,
+      "question_text": "What Force technique enhances a Jedi's physical speed beyond normal limits?",
+      "answer_text": "Force speed",
+      "incorrect_answer_1": "Force jump",
+      "incorrect_answer_2": "Force dash",
+      "score_value": 200
+    },
+    {
+      "question_id": 282,
+      "category_id": 19,
+      "question_text": "What concept describes the energy field binding all living things in the galaxy?",
+      "answer_text": "The Force",
+      "incorrect_answer_1": "The Cosmic Web",
+      "incorrect_answer_2": "The Universal Bond",
+      "score_value": 400
+    },
+    {
+      "question_id": 283,
+      "category_id": 19,
+      "question_text": "On what mystical realm did Anakin, Obi-Wan, and Ahsoka meet the Father, Son, and Daughter?",
+      "answer_text": "Mortis",
+      "incorrect_answer_1": "Ahch-To",
+      "incorrect_answer_2": "Dathomir",
+      "score_value": 600
+    },
+    {
+      "question_id": 284,
+      "category_id": 19,
+      "question_text": "What Force technique allows seeing through the eyes of another being at a distance?",
+      "answer_text": "Force sight",
+      "incorrect_answer_1": "Force bond",
+      "incorrect_answer_2": "Remote viewing",
+      "score_value": 800
+    },
+    {
+      "question_id": 285,
+      "category_id": 19,
+      "question_text": "What dark side technique shields a Force-user's thoughts from Jedi probing?",
+      "answer_text": "Occlusion and mental shielding",
+      "incorrect_answer_1": "Dark cloak",
+      "incorrect_answer_2": "Shadow mind",
+      "score_value": 1000
+    },
+    {
+      "question_id": 286,
+      "category_id": 20,
+      "question_text": "On what planet did the Clone Wars begin with the Battle of Geonosis?",
+      "answer_text": "Geonosis",
+      "incorrect_answer_1": "Naboo",
+      "incorrect_answer_2": "Coruscant",
+      "score_value": 200
+    },
+    {
+      "question_id": 287,
+      "category_id": 20,
+      "question_text": "On what ocean planet were the clone troopers of the Republic created?",
+      "answer_text": "Kamino",
+      "incorrect_answer_1": "Coruscant",
+      "incorrect_answer_2": "Mandalore",
+      "score_value": 400
+    },
+    {
+      "question_id": 288,
+      "category_id": 20,
+      "question_text": "Who was the genetic template for all of the Republic's clone troopers?",
+      "answer_text": "Jango Fett",
+      "incorrect_answer_1": "Boba Fett",
+      "incorrect_answer_2": "Han Solo",
+      "score_value": 600
+    },
+    {
+      "question_id": 289,
+      "category_id": 20,
+      "question_text": "Which cyborg general commanded the Separatist Droid Army during the Clone Wars?",
+      "answer_text": "General Grievous",
+      "incorrect_answer_1": "Asajj Ventress",
+      "incorrect_answer_2": "Count Dooku",
+      "score_value": 800
+    },
+    {
+      "question_id": 290,
+      "category_id": 20,
+      "question_text": "What secret order caused clone troopers to simultaneously execute all Jedi?",
+      "answer_text": "Order 66",
+      "incorrect_answer_1": "Order 77",
+      "incorrect_answer_2": "The Final Command",
+      "score_value": 1000
+    },
+    {
+      "question_id": 291,
+      "category_id": 20,
+      "question_text": "Who was Anakin Skywalker's Padawan learner during the Clone Wars?",
+      "answer_text": "Ahsoka Tano",
+      "incorrect_answer_1": "Barriss Offee",
+      "incorrect_answer_2": "Luminara Unduli",
+      "score_value": 200
+    },
+    {
+      "question_id": 292,
+      "category_id": 20,
+      "question_text": "What is the full name of the Separatist political organization?",
+      "answer_text": "Confederacy of Independent Systems",
+      "incorrect_answer_1": "Separatist Alliance",
+      "incorrect_answer_2": "Trade Federation",
+      "score_value": 400
+    },
+    {
+      "question_id": 293,
+      "category_id": 20,
+      "question_text": "Which clone captain served directly under Anakin Skywalker throughout the Clone Wars?",
+      "answer_text": "Captain Rex",
+      "incorrect_answer_1": "Commander Cody",
+      "incorrect_answer_2": "Commander Fox",
+      "score_value": 600
+    },
+    {
+      "question_id": 294,
+      "category_id": 20,
+      "question_text": "Who was the pacifist Duchess of Mandalore during the Clone Wars?",
+      "answer_text": "Duchess Satine Kryze",
+      "incorrect_answer_1": "Bo-Katan Kryze",
+      "incorrect_answer_2": "Ahsoka Tano",
+      "score_value": 800
+    },
+    {
+      "question_id": 295,
+      "category_id": 20,
+      "question_text": "What is the informal name for the group of mutated elite clone troopers with enhanced abilities?",
+      "answer_text": "The Bad Batch",
+      "incorrect_answer_1": "Clone Force 77",
+      "incorrect_answer_2": "Domino Squad",
+      "score_value": 1000
+    },
+    {
+      "question_id": 296,
+      "category_id": 20,
+      "question_text": "Which Jedi secretly commissioned the creation of the clone army years before the war?",
+      "answer_text": "Sifo-Dyas",
+      "incorrect_answer_1": "Count Dooku",
+      "incorrect_answer_2": "Palpatine",
+      "score_value": 200
+    },
+    {
+      "question_id": 297,
+      "category_id": 20,
+      "question_text": "What is the standard Separatist infantry battle droid?",
+      "answer_text": "B1 battle droid",
+      "incorrect_answer_1": "B2 super battle droid",
+      "incorrect_answer_2": "Commando droid",
+      "score_value": 400
+    },
+    {
+      "question_id": 298,
+      "category_id": 20,
+      "question_text": "On what dark lightless planet did the 501st Legion fight under treacherous General Krell?",
+      "answer_text": "Umbara",
+      "incorrect_answer_1": "Geonosis",
+      "incorrect_answer_2": "Christophsis",
+      "score_value": 600
+    },
+    {
+      "question_id": 299,
+      "category_id": 20,
+      "question_text": "Where did the climactic Siege of Mandalore take place near the end of the Clone Wars?",
+      "answer_text": "Mandalore",
+      "incorrect_answer_1": "Geonosis",
+      "incorrect_answer_2": "Utapau",
+      "score_value": 800
+    },
+    {
+      "question_id": 300,
+      "category_id": 20,
+      "question_text": "What was the name of the Republic's primary warship during the Clone Wars?",
+      "answer_text": "Venator-class Star Destroyer",
+      "incorrect_answer_1": "Acclamator-class",
+      "incorrect_answer_2": "Victory-class Star Destroyer",
+      "score_value": 1000
+    },
+    {
+      "question_id": 301,
+      "category_id": 21,
+      "question_text": "Who commanded the first Death Star as Grand Moff?",
+      "answer_text": "Grand Moff Tarkin",
+      "incorrect_answer_1": "Admiral Motti",
+      "incorrect_answer_2": "Director Krennic",
+      "score_value": 200
+    },
+    {
+      "question_id": 302,
+      "category_id": 21,
+      "question_text": "What are the white-armored infantry soldiers of the Galactic Empire called?",
+      "answer_text": "Stormtroopers",
+      "incorrect_answer_1": "Clone troopers",
+      "incorrect_answer_2": "Scout troopers",
+      "score_value": 400
+    },
+    {
+      "question_id": 303,
+      "category_id": 21,
+      "question_text": "Who declared himself Emperor and transformed the Galactic Republic into the Empire?",
+      "answer_text": "Palpatine",
+      "incorrect_answer_1": "Mas Amedda",
+      "incorrect_answer_2": "Grand Moff Tarkin",
+      "score_value": 600
+    },
+    {
+      "question_id": 304,
+      "category_id": 21,
+      "question_text": "What massive superweapon the size of a small moon was the Empire's greatest achievement?",
+      "answer_text": "Death Star",
+      "incorrect_answer_1": "Eclipse",
+      "incorrect_answer_2": "World Devastator",
+      "score_value": 800
+    },
+    {
+      "question_id": 305,
+      "category_id": 21,
+      "question_text": "What is the standard starfighter of the Imperial Navy with no hyperdrive or shields?",
+      "answer_text": "TIE Fighter",
+      "incorrect_answer_1": "TIE Interceptor",
+      "incorrect_answer_2": "TIE Bomber",
+      "score_value": 1000
+    },
+    {
+      "question_id": 306,
+      "category_id": 21,
+      "question_text": "Who served as the Supreme Commander of the Imperial Military?",
+      "answer_text": "Darth Vader",
+      "incorrect_answer_1": "Grand Moff Tarkin",
+      "incorrect_answer_2": "Admiral Ozzel",
+      "score_value": 200
+    },
+    {
+      "question_id": 307,
+      "category_id": 21,
+      "question_text": "What four-legged walker did the Empire use to assault the Rebel base on Hoth?",
+      "answer_text": "AT-AT walker",
+      "incorrect_answer_1": "AT-ST walker",
+      "incorrect_answer_2": "AT-TE walker",
+      "score_value": 400
+    },
+    {
+      "question_id": 308,
+      "category_id": 21,
+      "question_text": "What is the name of the Empire's secret intelligence and security agency?",
+      "answer_text": "Imperial Security Bureau",
+      "incorrect_answer_1": "Imperial Intelligence",
+      "incorrect_answer_2": "Inquisitorius",
+      "score_value": 600
+    },
+    {
+      "question_id": 309,
+      "category_id": 21,
+      "question_text": "What planet was destroyed by the Death Star as a demonstration of power?",
+      "answer_text": "Alderaan",
+      "incorrect_answer_1": "Jedha",
+      "incorrect_answer_2": "Scarif",
+      "score_value": 800
+    },
+    {
+      "question_id": 310,
+      "category_id": 21,
+      "question_text": "What was the name of Darth Vader's personal Super Star Destroyer?",
+      "answer_text": "Executor",
+      "incorrect_answer_1": "Devastator",
+      "incorrect_answer_2": "Annihilator",
+      "score_value": 1000
+    },
+    {
+      "question_id": 311,
+      "category_id": 21,
+      "question_text": "What organization arose from the ashes of the Galactic Empire after the Battle of Endor?",
+      "answer_text": "First Order",
+      "incorrect_answer_1": "Imperial Remnant",
+      "incorrect_answer_2": "Shadow Empire",
+      "score_value": 200
+    },
+    {
+      "question_id": 312,
+      "category_id": 21,
+      "question_text": "Which blue-skinned Chiss Grand Admiral was one of the Empire's greatest military strategists?",
+      "answer_text": "Grand Admiral Thrawn",
+      "incorrect_answer_1": "Admiral Piett",
+      "incorrect_answer_2": "General Veers",
+      "score_value": 400
+    },
+    {
+      "question_id": 313,
+      "category_id": 21,
+      "question_text": "On what tropical planet were the Death Star plans stolen by Rogue One?",
+      "answer_text": "Scarif",
+      "incorrect_answer_1": "Endor",
+      "incorrect_answer_2": "Hoth",
+      "score_value": 600
+    },
+    {
+      "question_id": 314,
+      "category_id": 21,
+      "question_text": "Who oversaw the construction of the Death Star for the Empire?",
+      "answer_text": "Director Orson Krennic",
+      "incorrect_answer_1": "Grand Moff Tarkin",
+      "incorrect_answer_2": "Darth Vader",
+      "score_value": 800
+    },
+    {
+      "question_id": 315,
+      "category_id": 21,
+      "question_text": "What is the name of the Empire's organization of dark-side Force users who hunt Jedi survivors?",
+      "answer_text": "Inquisitorius",
+      "incorrect_answer_1": "Sith Acolytes",
+      "incorrect_answer_2": "Dark Troopers",
+      "score_value": 1000
+    },
+    {
+      "question_id": 316,
+      "category_id": 22,
+      "question_text": "What jungle planet housed the Rebel Alliance's primary base before the Battle of Yavin?",
+      "answer_text": "Yavin 4",
+      "incorrect_answer_1": "Dantooine",
+      "incorrect_answer_2": "Tatooine",
+      "score_value": 200
+    },
+    {
+      "question_id": 317,
+      "category_id": 22,
+      "question_text": "Who fired the proton torpedoes that destroyed the first Death Star?",
+      "answer_text": "Luke Skywalker",
+      "incorrect_answer_1": "Wedge Antilles",
+      "incorrect_answer_2": "Biggs Darklighter",
+      "score_value": 400
+    },
+    {
+      "question_id": 318,
+      "category_id": 22,
+      "question_text": "Who was the civilian leader and co-founder of the Rebel Alliance?",
+      "answer_text": "Mon Mothma",
+      "incorrect_answer_1": "Princess Leia",
+      "incorrect_answer_2": "Admiral Ackbar",
+      "score_value": 600
+    },
+    {
+      "question_id": 319,
+      "category_id": 22,
+      "question_text": "Which Mon Calamari admiral famously exclaimed \"It's a trap!\" at the Battle of Endor?",
+      "answer_text": "Admiral Ackbar",
+      "incorrect_answer_1": "Admiral Raddus",
+      "incorrect_answer_2": "Admiral Ozzel",
+      "score_value": 800
+    },
+    {
+      "question_id": 320,
+      "category_id": 22,
+      "question_text": "What was Luke Skywalker's call sign during the Battle of Yavin?",
+      "answer_text": "Red Five",
+      "incorrect_answer_1": "Rogue One",
+      "incorrect_answer_2": "Gold Leader",
+      "score_value": 1000
+    },
+    {
+      "question_id": 321,
+      "category_id": 22,
+      "question_text": "Which species native to Endor helped the Rebels defeat the Empire at the Battle of Endor?",
+      "answer_text": "Ewoks",
+      "incorrect_answer_1": "Mon Calamari",
+      "incorrect_answer_2": "Gungans",
+      "score_value": 200
+    },
+    {
+      "question_id": 322,
+      "category_id": 22,
+      "question_text": "Who stole the Death Star plans and transmitted them to the Rebel Alliance in Rogue One?",
+      "answer_text": "Jyn Erso and Cassian Andor",
+      "incorrect_answer_1": "Luke Skywalker",
+      "incorrect_answer_2": "Princess Leia",
+      "score_value": 400
+    },
+    {
+      "question_id": 323,
+      "category_id": 22,
+      "question_text": "Who designed the Death Star and secretly built a flaw into it?",
+      "answer_text": "Galen Erso",
+      "incorrect_answer_1": "Director Krennic",
+      "incorrect_answer_2": "Grand Moff Tarkin",
+      "score_value": 600
+    },
+    {
+      "question_id": 324,
+      "category_id": 22,
+      "question_text": "What was the name of the Rebel Alliance's base on the ice planet Hoth?",
+      "answer_text": "Echo Base",
+      "incorrect_answer_1": "Ice Base Alpha",
+      "incorrect_answer_2": "Rebel Outpost Hoth",
+      "score_value": 800
+    },
+    {
+      "question_id": 325,
+      "category_id": 22,
+      "question_text": "What is the full official name of the Rebel Alliance?",
+      "answer_text": "Alliance to Restore the Republic",
+      "incorrect_answer_1": "Rebel Alliance",
+      "incorrect_answer_2": "Resistance",
+      "score_value": 1000
+    },
+    {
+      "question_id": 326,
+      "category_id": 22,
+      "question_text": "Which battle marked the Rebel Alliance's first major victory over the Galactic Empire?",
+      "answer_text": "Battle of Yavin",
+      "incorrect_answer_1": "Battle of Endor",
+      "incorrect_answer_2": "Battle of Hoth",
+      "score_value": 200
+    },
+    {
+      "question_id": 327,
+      "category_id": 22,
+      "question_text": "Who led the ground assault on the shield generator on Endor?",
+      "answer_text": "Han Solo",
+      "incorrect_answer_1": "Luke Skywalker",
+      "incorrect_answer_2": "Lando Calrissian",
+      "score_value": 400
+    },
+    {
+      "question_id": 328,
+      "category_id": 22,
+      "question_text": "Who led the attack on the second Death Star's reactor from inside the station?",
+      "answer_text": "Lando Calrissian",
+      "incorrect_answer_1": "Han Solo",
+      "incorrect_answer_2": "Wedge Antilles",
+      "score_value": 600
+    },
+    {
+      "question_id": 329,
+      "category_id": 22,
+      "question_text": "What successor to the Rebel Alliance fought against the First Order in the sequel trilogy?",
+      "answer_text": "The Resistance",
+      "incorrect_answer_1": "The New Republic",
+      "incorrect_answer_2": "The Alliance Remnant",
+      "score_value": 800
+    },
+    {
+      "question_id": 330,
+      "category_id": 22,
+      "question_text": "Who was the Rebel spy who infiltrated the Imperial archives at Scarif in Andor?",
+      "answer_text": "Cassian Andor",
+      "incorrect_answer_1": "Han Solo",
+      "incorrect_answer_2": "Wedge Antilles",
+      "score_value": 1000
+    },
+    {
+      "question_id": 331,
+      "category_id": 23,
+      "question_text": "Who is the main Mandalorian protagonist of the Disney+ series The Mandalorian?",
+      "answer_text": "Din Djarin",
+      "incorrect_answer_1": "Boba Fett",
+      "incorrect_answer_2": "Paz Vizsla",
+      "score_value": 200
+    },
+    {
+      "question_id": 332,
+      "category_id": 23,
+      "question_text": "What rare Mandalorian metal can withstand blaster fire and lightsaber strikes?",
+      "answer_text": "Beskar",
+      "incorrect_answer_1": "Durasteel",
+      "incorrect_answer_2": "Cortosis",
+      "score_value": 400
+    },
+    {
+      "question_id": 333,
+      "category_id": 23,
+      "question_text": "What is the most famous saying of the Mandalorian creed?",
+      "answer_text": "This is the Way",
+      "incorrect_answer_1": "Mandalore forever",
+      "incorrect_answer_2": "The Way of the Warrior",
+      "score_value": 600
+    },
+    {
+      "question_id": 334,
+      "category_id": 23,
+      "question_text": "What is the ancient home world of the Mandalorian people?",
+      "answer_text": "Mandalore",
+      "incorrect_answer_1": "Concordia",
+      "incorrect_answer_2": "Kalevala",
+      "score_value": 800
+    },
+    {
+      "question_id": 335,
+      "category_id": 23,
+      "question_text": "Which Mandalorian leader claimed the Darksaber and led Mandalorian forces against the Empire?",
+      "answer_text": "Bo-Katan Kryze",
+      "incorrect_answer_1": "Duchess Satine",
+      "incorrect_answer_2": "Koska Reeves",
+      "score_value": 1000
+    },
+    {
+      "question_id": 336,
+      "category_id": 23,
+      "question_text": "Which Mandalorian warrior served as the genetic template for the Republic's clone army?",
+      "answer_text": "Jango Fett",
+      "incorrect_answer_1": "Boba Fett",
+      "incorrect_answer_2": "Pre Vizsla",
+      "score_value": 200
+    },
+    {
+      "question_id": 337,
+      "category_id": 23,
+      "question_text": "What extremist Mandalorian sect did Din Djarin grow up in?",
+      "answer_text": "Children of the Watch",
+      "incorrect_answer_1": "Death Watch",
+      "incorrect_answer_2": "Night Owls",
+      "score_value": 400
+    },
+    {
+      "question_id": 338,
+      "category_id": 23,
+      "question_text": "The Darksaber must be won in what manner to legitimately rule the Mandalorians?",
+      "answer_text": "In combat",
+      "incorrect_answer_1": "Through election",
+      "incorrect_answer_2": "By inheritance",
+      "score_value": 600
+    },
+    {
+      "question_id": 339,
+      "category_id": 23,
+      "question_text": "Who led Death Watch during the Clone Wars and briefly allied with Darth Maul?",
+      "answer_text": "Pre Vizsla",
+      "incorrect_answer_1": "Bo-Katan Kryze",
+      "incorrect_answer_2": "Sabine Wren",
+      "score_value": 800
+    },
+    {
+      "question_id": 340,
+      "category_id": 23,
+      "question_text": "What wrist-mounted tool fires grappling hooks and is standard Mandalorian equipment?",
+      "answer_text": "Vambraces",
+      "incorrect_answer_1": "Jetpack",
+      "incorrect_answer_2": "Flamethrower",
+      "score_value": 1000
+    },
+    {
+      "question_id": 341,
+      "category_id": 23,
+      "question_text": "What equipment gives Mandalorians their characteristic ability to fly?",
+      "answer_text": "Jetpack",
+      "incorrect_answer_1": "Vambraces",
+      "incorrect_answer_2": "Antigravity boots",
+      "score_value": 200
+    },
+    {
+      "question_id": 342,
+      "category_id": 23,
+      "question_text": "What Mandalorian splinter group allied with the Separatists during the Clone Wars?",
+      "answer_text": "Death Watch",
+      "incorrect_answer_1": "Nite Owls",
+      "incorrect_answer_2": "Mandalorian Liberation Front",
+      "score_value": 400
+    },
+    {
+      "question_id": 343,
+      "category_id": 23,
+      "question_text": "Which Mandalorian artist and warrior was a crew member of the Ghost in Star Wars Rebels?",
+      "answer_text": "Sabine Wren",
+      "incorrect_answer_1": "Ezra Bridger",
+      "incorrect_answer_2": "Hera Syndulla",
+      "score_value": 600
+    },
+    {
+      "question_id": 344,
+      "category_id": 23,
+      "question_text": "Who is the female Armorer who leads Din Djarin's Mandalorian covert?",
+      "answer_text": "The Armorer",
+      "incorrect_answer_1": "Bo-Katan Kryze",
+      "incorrect_answer_2": "Paz Vizsla",
+      "score_value": 800
+    },
+    {
+      "question_id": 345,
+      "category_id": 23,
+      "question_text": "Which ancient Mandalorian was both a Jedi and a Mandalorian and created the Darksaber?",
+      "answer_text": "Tarre Vizsla",
+      "incorrect_answer_1": "Pre Vizsla",
+      "incorrect_answer_2": "Mandalore the Great",
+      "score_value": 1000
+    },
+    {
+      "question_id": 346,
+      "category_id": 24,
+      "question_text": "Which astromech droid carried the Death Star plans hidden inside him?",
+      "answer_text": "R2-D2",
+      "incorrect_answer_1": "C-3PO",
+      "incorrect_answer_2": "BB-8",
+      "score_value": 200
+    },
+    {
+      "question_id": 347,
+      "category_id": 24,
+      "question_text": "Which protocol droid is fluent in over six million forms of communication?",
+      "answer_text": "C-3PO",
+      "incorrect_answer_1": "R2-D2",
+      "incorrect_answer_2": "K-2SO",
+      "score_value": 400
+    },
+    {
+      "question_id": 348,
+      "category_id": 24,
+      "question_text": "Which spherical astromech droid was Poe Dameron's loyal companion in the sequel trilogy?",
+      "answer_text": "BB-8",
+      "incorrect_answer_1": "R2-D2",
+      "incorrect_answer_2": "R5-D4",
+      "score_value": 600
+    },
+    {
+      "question_id": 349,
+      "category_id": 24,
+      "question_text": "What type of droid was IG-11 in The Mandalorian, initially hired as a bounty hunter?",
+      "answer_text": "IG-series assassin droid",
+      "incorrect_answer_1": "Super battle droid",
+      "incorrect_answer_2": "MagnaGuard droid",
+      "score_value": 800
+    },
+    {
+      "question_id": 350,
+      "category_id": 24,
+      "question_text": "What reprogrammed Imperial security droid served as Cassian Andor's companion in Rogue One?",
+      "answer_text": "K-2SO",
+      "incorrect_answer_1": "0-0-0",
+      "incorrect_answer_2": "AP-5",
+      "score_value": 1000
+    },
+    {
+      "question_id": 351,
+      "category_id": 24,
+      "question_text": "What squat power-generating droid makes only a \"gonk\" sound?",
+      "answer_text": "GNK power droid",
+      "incorrect_answer_1": "R-series astromech",
+      "incorrect_answer_2": "MSE droid",
+      "score_value": 200
+    },
+    {
+      "question_id": 352,
+      "category_id": 24,
+      "question_text": "What class of droid is C-3PO?",
+      "answer_text": "Protocol droid",
+      "incorrect_answer_1": "Astromech droid",
+      "incorrect_answer_2": "Assassin droid",
+      "score_value": 400
+    },
+    {
+      "question_id": 353,
+      "category_id": 24,
+      "question_text": "What class of droid is R2-D2?",
+      "answer_text": "Astromech droid",
+      "incorrect_answer_1": "Protocol droid",
+      "incorrect_answer_2": "Navigation droid",
+      "score_value": 600
+    },
+    {
+      "question_id": 354,
+      "category_id": 24,
+      "question_text": "Who built C-3PO from spare parts as a young boy on Tatooine?",
+      "answer_text": "Anakin Skywalker",
+      "incorrect_answer_1": "Owen Lars",
+      "incorrect_answer_2": "Watto",
+      "score_value": 800
+    },
+    {
+      "question_id": 355,
+      "category_id": 24,
+      "question_text": "What is the most common model of Separatist infantry battle droid?",
+      "answer_text": "B1 battle droid",
+      "incorrect_answer_1": "B2 super battle droid",
+      "incorrect_answer_2": "MagnaGuard",
+      "score_value": 1000
+    },
+    {
+      "question_id": 356,
+      "category_id": 24,
+      "question_text": "Which droid carried part of the map to Luke Skywalker in The Force Awakens?",
+      "answer_text": "BB-8",
+      "incorrect_answer_1": "R2-D2",
+      "incorrect_answer_2": "C-3PO",
+      "score_value": 200
+    },
+    {
+      "question_id": 357,
+      "category_id": 24,
+      "question_text": "What cantankerous C1-series astromech droid was a crew member of the Ghost in Rebels?",
+      "answer_text": "Chopper (C1-10P)",
+      "incorrect_answer_1": "R2-D2",
+      "incorrect_answer_2": "AP-5",
+      "score_value": 400
+    },
+    {
+      "question_id": 358,
+      "category_id": 24,
+      "question_text": "What type of medical droid performed surgery on Luke Skywalker after the Battle of Hoth?",
+      "answer_text": "2-1B surgical droid",
+      "incorrect_answer_1": "FX-7 medical droid",
+      "incorrect_answer_2": "GH-7 medical droid",
+      "score_value": 600
+    },
+    {
+      "question_id": 359,
+      "category_id": 24,
+      "question_text": "Battle droids were the primary ground force of which organization?",
+      "answer_text": "Confederacy of Independent Systems",
+      "incorrect_answer_1": "Galactic Republic",
+      "incorrect_answer_2": "Galactic Empire",
+      "score_value": 800
+    },
+    {
+      "question_id": 360,
+      "category_id": 24,
+      "question_text": "Which IG-series droid was reprogrammed by Kuiil to protect Grogu in The Mandalorian?",
+      "answer_text": "IG-11",
+      "incorrect_answer_1": "IG-88",
+      "incorrect_answer_2": "4-LOM",
+      "score_value": 1000
+    }
+  ]
+}
