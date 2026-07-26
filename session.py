@@ -49,22 +49,20 @@ class Session:
         return self.__round_counter == 2 and self.__spin_counter == 30
 
     # making 2 full game boards, each with 6 categories and 5 questions per category
-    def populate_questions(
-        self, questions1: list, questions2: list, categories_ids: list, fandom_id: int
-    ):
-        for id in categories_ids:
-            category1 = Category(id)
-            category2 = Category(id)
-            category1.set_fandom_id(fandom_id)
-            category2.set_fandom_id(fandom_id)
-            for question in questions1:
-                if question.get_category_id() == id:
-                    category1.add_question(question)
-            for question in questions2:
-                if question.get_category_id() == id:
-                    category2.add_question(question)
-            self.__game_board1.add_category(category1)
-            self.__game_board2.add_category(category2)
+    def populate_questions(self, db_manager, categories: list, fandom_id: int, round: int):
+        for c in categories:
+            question_list = db_manager.pull_question_list(c[0])
+            category = Category(c[0])
+            category.set_name(c[1])
+            category.set_fandom_id(fandom_id)
+            for q in question_list:
+                question = Question(question_id=q[0], question_text=q[1], correct_answer_text=q[2], incorrect_answer_1=q[3], 
+                                    incorrect_answer_2=q[4], base_score_value=q[5], multiplier=round, fandom_id=1, category_id=c[0])
+                category.add_question(question)
+            if round == 1:
+                self.__game_board1.add_category(category)
+            elif round == 2:
+                self.__game_board2.add_category(category)
 
     def update_score(self, question: "Question"):
         active_player = self.__players[self.__active_player_index]
@@ -76,3 +74,8 @@ class Session:
 
     def get_round_counter(self) -> int:
         return self.__round_counter
+
+    def get_active_game_board(self) -> GameBoard:
+        if self.__round_counter <= 1:
+            return self.__game_board1
+        return self.__game_board2

@@ -37,4 +37,10 @@ class Category:
         self.__questions.append(question)
 
     def get_category_id(self) -> int:
-        return self.__category_id   
+        return self.__category_id  
+
+    def get_question_by_score(self, score: int) -> 'Question':
+        for question in self.__questions:
+            if question.get_score_value() == score:
+                return question
+        return None
