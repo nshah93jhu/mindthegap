@@ -182,7 +182,7 @@ class Controller:
         # if self.start_game_ui.star_wars_button.isChecked():
         #     fandom_id = 2
 
-        self.session = Session(fandom_id=1, players=players)
+        self.session = Session(self, fandom_id=1, players=players)
         self.db_manager.connect_database()
 
         # Pull categories and questions from the database and update category buttons with the names
@@ -219,6 +219,10 @@ class Controller:
                 button.clicked.connect(
                     lambda checked, c=category, s=score: self.select_question(c, s)
                 )
+
+        # connect spin button to wheel spin method
+        self.main_ui.spin_button.clicked.connect(lambda: self.spin_wheel())
+
         self.session.start_round()
 
         self.show_main_game()
@@ -248,6 +252,16 @@ class Controller:
         )
         self.answer_result.show()
         self.session.set_state(GameState.TURN_ENDED)
+
+    def spin_wheel(self):
+        wheel_spin_result = self.session.spin_wheel()
+        if wheel_spin_result is not None:
+            self.spinning_wheel_anim()
+            self.session.set_state(GameState.WAITING_FOR_CATEGORY)
+            print(wheel_spin_result)
+
+    def spinning_wheel_anim(self):
+        print("whee")
 
     def show_start_window(self):
         self.start_game_dialog.show()

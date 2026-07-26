@@ -8,7 +8,8 @@ from game_state import GameState
 
 
 class Session:
-    def __init__(self, fandom_id, players):
+    def __init__(self, parent, fandom_id, players):
+        self.parent = parent
         self.__fandom_id = fandom_id
         self.__players = players
         self.__player_count = len(players)
@@ -40,12 +41,18 @@ class Session:
         self.__current_state = GameState.WAITING_FOR_SPIN
 
     def can_spin(self) -> bool:
-        return self.__spin_counter <= 30
+        if self.__current_state == GameState.WAITING_FOR_SPIN and self.__spin_counter <= 30:
+            return True
+        else:
+            return False
 
     def spin_wheel(self):
         if self.can_spin():
             self.__spin_counter += 1
-            self.__spinning_wheel.spin()
+            result = self.__spinning_wheel.get_spin_result()
+            return result
+        else:
+            return None
 
     def is_session_complete(self) -> bool:
         return self.__round_counter == 2 and self.__spin_counter == 30
@@ -135,6 +142,9 @@ class Session:
 
     def set_state(self, game_state: GameState):
         self.__current_state = game_state
+
+    def get_state(self):
+        return self.__current_state
 
     def set_active_question(self, question):
         self.__active_question = question

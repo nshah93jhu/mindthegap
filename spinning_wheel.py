@@ -1,4 +1,4 @@
-from random import random
+import random
 
 import game_state
 import sector_type
@@ -26,19 +26,11 @@ class SpinningWheel:
     def __init__(self):
         self.sectors = initialize_sectors()
 
-    def get_spin_result(self, sectors):
+    def get_spin_result(self):
         sector_size = 32.8
-        random_sector = random.randint(0, len(sectors) - 1)
-        selected_sector = self[random_sector]
+        random_sector = random.randint(0, len(self.sectors) - 1)
+        selected_sector = self.sectors[random_sector]
         return selected_sector
-
-    def spin(self):
-        parent_session = super
-        if parent_session.current_state == game_state.GameState.WAITING_FOR_SPIN:
-            self.__class__.__mro__[2].spin_wheel_anim()
-            parent_session.current_state = game_state.GameState.WAITING_FOR_CATEGORY
-            result = self.get_spin_result(self.sectors)
-            print(result)
 
     @property
     def get_sectors(self):
