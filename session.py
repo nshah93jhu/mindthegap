@@ -79,3 +79,38 @@ class Session:
         if self.__round_counter <= 1:
             return self.__game_board1
         return self.__game_board2
+
+    def populate_questions_local(self, questions: list, fandom_id: int):
+        self.__game_board1 = GameBoard()
+        self.__game_board2 = GameBoard()
+
+        # Group questions by category name, preserving insertion order
+        category_map = {}
+        for q in questions:
+            name = q[0]
+            if name not in category_map:
+                category_map[name] = []
+            category_map[name].append(q)
+
+        # Build categories and questions for both game boards
+        question_id = 1
+        for category_id, (name, cat_questions) in enumerate(category_map.items(), start=1):
+            for round_num, game_board in [(1, self.__game_board1), (2, self.__game_board2)]:
+                category = Category(category_id)
+                category.set_name(name)
+                category.set_fandom_id(fandom_id)
+                for q in cat_questions:
+                    question = Question(
+                        question_id=question_id,
+                        question_text=q[1],
+                        correct_answer_text=q[2],
+                        incorrect_answer_1=q[3],
+                        incorrect_answer_2=q[4],
+                        base_score_value=q[5],
+                        multiplier=round_num,
+                        fandom_id=fandom_id,
+                        category_id=category_id
+                    )
+                    category.add_question(question)
+                    question_id += 1
+                game_board.add_category(category)

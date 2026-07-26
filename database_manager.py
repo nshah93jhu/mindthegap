@@ -153,7 +153,7 @@ class DatabaseManager:
                 host="localhost",  # server ip address
                 user="root",  # user
                 password="password",  # user password
-                database="gamdb"  # database name
+                database="gamedb"  # database name
             )
 
             if self.connection.is_connected():
