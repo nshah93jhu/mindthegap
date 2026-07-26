@@ -26,6 +26,9 @@ class Category:
     def set_name(self, name: str):
         self.__name = name
 
+    def get_name(self) -> str:
+        return self.__name
+
     # add a question to the category, checking for 3 errors
     def add_question(self, question: 'Question'):
         if len(self.__questions) == 5:
