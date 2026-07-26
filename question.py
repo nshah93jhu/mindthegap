@@ -10,6 +10,7 @@ class Question:
         multiplier: int,
         fandom_id: int,
         category_id: int,
+        category_name: str = "",
     ):
         self.__question_id = question_id
         self.__question_text = question_text
@@ -20,6 +21,7 @@ class Question:
         self.__multiplier = multiplier
         self.__fandom_id = fandom_id
         self.__category_id = category_id
+        self.__category_name = category_name
         self.__used = False
         self.__response = None
         self.__scored = False
@@ -55,6 +57,9 @@ class Question:
 
     def get_category_id(self) -> int:
         return self.__category_id
+
+    def get_category_name(self) -> str:
+        return self.__category_name
 
     def get_question_text(self) -> str:
         return self.__question_text

@@ -33,6 +33,9 @@ class GameBoard:
             result.extend(category.get_unused_question())
         return result
 
+    def get_category_names(self) -> list:
+        return [cat.get_name() for cat in self.__categories]
+
     def get_question(self, col: int, score: int) -> 'Question':
         category = self.__categories[col - 1]
         return category.get_question_by_score(score)
