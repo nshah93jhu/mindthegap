@@ -1,7 +1,7 @@
 class Player:
     def __init__(self, name: str):
         self.__name = name
-        self.__score = 0    
+        self.__score = 0
         self.__token = 0
 
     def update_score(self, integer: int):

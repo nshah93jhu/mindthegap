@@ -38,7 +38,7 @@
   border-radius: 8px;</string>
    </property>
    <property name="frameShape">
-    <enum>QFrame::NoFrame</enum>
+    <enum>QFrame::Shape::NoFrame</enum>
    </property>
    <property name="lineWidth">
     <number>2</number>
@@ -166,9 +166,9 @@ QPushButton#choice3:hover {
   <widget class="QLabel" name="score_and_round">
    <property name="geometry">
     <rect>
-     <x>490</x>
+     <x>300</x>
      <y>30</y>
-     <width>111</width>
+     <width>301</width>
      <height>41</height>
     </rect>
    </property>
