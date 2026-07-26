@@ -200,6 +200,13 @@ class TestSession(unittest.TestCase):
         self.assertEqual(self.player2.get_score(), 400)
         self.assertEqual(self.player3.get_score(), 200)
 
+    def test_set_and_get_active_question(self):
+        question = MockQuestion(score_value=100, scored=True)
+
+        self.session.set_active_question(question)
+
+        self.assertIs(self.session.get_active_question(), question)
+
 
 if __name__ == "__main__":
     unittest.main()

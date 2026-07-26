@@ -3,6 +3,7 @@ import sys
 from PyQt5.QtWidgets import QApplication, QDialog
 from PyQt5.QtCore import Qt
 from end_window import Ui_EndWindow
+from game_state import GameState
 from main_window import Ui_Dialog
 from question_prompt import Ui_QuestionPromptDialog
 from answer_result import Ui_AnswerResultDialog
@@ -14,9 +15,11 @@ from player import Player
 from database_manager import DatabaseManager
 from game_board import GameBoard
 from category import Category
-from question import Question
+import question
 from session import Session
-from player import Player 
+from player import Player
+from timer import Timer
+
 
 # This class is responsible for managing the flow of the game.
 class Controller:
@@ -57,14 +60,19 @@ class Controller:
         self.main_ui.spin_button.clicked.connect(self.show_random_category)
 
         # Connect Answer choice buttons to controller methods
-        # TODO: Add logic for if button clicked aligns with correct answer
-        self.question_ui.choice1.clicked.connect(self.show_answer_result)
-        self.question_ui.choice2.clicked.connect(self.show_answer_result)
-        self.question_ui.choice3.clicked.connect(self.show_answer_result)
+        self.question_ui.choice1.clicked.connect(
+            lambda: self.submit_answer(self.question_ui.choice1.text())
+        )
+        self.question_ui.choice2.clicked.connect(
+            lambda: self.submit_answer(self.question_ui.choice2.text())
+        )
+        self.question_ui.choice3.clicked.connect(
+            lambda: self.submit_answer(self.question_ui.choice3.text())
+        )
 
         self.answer_ui.next_turn.clicked.connect(self.show_main_game)
 
-        # set up session and database
+        # set up session
         self.session = None
 
     # This function shows the main game window and hides the question prompt and answer result dialogs.
@@ -73,16 +81,19 @@ class Controller:
         self.question_prompt.hide()
         self.main_game.show()
 
-
     def populate_categories_ui(self, categories):
         for num in range(1, 7):
             button = getattr(self.main_ui, f"category{num}")
             button.setText(categories[num - 1][1])
-    
-    # This function shows the question prompt dialog and hides the main game window.
-    def show_question_prompt(self, category_id, score):
-        question = self.session.get_active_game_board().get_question(category_id, score)
 
+    # This function shows the question prompt dialog and hides the main game window.
+    # updated: silvia
+    def select_question(self, category_id, score):
+        question = self.session.get_active_game_board().get_question(category_id, score)
+        self.session.set_active_question(question)
+        question.mark_used()
+        self.session.get_timer().start_timer()
+        self.session.set_state(GameState.WAITING_FOR_ANSWER)
         self.question_ui.question.setWordWrap(True)
         self.question_ui.question.setAlignment(Qt.AlignCenter)
         self.question_ui.question.setText(question.get_question_text())
@@ -91,16 +102,6 @@ class Controller:
         self.question_ui.choice3.setText(question.get_incorrect_answer_2())
         self.main_game.hide()
         self.question_prompt.show()
-
-    # This function shows the answer result dialog and hides the question prompt dialog.
-    def show_answer_result(self):
-        self.question_prompt.hide()
-        self.answer_ui.result.setText(
-            f"Display if answer was Correct or Incorrect. Update score: +100 or -100"
-        )
-        self.answer_ui.result.setWordWrap(True)
-        self.answer_ui.result.setAlignment(Qt.AlignCenter)
-        self.answer_result.show()
 
     # This function randomly selects a question category
     def show_random_category(self):
@@ -144,11 +145,10 @@ class Controller:
         self.end_game_ui.ranking_label.setText(self.print_rankings())
         self.end_game.show()
 
-    
     def start_game(self):
         players = []
-        player1 = Player("Emily")         
-        players.append(player1)              
+        player1 = Player("Emily")
+        players.append(player1)
 
         self.session = Session(fandom_id=1, players=players)
         self.db_manager.connect_database()
@@ -156,25 +156,57 @@ class Controller:
         # Pull categories and questions from the database and update category buttons with the names
         if self.db_manager.connection_status:
             categories1 = self.db_manager.get_categories()
-            self.session.populate_questions(self.db_manager, categories=categories1, fandom_id=1, round=1)
+            self.session.populate_questions(
+                self.db_manager, categories=categories1, fandom_id=1, round=1
+            )
 
             categories2 = self.db_manager.get_categories()
-            self.session.populate_questions(self.db_manager, categories=categories2, fandom_id=1, round=2)
+            self.session.populate_questions(
+                self.db_manager, categories=categories2, fandom_id=1, round=2
+            )
 
             self.db_manager.disconnect_database()
             self.populate_categories_ui(categories1)
         else:
-            local_questions = self.db_manager.pull_local_question_list(target_fandom="Harry Potter")
+            local_questions = self.db_manager.pull_local_question_list(
+                target_fandom="Harry Potter"
+            )
             self.session.populate_questions_local(local_questions, fandom_id=1)
-            local_categories = [(cat_id, name) for cat_id, name in enumerate(
-                dict.fromkeys(q[0] for q in local_questions), start=1)]
+            local_categories = [
+                (cat_id, name)
+                for cat_id, name in enumerate(
+                    dict.fromkeys(q[0] for q in local_questions), start=1
+                )
+            ]
             self.populate_categories_ui(local_categories)
 
         # Individual question category buttons connected to show_question_prompt method
         for score in [200, 400, 600, 800, 1000]:
             for category in range(1, 7):
                 button = getattr(self.main_ui, f"c{category}_{score}_button")
-                button.clicked.connect(lambda checked, c=category, s=score: self.show_question_prompt(c, s))
+                button.clicked.connect(
+                    lambda checked, c=category, s=score: self.select_question(c, s)
+                )
 
         self.show_main_game()
-       
+
+    # this function selects an answer and check if it's correct. it updates player score and finish the turn
+    # author: silvia
+    def submit_answer(self, answer_text):
+        timer = self.session.get_timer()
+        timer.stop()
+        question = self.session.get_active_question()
+        # store player response
+        question.set_response(answer_text)
+        self.session.update_score()
+        value = str(question.get_score_value())
+        correct_string = "Correct! +$" + value
+        incorrect_string = "Incorrect! -$" + value
+        if question.is_scored(timer):
+            self.answer_ui.result.setText(correct_string)
+        else:
+            self.answer_ui.result.setText(incorrect_string)
+        self.answer_ui.result.setWordWrap(True)
+        self.answer_ui.result.setAlignment(Qt.AlignCenter)
+        self.answer_result.show()
+        self.session.set_state(GameState.TURN_ENDED)

@@ -1,5 +1,6 @@
 import time
 
+
 class Timer:
     def __init__(self, interval=30000):
         self.__time_interval = interval  # milliseconds
@@ -14,6 +15,7 @@ class Timer:
     def stop(self):
         self.__start_time = None
         self.__is_running = False
+        self.__time_interval = 30000
 
     def is_running(self):
         return self.__is_running
