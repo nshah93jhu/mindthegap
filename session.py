@@ -1,4 +1,5 @@
 from category import Category
+from player import Player
 from question import Question
 from timer import Timer
 from spinning_wheel import SpinningWheel
@@ -143,3 +144,9 @@ class Session:
 
     def get_timer(self):
         return self.__timer
+
+    def get_active_player(self) -> Player:
+        return self.__players[self.__active_player_index]
+
+    def increment_round_counter(self):
+        self.__round_counter += 1

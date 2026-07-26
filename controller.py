@@ -59,6 +59,9 @@ class Controller:
         # Connect buttons directly to controller methods
         self.main_ui.spin_button.clicked.connect(self.show_random_category)
 
+        # connect start button to start_game method
+        self.start_game_ui.start_button.clicked.connect(lambda: self.start_game())
+
         # Connect Answer choice buttons to controller methods
         self.question_ui.choice1.clicked.connect(
             lambda: self.submit_answer(self.question_ui.choice1.text())
@@ -100,6 +103,16 @@ class Controller:
         self.question_ui.choice1.setText(question.get_correct_answer_text())
         self.question_ui.choice2.setText(question.get_incorrect_answer_1())
         self.question_ui.choice3.setText(question.get_incorrect_answer_2())
+        active_player = self.session.get_active_player()
+        self.question_ui.player_info.setText(
+            "Player: "
+            + active_player.get_name()
+            + " in Category: "
+            + str(question.get_category_id())
+        )
+        self.question_ui.score_and_round.setText(
+            f"Score: {active_player.get_score()} Round {self.session.get_round_counter()}"
+        )
         self.main_game.hide()
         self.question_prompt.show()
 
@@ -147,8 +160,27 @@ class Controller:
 
     def start_game(self):
         players = []
-        player1 = Player("Emily")
-        players.append(player1)
+        if self.start_game_ui.player1_input.text() != "":
+            player1 = Player(self.start_game_ui.player1_input.text())
+            players.append(player1)
+        if self.start_game_ui.player2_input.text() != "":
+            player2 = Player(self.start_game_ui.player2_input.text())
+            players.append(player2)
+        if self.start_game_ui.player3_input.text() != "":
+            player3 = Player(self.start_game_ui.player3_input.text())
+            players.append(player3)
+        if self.start_game_ui.player4_input.text() != "":
+            player4 = Player(self.start_game_ui.player4_input.text())
+            players.append(player4)
+
+        if len(players) < 2:
+            raise ValueError("Game must have at least 2 player to start.")
+
+        # set fandom_id
+        # if self.start_game_ui.harry_potter_button.isChecked():
+        #     fandom_id = 1
+        # if self.start_game_ui.star_wars_button.isChecked():
+        #     fandom_id = 2
 
         self.session = Session(fandom_id=1, players=players)
         self.db_manager.connect_database()
@@ -187,8 +219,10 @@ class Controller:
                 button.clicked.connect(
                     lambda checked, c=category, s=score: self.select_question(c, s)
                 )
+        self.session.start_round()
 
         self.show_main_game()
+        self.start_game_dialog.hide()
 
     # this function selects an answer and check if it's correct. it updates player score and finish the turn
     # author: silvia
@@ -196,17 +230,24 @@ class Controller:
         timer = self.session.get_timer()
         timer.stop()
         question = self.session.get_active_question()
+        active_player = self.session.get_active_player()
         # store player response
         question.set_response(answer_text)
         self.session.update_score()
         value = str(question.get_score_value())
-        correct_string = "Correct! +$" + value
-        incorrect_string = "Incorrect! -$" + value
+        correct_string = active_player.get_name() + "\n" + "Correct! +$" + value
+        incorrect_string = active_player.get_name() + "\n" + "Incorrect! -$" + value
         if question.is_scored(timer):
             self.answer_ui.result.setText(correct_string)
         else:
             self.answer_ui.result.setText(incorrect_string)
         self.answer_ui.result.setWordWrap(True)
         self.answer_ui.result.setAlignment(Qt.AlignCenter)
+        self.answer_ui.score_and_round.setText(
+            f"Score: {active_player.get_score()} Round {self.session.get_round_counter()}"
+        )
         self.answer_result.show()
         self.session.set_state(GameState.TURN_ENDED)
+
+    def show_start_window(self):
+        self.start_game_dialog.show()
