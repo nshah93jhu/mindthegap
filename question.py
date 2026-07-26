@@ -1,7 +1,16 @@
-
 class Question:
-    def __init__(self, question_id: int, question_text: str, correct_answer_text: str, incorrect_answer_1: str,
-                 incorrect_answer_2: str, base_score_value: int, multiplier: int, fandom_id: int, category_id: int):
+    def __init__(
+        self,
+        question_id: int,
+        question_text: str,
+        correct_answer_text: str,
+        incorrect_answer_1: str,
+        incorrect_answer_2: str,
+        base_score_value: int,
+        multiplier: int,
+        fandom_id: int,
+        category_id: int,
+    ):
         self.__question_id = question_id
         self.__question_text = question_text
         self.__correct_answer_text = correct_answer_text
@@ -33,11 +42,13 @@ class Question:
     def get_response(self) -> str:
         return self.__response
 
-    def is_scored(self, timer = None) -> bool:
+    def is_scored(self, timer) -> bool:
         if timer is None:
             return self.__scored
         else:
-            return (self.__response == self.__correct_answer_text and not timer.is_expired())
+            return (
+                self.__response == self.__correct_answer_text and not timer.is_expired()
+            )
 
     def get_question_id(self) -> int:
         return self.__question_id
@@ -53,4 +64,3 @@ class Question:
 
     def get_incorrect_answer_2(self) -> str:
         return self.__incorrect_answer_2
-    

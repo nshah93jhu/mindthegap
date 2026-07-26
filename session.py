@@ -19,6 +19,7 @@ class Session:
         self.__game_board2 = GameBoard()
         self.__current_state = GameState.WAITING_FOR_SPIN
         self.__timer = Timer()
+        self.__active_question = None
 
     def calculate_winner(self) -> "list":
         ranking = []
@@ -49,25 +50,36 @@ class Session:
         return self.__round_counter == 2 and self.__spin_counter == 30
 
     # making 2 full game boards, each with 6 categories and 5 questions per category
-    def populate_questions(self, db_manager, categories: list, fandom_id: int, round: int):
+    def populate_questions(
+        self, db_manager, categories: list, fandom_id: int, round: int
+    ):
         for c in categories:
             question_list = db_manager.pull_question_list(c[0])
             category = Category(c[0])
             category.set_name(c[1])
             category.set_fandom_id(fandom_id)
             for q in question_list:
-                question = Question(question_id=q[0], question_text=q[1], correct_answer_text=q[2], incorrect_answer_1=q[3], 
-                                    incorrect_answer_2=q[4], base_score_value=q[5], multiplier=round, fandom_id=1, category_id=c[0])
+                question = Question(
+                    question_id=q[0],
+                    question_text=q[1],
+                    correct_answer_text=q[2],
+                    incorrect_answer_1=q[3],
+                    incorrect_answer_2=q[4],
+                    base_score_value=q[5],
+                    multiplier=round,
+                    fandom_id=1,
+                    category_id=c[0],
+                )
                 category.add_question(question)
             if round == 1:
                 self.__game_board1.add_category(category)
             elif round == 2:
                 self.__game_board2.add_category(category)
 
-    def update_score(self, question: "Question"):
+    def update_score(self):
         active_player = self.__players[self.__active_player_index]
-        value = question.get_score_value()
-        if question.is_scored(self.__timer):
+        value = self.__active_question.get_score_value()
+        if self.__active_question.is_scored(self.__timer):
             active_player.update_score(value)
         else:
             active_player.update_score(-value)
@@ -94,8 +106,13 @@ class Session:
 
         # Build categories and questions for both game boards
         question_id = 1
-        for category_id, (name, cat_questions) in enumerate(category_map.items(), start=1):
-            for round_num, game_board in [(1, self.__game_board1), (2, self.__game_board2)]:
+        for category_id, (name, cat_questions) in enumerate(
+            category_map.items(), start=1
+        ):
+            for round_num, game_board in [
+                (1, self.__game_board1),
+                (2, self.__game_board2),
+            ]:
                 category = Category(category_id)
                 category.set_name(name)
                 category.set_fandom_id(fandom_id)
@@ -109,8 +126,20 @@ class Session:
                         base_score_value=q[5],
                         multiplier=round_num,
                         fandom_id=fandom_id,
-                        category_id=category_id
+                        category_id=category_id,
                     )
                     category.add_question(question)
                     question_id += 1
                 game_board.add_category(category)
+
+    def set_state(self, game_state: GameState):
+        self.__current_state = game_state
+
+    def set_active_question(self, question):
+        self.__active_question = question
+
+    def get_active_question(self) -> Question:
+        return self.__active_question
+
+    def get_timer(self):
+        return self.__timer
