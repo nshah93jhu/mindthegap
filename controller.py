@@ -29,10 +29,6 @@ class Controller:
     # showing and hiding the dialogs.
     def __init__(self):
         # Setup Class Connections
-        self.db_manager = DatabaseManager(fandom_id=1)
-        self.db_manager.connect_database()
-        self.fandom = "Harry Potter"
-
         self.game_board = GameBoard()
 
         # Create actual dialog windows
@@ -84,10 +80,15 @@ class Controller:
         self.question_prompt.hide()
         self.main_game.show()
 
-    def populate_categories_ui(self, categories):
+    def populate_categories_ui(self):
+        # fill board before the session starts while round counter is still 0
+        category_names = []
+        game_board = self.session.get_active_game_board()
+        category_names = game_board.get_category_names()
+
         for num in range(1, 7):
             button = getattr(self.main_ui, f"category{num}")
-            button.setText(categories[num - 1][1])
+            button.setText(category_names[num - 1])
 
     # This function shows the question prompt dialog and hides the main game window.
     # updated: silvia
@@ -108,7 +109,7 @@ class Controller:
             "Player: "
             + active_player.get_name()
             + " in Category: "
-            + str(question.get_category_id())
+            + str(question.get_category_name())
         )
         self.question_ui.score_and_round.setText(
             f"Score: {active_player.get_score()} Round {self.session.get_round_counter()}"
@@ -177,40 +178,19 @@ class Controller:
             raise ValueError("Game must have at least 2 player to start.")
 
         # set fandom_id
-        # if self.start_game_ui.harry_potter_button.isChecked():
-        #     fandom_id = 1
-        # if self.start_game_ui.star_wars_button.isChecked():
-        #     fandom_id = 2
+        fandom_id = 0
+        if self.start_game_ui.harry_potter_button.isChecked():
+            fandom_id = 1
+        elif self.start_game_ui.star_wars_button.isChecked():
+            fandom_id = 2
 
-        self.session = Session(self, fandom_id=1, players=players)
-        self.db_manager.connect_database()
+        self.session = Session(fandom_id, players=players)
+        self.db_manager = DatabaseManager(fandom_id=fandom_id)
 
-        # Pull categories and questions from the database and update category buttons with the names
-        if self.db_manager.connection_status:
-            categories1 = self.db_manager.get_categories()
-            self.session.populate_questions(
-                self.db_manager, categories=categories1, fandom_id=1, round=1
-            )
+        questions = self.db_manager.pull_question_list(fandom_id=fandom_id)
+        self.session.populate_questions(questions)
 
-            categories2 = self.db_manager.get_categories()
-            self.session.populate_questions(
-                self.db_manager, categories=categories2, fandom_id=1, round=2
-            )
-
-            self.db_manager.disconnect_database()
-            self.populate_categories_ui(categories1)
-        else:
-            local_questions = self.db_manager.pull_local_question_list(
-                target_fandom="Harry Potter"
-            )
-            self.session.populate_questions_local(local_questions, fandom_id=1)
-            local_categories = [
-                (cat_id, name)
-                for cat_id, name in enumerate(
-                    dict.fromkeys(q[0] for q in local_questions), start=1
-                )
-            ]
-            self.populate_categories_ui(local_categories)
+        self.populate_categories_ui()
 
         # Individual question category buttons connected to show_question_prompt method
         for score in [200, 400, 600, 800, 1000]:

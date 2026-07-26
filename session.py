@@ -1,3 +1,4 @@
+import random
 from category import Category
 from player import Player
 from question import Question
@@ -5,6 +6,7 @@ from timer import Timer
 from spinning_wheel import SpinningWheel
 from game_board import GameBoard
 from game_state import GameState
+from itertools import groupby
 
 
 class Session:
@@ -58,31 +60,45 @@ class Session:
         return self.__round_counter == 2 and self.__spin_counter == 30
 
     # making 2 full game boards, each with 6 categories and 5 questions per category
-    def populate_questions(
-        self, db_manager, categories: list, fandom_id: int, round: int
-    ):
-        for c in categories:
-            question_list = db_manager.pull_question_list(c[0])
-            category = Category(c[0])
-            category.set_name(c[1])
-            category.set_fandom_id(fandom_id)
-            for q in question_list:
-                question = Question(
-                    question_id=q[0],
-                    question_text=q[1],
-                    correct_answer_text=q[2],
-                    incorrect_answer_1=q[3],
-                    incorrect_answer_2=q[4],
-                    base_score_value=q[5],
-                    multiplier=round,
-                    fandom_id=1,
-                    category_id=c[0],
-                )
-                category.add_question(question)
-            if round == 1:
-                self.__game_board1.add_category(category)
-            elif round == 2:
-                self.__game_board2.add_category(category)
+    def populate_questions(self, questions: list) -> list:
+        self.__game_board1 = GameBoard()
+        self.__game_board2 = GameBoard()
+
+        category_map = {}
+        for category_id, group in groupby(questions, key=lambda q: q["category_id"]):
+            cat_questions = list(group)
+            category_map[category_id] = (cat_questions[0]["category_name"], cat_questions)
+
+        # Randomly select 12 unique categories and split evenly between rounds
+        selected = random.sample(list(category_map.items()), k=12)
+        round_cats = {1: selected[:6], 2: selected[6:]}
+
+        # Build categories and questions for both game boards
+        question_id = 1
+        for round_num, game_board in [
+            (1, self.__game_board1),
+            (2, self.__game_board2),
+        ]:
+            for category_id, (name, cat_questions) in round_cats[round_num]:
+                category = Category(category_id)
+                category.set_name(name)
+                category.set_fandom_id(self.__fandom_id)
+                for q in cat_questions[:5]:
+                    question = Question(
+                        question_id=question_id,
+                        question_text=q["question_text"],
+                        correct_answer_text=q["answer_text"],
+                        incorrect_answer_1=q["incorrect_answer_1"],
+                        incorrect_answer_2=q["incorrect_answer_2"],
+                        base_score_value=q["score_value"],
+                        multiplier=round_num,
+                        fandom_id=self.__fandom_id,
+                        category_id=category_id,
+                        category_name=name
+                    )
+                    category.add_question(question)
+                    question_id += 1
+                game_board.add_category(category)
 
     def update_score(self):
         active_player = self.__players[self.__active_player_index]
@@ -99,46 +115,6 @@ class Session:
         if self.__round_counter <= 1:
             return self.__game_board1
         return self.__game_board2
-
-    def populate_questions_local(self, questions: list, fandom_id: int):
-        self.__game_board1 = GameBoard()
-        self.__game_board2 = GameBoard()
-
-        # Group questions by category name, preserving insertion order
-        category_map = {}
-        for q in questions:
-            name = q[0]
-            if name not in category_map:
-                category_map[name] = []
-            category_map[name].append(q)
-
-        # Build categories and questions for both game boards
-        question_id = 1
-        for category_id, (name, cat_questions) in enumerate(
-            category_map.items(), start=1
-        ):
-            for round_num, game_board in [
-                (1, self.__game_board1),
-                (2, self.__game_board2),
-            ]:
-                category = Category(category_id)
-                category.set_name(name)
-                category.set_fandom_id(fandom_id)
-                for q in cat_questions:
-                    question = Question(
-                        question_id=question_id,
-                        question_text=q[1],
-                        correct_answer_text=q[2],
-                        incorrect_answer_1=q[3],
-                        incorrect_answer_2=q[4],
-                        base_score_value=q[5],
-                        multiplier=round_num,
-                        fandom_id=fandom_id,
-                        category_id=category_id,
-                    )
-                    category.add_question(question)
-                    question_id += 1
-                game_board.add_category(category)
 
     def set_state(self, game_state: GameState):
         self.__current_state = game_state
