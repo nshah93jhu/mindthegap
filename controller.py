@@ -60,10 +60,15 @@ class Controller:
         self.main_ui.spin_button.clicked.connect(self.show_random_category)
 
         # Connect Answer choice buttons to controller methods
-        # TODO: Add logic for if button clicked aligns with correct answer
-        self.question_ui.choice1.clicked.connect(self.submit_answer)
-        self.question_ui.choice2.clicked.connect(self.submit_answer)
-        self.question_ui.choice3.clicked.connect(self.submit_answer)
+        self.question_ui.choice1.clicked.connect(
+            lambda: self.submit_answer(self.question_ui.choice1.text())
+        )
+        self.question_ui.choice2.clicked.connect(
+            lambda: self.submit_answer(self.question_ui.choice2.text())
+        )
+        self.question_ui.choice3.clicked.connect(
+            lambda: self.submit_answer(self.question_ui.choice3.text())
+        )
 
         self.answer_ui.next_turn.clicked.connect(self.show_main_game)
 
@@ -185,15 +190,19 @@ class Controller:
 
         self.show_main_game()
 
-    def submit_answer(self):
+    # this function selects an answer and check if it's correct. it updates player score and finish the turn
+    # author: silvia
+    def submit_answer(self, answer_text):
+        timer = self.session.get_timer()
+        timer.stop()
         question = self.session.get_active_question()
         # store player response
-        # TODO add logic to decide correct answer
+        question.set_response(answer_text)
         self.session.update_score()
         value = str(question.get_score_value())
         correct_string = "Correct! +$" + value
         incorrect_string = "Incorrect! -$" + value
-        if question.is_scored(self.session.get_timer):
+        if question.is_scored(timer):
             self.answer_ui.result.setText(correct_string)
         else:
             self.answer_ui.result.setText(incorrect_string)
