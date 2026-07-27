@@ -5,6 +5,7 @@ from PyQt5.QtCore import Qt
 from end_window import Ui_EndWindow
 from game_state import GameState
 from main_window import Ui_Dialog
+from prompt_redeem import Ui_PromptRedeem
 from question_prompt import Ui_QuestionPromptDialog
 from answer_result import Ui_AnswerResultDialog
 from start_window import Ui_StartWindow
@@ -36,11 +37,13 @@ class Controller:
         self.game_board = GameBoard()
 
         # Create actual dialog windows
+        # TODO: these 3 parts of code can merge using for loop
         self.main_game = QDialog()
         self.question_prompt = QDialog()
         self.answer_result = QDialog()
         self.start_game_dialog = QDialog()
         self.end_game = QDialog()
+        self.prompt_redeem = QDialog()
 
         # Create UI objects
         self.main_ui = Ui_Dialog()
@@ -48,6 +51,7 @@ class Controller:
         self.answer_ui = Ui_AnswerResultDialog()
         self.start_game_ui = Ui_StartWindow()
         self.end_game_ui = Ui_EndWindow()
+        self.prompt_redeem_ui = Ui_PromptRedeem()
 
         # Set up UIs on the dialogs
         self.main_ui.setupUi(self.main_game)
@@ -55,6 +59,7 @@ class Controller:
         self.answer_ui.setupUi(self.answer_result)
         self.start_game_ui.setupUi(self.start_game_dialog)
         self.end_game_ui.setupUi(self.end_game)
+        self.prompt_redeem_ui.setupUi(self.prompt_redeem)
 
         # Connect buttons directly to controller methods
         self.main_ui.spin_button.clicked.connect(self.show_random_category)
@@ -77,6 +82,9 @@ class Controller:
 
         # set up session
         self.session = None
+
+        # connect redeem submit button to redeem method
+        self.prompt_redeem_ui.submit_button.clicked.connect(lambda: self.redeem_token())
 
     # This function shows the main game window and hides the question prompt and answer result dialogs.
     def show_main_game(self):
@@ -111,7 +119,7 @@ class Controller:
             + str(question.get_category_id())
         )
         self.question_ui.score_and_round.setText(
-            f"Score: {active_player.get_score()} Round {self.session.get_round_counter()}"
+            f"Score: {active_player.get_score()}     Token available: {active_player.get_token()}  Round {self.session.get_round_counter()}"
         )
         self.main_game.hide()
         self.question_prompt.show()
@@ -244,7 +252,7 @@ class Controller:
         self.answer_ui.result.setWordWrap(True)
         self.answer_ui.result.setAlignment(Qt.AlignCenter)
         self.answer_ui.score_and_round.setText(
-            f"Score: {active_player.get_score()} Round {self.session.get_round_counter()}"
+            f"Score: {active_player.get_score()}    Token available: {active_player.get_token()}  in Round {self.session.get_round_counter()}"
         )
         self.answer_result.show()
         self.session.set_state(GameState.TURN_ENDED)
