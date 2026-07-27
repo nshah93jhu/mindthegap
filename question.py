@@ -45,12 +45,23 @@ class Question:
         return self.__response
 
     def is_scored(self, timer) -> bool:
-        if timer is None:
-            return self.__scored
-        else:
-            return (
-                self.__response == self.__correct_answer_text and not timer.is_expired()
-            )
+        if timer.is_expired():
+            self.__scored = False
+            return False
+
+        if self.__response is None:
+            self.__scored = False
+            return False
+
+        player_answer = self.__response.strip().lower()
+        correct_answer = self.__correct_answer_text.strip().lower()
+
+        if player_answer == correct_answer:
+            self.__scored = True
+            return True
+
+        self.__scored = False
+        return False
 
     def get_question_id(self) -> int:
         return self.__question_id
@@ -69,3 +80,6 @@ class Question:
 
     def get_incorrect_answer_2(self) -> str:
         return self.__incorrect_answer_2
+
+    def get_scored(self) -> bool:
+        return self.__scored
