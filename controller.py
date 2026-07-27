@@ -68,6 +68,9 @@ class Controller:
             lambda: self.submit_answer(self.question_ui.choice3.text())
         )
 
+        # connect spin button to start_game method
+        self.main_ui.spin_button.clicked.connect(lambda: self.spin_wheel())
+
         self.answer_ui.next_turn.clicked.connect(self.next_turn)
 
         # set up session
