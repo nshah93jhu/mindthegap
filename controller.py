@@ -1,8 +1,13 @@
 import random
 import sys
+import time
+
+from PyQt5.QtGui import QTransform
 import re
 from PyQt5.QtWidgets import QApplication, QDialog
 from PyQt5.QtCore import Qt
+
+import main_window
 from end_window import Ui_EndWindow
 from game_state import GameState
 from main_window import Ui_Dialog
@@ -63,6 +68,9 @@ class Controller:
         self.question_ui.choice3.clicked.connect(
             lambda: self.submit_answer(self.question_ui.choice3.text())
         )
+
+        # connect spin button to start_game method
+        self.main_ui.spin_button.clicked.connect(lambda: self.spin_wheel())
 
         self.answer_ui.next_turn.clicked.connect(self.next_turn)
 
@@ -208,19 +216,19 @@ class Controller:
             fandom_id = 1
         elif self.start_game_ui.star_wars_button.isChecked():
             fandom_id = 2
-        
+
         self.session = Session(fandom_id, players=players)
         self.populate_data(fandom_id)
 
     # This function pull data from dataset and instantiates the session object with this data.
     def populate_data(self, fandom_id: int):
         self.db_manager = DatabaseManager(fandom_id=fandom_id)
-        
+
         questions = self.db_manager.pull_question_list(fandom_id=fandom_id)
         self.session.populate_questions(questions)
-                
+
         self.populate_categories_ui()
-        
+
         # Individual question category buttons connected to show_question_prompt method
         for score in [200, 400, 600, 800, 1000]:
             for category in range(1, 7):
@@ -228,6 +236,20 @@ class Controller:
                 button.clicked.connect(
                     lambda checked, c=category, s=score: self.select_question(c, s)
                 )
+
+    def spin_wheel(self):
+        wheel_spin_result = self.session.spin_wheel()
+        if wheel_spin_result is not None:
+            self.spinning_wheel_anim(wheel_spin_result)
+            self.session.set_state(GameState.WAITING_FOR_CATEGORY)
+            print(wheel_spin_result)
+
+    def spinning_wheel_anim(self, sector):
+        wheel = self.main_ui.wheel_widget
+        end = (360 - sector.start_degree + 100)%360
+        start = (360 - sector.end_degree + 100)%360
+        wheel.start_rotation(start, end)
+        print(sector.label)
 
     def show_start_window(self):
         self.start_game_dialog.show()
