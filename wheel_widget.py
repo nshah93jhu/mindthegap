@@ -1,13 +1,13 @@
 import math
 from PyQt5.QtWidgets import QWidget, QLabel, QGraphicsRotation
 from PyQt5.QtGui import QPainter, QColor, QPen, QFont
-from PyQt5.QtCore import Qt, QRect, QPropertyAnimation, QEasingCurve, QTimer
+from PyQt5.QtCore import Qt, QRect, QPropertyAnimation, QEasingCurve, QTimer, QElapsedTimer
 
 
 class WheelWidget(QWidget):
     SECTOR_LABELS = [
-        "Category1", "Category2", "Category3", "Category4", "Category5", "Category6",
         "Lose\nTurn", "Free\nSpin", "Player's\nChoice", "Opponent's\nChoice", "Bankrupt",
+        "Category1", "Category2", "Category3", "Category4", "Category5", "Category6",
     ]
     SECTOR_COLORS = [
         QColor(220, 50, 50),  # red
@@ -28,21 +28,33 @@ class WheelWidget(QWidget):
         self.num_sectors = 11
         self.rotation_angle = 0.0  # degrees; animate by changing this and calling update()
 
+        self.elapsed_timer = QElapsedTimer()
+        self.wheel_start_degree = None
+        self.wheel_stop_degree = None
+
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.rotate_wheel)
 
-    def start_rotation(self, wheel_stop_degree: int):
+    def start_rotation(self, wheel_start_degree: int, wheel_stop_degree: int):
+        self.wheel_start_degree = wheel_start_degree
+        self.wheel_stop_degree = wheel_stop_degree
+        self.elapsed_timer.start()
         self.timer.start(16)
-        QTimer.singleShot(3000, lambda: self.stop_rotation(wheel_stop_degree))
+
+    #        QTimer.singleShot(3000, lambda: self.stop_rotation(wheel_start_degree, wheel_stop_degree))
 
     def rotate_wheel(self):
         self.rotation_angle = (self.rotation_angle + 5) % 360
         self.update()  # Request redrawing
 
-    def stop_rotation(self, wheel_stop_degree: int):
+        time_passed = self.elapsed_timer.elapsed() >= 3000
+        if time_passed and self.wheel_start_degree < self.rotation_angle < self.wheel_stop_degree:
+            self.timer.stop()
+
+    def stop_rotation(self, wheel_start_degree: int, wheel_stop_degree: int):
         self.timer.stop()
-        while self.rotation_angle != wheel_stop_degree:
-            self.rotation_angle = (self.rotation_angle + 5) % 360
+        while wheel_start_degree < self.rotation_angle < wheel_stop_degree:
+            self.rotation_angle = (self.rotation_angle - 5) % 360
             self.update()  # Request redrawing
 
     def paintEvent(self, event):

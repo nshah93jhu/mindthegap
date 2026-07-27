@@ -246,12 +246,10 @@ class Controller:
             print(wheel_spin_result)
 
     def spinning_wheel_anim(self, sector):
-        print("whee")
         wheel = self.main_ui.wheel_widget
-        start = sector.start_degree
-        end = sector.end_degree
-        middle = start + (end-start)/2
-        wheel.start_rotation(middle)
+        end = (360 - sector.start_degree + 100)%360
+        start = (360 - sector.end_degree + 100)%360
+        wheel.start_rotation(start, end)
         print(sector.label)
 
     def show_start_window(self):
