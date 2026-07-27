@@ -92,8 +92,6 @@ class Controller:
     # updated: silvia
     def select_question(self, category_id, score):
         question = self.session.get_active_game_board().get_question(category_id, score)
-        if question is None:
-            return
         self.session.set_active_question(question)
         question.mark_used()
         self.session.get_timer().start_timer()
@@ -235,9 +233,6 @@ class Controller:
         wheel.start_rotation(start, end)
         print(sector.label)
         self.session.start_round()
-
-        self.show_main_game()
-        self.start_game_dialog.hide()
 
     # this function selects an answer and check if it's correct. it updates player score and finish the turn.
     # If player answer wrong and has tokens, prompt to use a token
