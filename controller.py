@@ -1,5 +1,6 @@
 import random
 import sys
+import re
 from PyQt5.QtWidgets import QApplication, QDialog
 from PyQt5.QtCore import Qt
 from end_window import Ui_EndWindow
@@ -230,3 +231,23 @@ class Controller:
 
     def show_start_window(self):
         self.start_game_dialog.show()
+        
+    def highlight_selected_category(self, category_position: int):
+        game_board = self.session.get_active_game_board()
+        selected_category = game_board.get_category_by_position(category_position)
+        unused_ids = set()
+        if selected_category:
+            unused_ids = {q.get_question_id() for q in selected_category.get_unused_question()}
+
+        for cat_button in self.main_ui.buttonGroup_categories.buttons():
+            cat_num = int(re.match(r"category(\d+)", cat_button.objectName()).group(1))
+            cat_button.setEnabled(cat_num == category_position)
+
+        for q_button in self.main_ui.buttonGroup_questions.buttons():
+            match = re.match(r"c(\d+)_(\d+)_button", q_button.objectName())
+            cat_num, score = int(match.group(1)), int(match.group(2))
+            if cat_num != category_position:
+                q_button.setEnabled(False)
+                continue
+            question = selected_category.get_question_by_score(score) if selected_category else None
+            q_button.setEnabled(question is not None and question.get_question_id() in unused_ids)
