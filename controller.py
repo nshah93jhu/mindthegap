@@ -228,6 +228,9 @@ class Controller:
         )
         self.answer_result.show()
         self.session.set_state(GameState.TURN_ENDED)
+        self.session.complete_turn()
+        if self.session.is_round_transition_pending() is False and self.session.get_round_counter() == 2:
+            self.populate_categories_ui() 
 
     def show_start_window(self):
         self.start_game_dialog.show()

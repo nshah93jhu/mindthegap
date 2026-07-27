@@ -23,7 +23,8 @@ class Session:
         self.__current_state = GameState.WAITING_FOR_SPIN
         self.__timer = Timer()
         self.__active_question = None
-
+        self.__round_transition_pending = False 
+        
     def calculate_winner(self) -> "list":
         ranking = []
         ranking = sorted(
@@ -48,6 +49,16 @@ class Session:
         if self.can_spin():
             self.__spin_counter += 1
             self.__spinning_wheel.spin()
+            if self.__spin_counter == 30 and self.__round_counter < 2:
+             self.__round_transition_pending = True
+            
+    def is_round_transition_pending(self) -> bool:
+        return self.__round_transition_pending
+    
+    def complete_turn(self):
+        if self.__round_transition_pending:
+            self.start_round()
+            self.__round_transition_pending = False
 
     def is_session_complete(self) -> bool:
         return self.__round_counter == 2 and self.__spin_counter == 30
