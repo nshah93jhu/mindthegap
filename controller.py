@@ -11,6 +11,7 @@ import main_window
 from end_window import Ui_EndWindow
 from game_state import GameState
 from main_window import Ui_Dialog
+from prompt_redeem import Ui_PromptRedeem
 from question_prompt import Ui_QuestionPromptDialog
 from answer_result import Ui_AnswerResultDialog
 from start_window import Ui_StartWindow
@@ -35,11 +36,13 @@ class Controller:
     # showing and hiding the dialogs.
     def __init__(self):
         # Create actual dialog windows
+        # TODO: these 3 parts of code can merge using for loop
         self.main_game = QDialog()
         self.question_prompt = QDialog()
         self.answer_result = QDialog()
         self.start_game_dialog = QDialog()
         self.end_game = QDialog()
+        self.prompt_redeem = QDialog()
 
         # Create UI objects
         self.main_ui = Ui_Dialog()
@@ -47,6 +50,7 @@ class Controller:
         self.answer_ui = Ui_AnswerResultDialog()
         self.start_game_ui = Ui_StartWindow()
         self.end_game_ui = Ui_EndWindow()
+        self.prompt_redeem_ui = Ui_PromptRedeem()
 
         # Set up UIs on the dialogs
         self.main_ui.setupUi(self.main_game)
@@ -54,6 +58,7 @@ class Controller:
         self.answer_ui.setupUi(self.answer_result)
         self.start_game_ui.setupUi(self.start_game_dialog)
         self.end_game_ui.setupUi(self.end_game)
+        self.prompt_redeem_ui.setupUi(self.prompt_redeem)
 
         # connect start button to start_game method
         self.start_game_ui.start_button.clicked.connect(lambda: self.start_game())
@@ -77,12 +82,19 @@ class Controller:
         # set up session
         self.session = None
 
+        # connect redeem submit button to redeem method
+        self.prompt_redeem_ui.submit_button.clicked.connect(lambda: self.redeem_token())
+
     # This function shows the main game window and hides the question prompt and answer result dialogs.
     def show_main_game(self):
         self.answer_result.hide()
         self.question_prompt.hide()
-        self.main_ui.player_label_text.setText(self.session.get_active_player().get_name())
-        self.main_ui.score_label_text.setText(str(self.session.get_active_player().get_score()))
+        self.main_ui.player_label_text.setText(
+            self.session.get_active_player().get_name()
+        )
+        self.main_ui.score_label_text.setText(
+            str(self.session.get_active_player().get_score())
+        )
         self.main_game.show()
 
     def populate_categories_ui(self):
@@ -117,7 +129,7 @@ class Controller:
             + str(question.get_category_name())
         )
         self.question_ui.score_and_round.setText(
-            f"Score: {active_player.get_score()} Round {self.session.get_round_counter()}"
+            f"Score: {active_player.get_score()}     Token available: {active_player.get_token()}  Round {self.session.get_round_counter()}"
         )
         self.main_game.hide()
         self.question_prompt.show()
@@ -150,7 +162,9 @@ class Controller:
         if not self.session.get_last_answer_correct():
             self.session.switch_player()
             self.session.set_state(GameState.TURN_ENDED)
-        self.main_ui.player_label_text.setText(self.session.get_active_player().get_name())
+        self.main_ui.player_label_text.setText(
+            self.session.get_active_player().get_name()
+        )
         self.show_main_game()
 
     # this function prints the first place winner of the game
@@ -246,20 +260,51 @@ class Controller:
 
     def spinning_wheel_anim(self, sector):
         wheel = self.main_ui.wheel_widget
-        end = (360 - sector.start_degree + 100)%360
-        start = (360 - sector.end_degree + 100)%360
+        end = (360 - sector.start_degree + 100) % 360
+        start = (360 - sector.end_degree + 100) % 360
         wheel.start_rotation(start, end)
         print(sector.label)
+        self.session.start_round()
+
+        self.show_main_game()
+        self.start_game_dialog.hide()
+
+    # this function selects an answer and check if it's correct. it updates player score and finish the turn
+    # author: silvia
+    def submit_answer(self, answer_text):
+        timer = self.session.get_timer()
+        timer.stop()
+        question = self.session.get_active_question()
+        active_player = self.session.get_active_player()
+        # store player response
+        question.set_response(answer_text)
+        self.session.update_score()
+        value = str(question.get_score_value())
+        correct_string = active_player.get_name() + "\n" + "Correct! +$" + value
+        incorrect_string = active_player.get_name() + "\n" + "Incorrect! -$" + value
+        if question.is_scored(timer):
+            self.answer_ui.result.setText(correct_string)
+        else:
+            self.answer_ui.result.setText(incorrect_string)
+        self.answer_ui.result.setWordWrap(True)
+        self.answer_ui.result.setAlignment(Qt.AlignCenter)
+        self.answer_ui.score_and_round.setText(
+            f"Score: {active_player.get_score()}    Token available: {active_player.get_token()}  in Round {self.session.get_round_counter()}"
+        )
+        self.answer_result.show()
+        self.session.set_state(GameState.TURN_ENDED)
 
     def show_start_window(self):
         self.start_game_dialog.show()
-        
+
     def highlight_selected_category(self, category_position: int):
         game_board = self.session.get_active_game_board()
         selected_category = game_board.get_category_by_position(category_position)
         unused_ids = set()
         if selected_category:
-            unused_ids = {q.get_question_id() for q in selected_category.get_unused_question()}
+            unused_ids = {
+                q.get_question_id() for q in selected_category.get_unused_question()
+            }
 
         for cat_button in self.main_ui.buttonGroup_categories.buttons():
             cat_num = int(re.match(r"category(\d+)", cat_button.objectName()).group(1))
@@ -271,5 +316,11 @@ class Controller:
             if cat_num != category_position:
                 q_button.setEnabled(False)
                 continue
-            question = selected_category.get_question_by_score(score) if selected_category else None
-            q_button.setEnabled(question is not None and question.get_question_id() in unused_ids)
+            question = (
+                selected_category.get_question_by_score(score)
+                if selected_category
+                else None
+            )
+            q_button.setEnabled(
+                question is not None and question.get_question_id() in unused_ids
+            )
