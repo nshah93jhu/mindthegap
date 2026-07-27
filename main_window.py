@@ -16,40 +16,40 @@ class Ui_Dialog(object):
         Dialog.setObjectName("Dialog")
         Dialog.resize(1520, 550)
         Dialog.setStyleSheet("QMainWindow, QWidget {\n"
-"    background-color: rgb(197, 217, 236);\n"
-"}\n"
-"\n"
-"/* Default all buttons to the mid-blue money style */\n"
-"QPushButton {\n"
-"   /* background-color:  rgb(56, 108, 186);*/\n"
-"    /*background-color: rgb(0, 133, 199);*/\n"
-"    /*color: rgb(255, 214, 74);*/\n"
-"    color: rgb(18, 43, 102);\n"
-"    border: 2px solid rgb(44, 102, 184);\n"
-"    border-radius: 8px;\n"
-"    font: 700 16pt \"Trebuchet MS\";\n"
-"}\n"
-"\n"
-"/* Category row darker than money row */\n"
-"#category1, #category2, #category3, #category4, #category5, #category6 {\n"
-"    background-color: rgb(22, 66, 160);\n"
-"    color: rgb(197, 217, 236);\n"
-"    border-color: rgb(36, 86, 190);\n"
-"}\n"
-"\n"
-"/* Keep spin yellow */\n"
-"#spin_button {\n"
-"    background-color: rgb(245, 205, 0);\n"
-"    color: rgb(18, 43, 102);\n"
-"    border: 2px solid rgb(214, 171, 0);\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: rgb(79, 136, 214);\n"
-"}\n"
-"#category1:hover, #category2:hover, #category3:hover, #category4:hover, #category5:hover, #category6:hover {\n"
-"    background-color: rgb(31, 78, 176);\n"
-"}")
+                             "    background-color: rgb(197, 217, 236);\n"
+                             "}\n"
+                             "\n"
+                             "/* Default all buttons to the mid-blue money style */\n"
+                             "QPushButton {\n"
+                             "   /* background-color:  rgb(56, 108, 186);*/\n"
+                             "    /*background-color: rgb(0, 133, 199);*/\n"
+                             "    /*color: rgb(255, 214, 74);*/\n"
+                             "    color: rgb(18, 43, 102);\n"
+                             "    border: 2px solid rgb(44, 102, 184);\n"
+                             "    border-radius: 8px;\n"
+                             "    font: 700 16pt \"Trebuchet MS\";\n"
+                             "}\n"
+                             "\n"
+                             "/* Category row darker than money row */\n"
+                             "#category1, #category2, #category3, #category4, #category5, #category6 {\n"
+                             "    background-color: rgb(22, 66, 160);\n"
+                             "    color: rgb(197, 217, 236);\n"
+                             "    border-color: rgb(36, 86, 190);\n"
+                             "}\n"
+                             "\n"
+                             "/* Keep spin yellow */\n"
+                             "#spin_button {\n"
+                             "    background-color: rgb(245, 205, 0);\n"
+                             "    color: rgb(18, 43, 102);\n"
+                             "    border: 2px solid rgb(214, 171, 0);\n"
+                             "}\n"
+                             "\n"
+                             "QPushButton:hover {\n"
+                             "    background-color: rgb(79, 136, 214);\n"
+                             "}\n"
+                             "#category1:hover, #category2:hover, #category3:hover, #category4:hover, #category5:hover, #category6:hover {\n"
+                             "    background-color: rgb(31, 78, 176);\n"
+                             "}")
         self.gridLayout = QtWidgets.QGridLayout(Dialog)
         self.gridLayout.setObjectName("gridLayout")
         self.wheel_widget = WheelWidget(Dialog)
@@ -256,11 +256,13 @@ class Ui_Dialog(object):
         self.c5_1000_button.setText(_translate("Dialog", "$1000"))
         self.c6_1000_button.setText(_translate("Dialog", "$1000"))
         self.spin_button.setText(_translate("Dialog", "Spin"))
-from wheel_widget import WheelWidget
 
+
+from wheel_widget import WheelWidget
 
 if __name__ == "__main__":
     import sys
+
     app = QtWidgets.QApplication(sys.argv)
     Dialog = QtWidgets.QDialog()
     ui = Ui_Dialog()

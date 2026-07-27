@@ -1,7 +1,12 @@
 import random
 import sys
+import time
+
+from PyQt5.QtGui import QTransform
 from PyQt5.QtWidgets import QApplication, QDialog
 from PyQt5.QtCore import Qt
+
+import main_window
 from end_window import Ui_EndWindow
 from game_state import GameState
 from main_window import Ui_Dialog
@@ -236,12 +241,18 @@ class Controller:
     def spin_wheel(self):
         wheel_spin_result = self.session.spin_wheel()
         if wheel_spin_result is not None:
-            self.spinning_wheel_anim()
+            self.spinning_wheel_anim(wheel_spin_result)
             self.session.set_state(GameState.WAITING_FOR_CATEGORY)
             print(wheel_spin_result)
 
-    def spinning_wheel_anim(self):
+    def spinning_wheel_anim(self, sector):
         print("whee")
+        wheel = self.main_ui.wheel_widget
+        start = sector.start_degree
+        end = sector.end_degree
+        middle = start + (end-start)/2
+        wheel.start_rotation(middle)
+        print(sector.label)
 
     def show_start_window(self):
         self.start_game_dialog.show()

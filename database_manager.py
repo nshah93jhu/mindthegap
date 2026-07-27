@@ -6,6 +6,7 @@ import pandas as pd
 import json
 import os
 
+
 class DatabaseManager:
     def __init__(self, fandom_id: int):
         self.used_question_id = []

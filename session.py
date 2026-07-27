@@ -10,17 +10,16 @@ from itertools import groupby
 
 
 class Session:
-    def __init__(self, parent, fandom_id, players):
-        self.parent = parent
+    def __init__(self, fandom_id, players):
         self.__fandom_id = fandom_id
         self.__players = players
         self.__player_count = len(players)
         self.__active_player_index = 0
         self.__spin_counter = 0
         self.__round_counter = 0
-        self.__spinning_wheel = SpinningWheel()
         self.__game_board1 = GameBoard()
         self.__game_board2 = GameBoard()
+        self.__spinning_wheel = SpinningWheel()
         self.__current_state = GameState.WAITING_FOR_SPIN
         self.__timer = Timer()
         self.__active_question = None
@@ -34,8 +33,8 @@ class Session:
 
     def switch_player(self):
         self.__active_player_index = (
-            self.__active_player_index + 1
-        ) % self.__player_count
+                                             self.__active_player_index + 1
+                                     ) % self.__player_count
 
     def start_round(self):
         self.__round_counter += 1
