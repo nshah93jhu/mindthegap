@@ -23,6 +23,7 @@ class Session:
         self.__current_state = GameState.WAITING_FOR_SPIN
         self.__timer = Timer()
         self.__active_question = None
+        self.__last_answer_correct = False
 
     def calculate_winner(self) -> "list":
         ranking = []
@@ -104,8 +105,13 @@ class Session:
         value = self.__active_question.get_score_value()
         if self.__active_question.is_scored(self.__timer):
             active_player.update_score(value)
+            self.__last_answer_correct = True
         else:
             active_player.update_score(-value)
+            self.__last_answer_correct = False
+
+    def get_last_answer_correct(self) -> bool:
+        return self.__last_answer_correct
 
     def get_round_counter(self) -> int:
         return self.__round_counter
