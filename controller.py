@@ -59,6 +59,7 @@ class Controller:
         self.start_game_ui.setupUi(self.start_game_dialog)
         self.end_game_ui.setupUi(self.end_game)
         self.prompt_redeem_ui.setupUi(self.prompt_redeem)
+        self.prompt_redeem_ui.setupUi(self.prompt_redeem)
 
         # connect start button to start_game method
         self.start_game_ui.start_button.clicked.connect(lambda: self.start_game())
