@@ -25,29 +25,21 @@ class Controller:
     # showing and hiding the dialogs.
     def __init__(self):
         # Create actual dialog windows
-        # TODO: these 3 parts of code can merge using for loop
-        self.main_game = QDialog()
-        self.question_prompt = QDialog()
-        self.answer_result = QDialog()
-        self.start_game_dialog = QDialog()
-        self.end_game = QDialog()
-        self.prompt_redeem = QDialog()
+        dialog_configs = [
+            ("main_game", "main_ui", Ui_Dialog),
+            ("question_prompt", "question_ui", Ui_QuestionPromptDialog),
+            ("answer_result", "answer_ui", Ui_AnswerResultDialog),
+            ("start_game_dialog", "start_game_ui", Ui_StartWindow),
+            ("end_game", "end_game_ui", Ui_EndWindow),
+            ("prompt_redeem", "prompt_redeem_ui", Ui_PromptRedeem),
+        ]
 
-        # Create UI objects
-        self.main_ui = Ui_Dialog()
-        self.question_ui = Ui_QuestionPromptDialog()
-        self.answer_ui = Ui_AnswerResultDialog()
-        self.start_game_ui = Ui_StartWindow()
-        self.end_game_ui = Ui_EndWindow()
-        self.prompt_redeem_ui = Ui_PromptRedeem()
-
-        # Set up UIs on the dialogs
-        self.main_ui.setupUi(self.main_game)
-        self.question_ui.setupUi(self.question_prompt)
-        self.answer_ui.setupUi(self.answer_result)
-        self.start_game_ui.setupUi(self.start_game_dialog)
-        self.end_game_ui.setupUi(self.end_game)
-        self.prompt_redeem_ui.setupUi(self.prompt_redeem)
+        for dialog_attr, ui_attr, ui_class in dialog_configs:
+            dialog = QDialog()
+            ui = ui_class()
+            ui.setupUi(dialog)
+            setattr(self, dialog_attr, dialog)
+            setattr(self, ui_attr, ui)
 
         # connect start button to start_game method
         self.start_game_ui.start_button.clicked.connect(lambda: self.start_game())
