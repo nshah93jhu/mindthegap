@@ -271,7 +271,7 @@ class Controller:
         self.answer_result.show()
 
         self.session.set_state(GameState.TURN_ENDED)
-
+        # prompt player to redeem token
         if not was_scored and active_player.get_token() > 0:
             self.prompt_redeem_token()
 
