@@ -48,6 +48,21 @@ QPushButton:hover {
 }
 #category1:hover, #category2:hover, #category3:hover, #category4:hover, #category5:hover, #category6:hover {
     background-color: rgb(31, 78, 176);
+}
+
+QLabel {
+    color: rgb(18, 43, 102);
+    font: 700 11pt 'Trebuchet MS';
+}
+
+QLabel#score_and_round_2,
+QLabel#score_and_round_3 {
+    color: rgb(18, 43, 102);
+    font: 700 11pt 'Trebuchet MS';
+    background-color: white;
+    border: 1px solid rgb(44, 102, 184);
+    border-radius: 4px;
+    padding: 2px 6px;
 }</string>
   </property>
   <widget class="WheelWidget" name="wheel_widget" native="true">
@@ -658,12 +673,12 @@ QPushButton:hover {
     <string notr="true">buttonGroup_questions</string>
    </attribute>
   </widget>
-  <widget class="QLabel" name="player_label_DONOTEDIT">
+  <widget class="QLabel" name="player_label">
    <property name="geometry">
     <rect>
-     <x>460</x>
+     <x>980</x>
      <y>20</y>
-     <width>111</width>
+     <width>151</width>
      <height>41</height>
     </rect>
    </property>
@@ -687,9 +702,9 @@ QPushButton:hover {
   <widget class="QLabel" name="score_label_text">
    <property name="geometry">
     <rect>
-     <x>1430</x>
+     <x>1400</x>
      <y>20</y>
-     <width>61</width>
+     <width>91</width>
      <height>41</height>
     </rect>
    </property>
@@ -700,9 +715,74 @@ QPushButton:hover {
   <widget class="QLabel" name="player_label_text">
    <property name="geometry">
     <rect>
-     <x>580</x>
+     <x>1120</x>
      <y>20</y>
      <width>191</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+  </widget>
+  <widget class="QLabel" name="round_label">
+   <property name="geometry">
+    <rect>
+     <x>470</x>
+     <y>20</y>
+     <width>81</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Round:</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="round_label_text">
+   <property name="geometry">
+    <rect>
+     <x>570</x>
+     <y>20</y>
+     <width>81</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+  </widget>
+  <widget class="QLabel" name="spin_counter_label">
+   <property name="geometry">
+    <rect>
+     <x>120</x>
+     <y>20</y>
+     <width>121</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Spin Counter:</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="spin_counter_text">
+   <property name="geometry">
+    <rect>
+     <x>260</x>
+     <y>20</y>
+     <width>121</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+  </widget>
+  <widget class="QLabel" name="spin_result_text">
+   <property name="geometry">
+    <rect>
+     <x>460</x>
+     <y>490</y>
+     <width>1041</width>
      <height>41</height>
     </rect>
    </property>
@@ -721,7 +801,7 @@ QPushButton:hover {
  <resources/>
  <connections/>
  <buttongroups>
-  <buttongroup name="buttonGroup_questions"/>
   <buttongroup name="buttonGroup_categories"/>
+  <buttongroup name="buttonGroup_questions"/>
  </buttongroups>
 </ui>

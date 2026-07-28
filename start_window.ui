@@ -6,24 +6,114 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>560</width>
-    <height>387</height>
+    <width>498</width>
+    <height>460</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>Start</string>
   </property>
   <property name="styleSheet">
-   <string notr="true">background-color: rgb(179, 215, 255);</string>
+   <string notr="true">QDialog {
+    background-color: white;
+}
+
+QPushButton {
+    background-color: white;
+    border: 2px solid rgb(0, 112, 192);
+    border-radius: 6px;
+    padding: 6px 14px;
+    color: rgb(0, 112, 192);
+    font: 700 10pt 'Trebuchet MS';
+}
+
+QPushButton::indicator {
+    width: 0px;
+    height: 0px;
+}
+
+QPushButton:pressed {
+    background-color: rgb(30, 60, 140);
+}
+
+QLabel#game_name {
+    background-color: rgb(0, 112, 192);
+    color: white;
+    font: bold 16pt 'Trebuchet MS';
+    padding: 8px;
+    qproperty-alignment: AlignCenter;
+}
+
+QLabel {
+    color: rgb(18, 43, 102);
+    font: 10pt 'Trebuchet MS';
+}
+
+QLineEdit {
+    border: 1px solid rgb(0, 112, 192);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font: 10pt 'Trebuchet MS';
+    color: rgb(18, 43, 102);
+}
+
+QLineEdit:focus {
+    border: 2px solid rgb(0, 112, 192);
+}
+
+QPushButton {
+    border: 2px solid rgb(0, 112, 192);
+    border-radius: 6px;
+    padding: 6px 14px;
+    color: rgb(0, 112, 192);
+    font: 700 10pt 'Trebuchet MS';
+    background-color: white;
+}
+
+QPushButton::indicator {
+    width: 0px;
+    height: 0px;
+}
+
+QPushButton:checked {
+    background-color: rgb(0, 112, 192);
+    color: white;
+}
+
+QPushButton#start_button {
+    background-color: rgb(245, 205, 0);
+    color: rgb(18, 43, 102);
+    border: none;
+    border-radius: 8px;
+    font: 700 14pt 'Trebuchet MS';
+}
+
+QPushButton#start_button:hover {
+    background-color: rgb(255, 220, 30);
+}
+
+QPushButton:checked {
+    background-color: rgb(0, 112, 192);
+    color: white;
+}</string>
   </property>
   <widget class="QLabel" name="player1_label">
    <property name="geometry">
     <rect>
-     <x>50</x>
-     <y>60</y>
-     <width>101</width>
+     <x>70</x>
+     <y>70</y>
+     <width>121</width>
      <height>31</height>
     </rect>
+   </property>
+   <property name="font">
+    <font>
+     <family>Trebuchet MS</family>
+     <pointsize>10</pointsize>
+     <weight>50</weight>
+     <italic>false</italic>
+     <bold>false</bold>
+    </font>
    </property>
    <property name="text">
     <string>Player 1 Name:</string>
@@ -32,21 +122,30 @@
   <widget class="QLineEdit" name="player1_input">
    <property name="geometry">
     <rect>
-     <x>50</x>
-     <y>90</y>
-     <width>113</width>
-     <height>21</height>
+     <x>70</x>
+     <y>100</y>
+     <width>151</width>
+     <height>31</height>
     </rect>
    </property>
   </widget>
   <widget class="QLabel" name="player2_label">
    <property name="geometry">
     <rect>
-     <x>270</x>
-     <y>60</y>
-     <width>101</width>
+     <x>250</x>
+     <y>70</y>
+     <width>121</width>
      <height>31</height>
     </rect>
+   </property>
+   <property name="font">
+    <font>
+     <family>Trebuchet MS</family>
+     <pointsize>10</pointsize>
+     <weight>50</weight>
+     <italic>false</italic>
+     <bold>false</bold>
+    </font>
    </property>
    <property name="text">
     <string>Player 2 Name:</string>
@@ -55,21 +154,30 @@
   <widget class="QLineEdit" name="player2_input">
    <property name="geometry">
     <rect>
-     <x>270</x>
-     <y>90</y>
-     <width>111</width>
-     <height>21</height>
+     <x>250</x>
+     <y>100</y>
+     <width>151</width>
+     <height>31</height>
     </rect>
    </property>
   </widget>
   <widget class="QLabel" name="player3_label">
    <property name="geometry">
     <rect>
-     <x>50</x>
-     <y>130</y>
-     <width>101</width>
+     <x>70</x>
+     <y>140</y>
+     <width>121</width>
      <height>31</height>
     </rect>
+   </property>
+   <property name="font">
+    <font>
+     <family>Trebuchet MS</family>
+     <pointsize>10</pointsize>
+     <weight>50</weight>
+     <italic>false</italic>
+     <bold>false</bold>
+    </font>
    </property>
    <property name="text">
     <string>Player 3 Name:</string>
@@ -78,21 +186,30 @@
   <widget class="QLineEdit" name="player3_input">
    <property name="geometry">
     <rect>
-     <x>50</x>
-     <y>160</y>
-     <width>113</width>
-     <height>21</height>
+     <x>70</x>
+     <y>170</y>
+     <width>151</width>
+     <height>31</height>
     </rect>
    </property>
   </widget>
   <widget class="QLabel" name="player4_label">
    <property name="geometry">
     <rect>
-     <x>270</x>
-     <y>130</y>
-     <width>101</width>
+     <x>250</x>
+     <y>140</y>
+     <width>121</width>
      <height>31</height>
     </rect>
+   </property>
+   <property name="font">
+    <font>
+     <family>Trebuchet MS</family>
+     <pointsize>10</pointsize>
+     <weight>50</weight>
+     <italic>false</italic>
+     <bold>false</bold>
+    </font>
    </property>
    <property name="text">
     <string>Player 4 Name:</string>
@@ -101,167 +218,175 @@
   <widget class="QLineEdit" name="player4_input">
    <property name="geometry">
     <rect>
-     <x>270</x>
-     <y>160</y>
-     <width>113</width>
-     <height>21</height>
+     <x>250</x>
+     <y>170</y>
+     <width>151</width>
+     <height>31</height>
     </rect>
    </property>
-  </widget>
-  <widget class="QRadioButton" name="harry_potter_button">
-   <property name="geometry">
-    <rect>
-     <x>50</x>
-     <y>240</y>
-     <width>99</width>
-     <height>20</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Harry Potter</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_theme</string>
-   </attribute>
-  </widget>
-  <widget class="QRadioButton" name="star_wars_button">
-   <property name="geometry">
-    <rect>
-     <x>180</x>
-     <y>240</y>
-     <width>99</width>
-     <height>20</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Star Wars</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_theme</string>
-   </attribute>
   </widget>
   <widget class="QLabel" name="theme_label">
    <property name="geometry">
     <rect>
-     <x>50</x>
-     <y>200</y>
-     <width>131</width>
+     <x>70</x>
+     <y>220</y>
+     <width>191</width>
      <height>21</height>
     </rect>
    </property>
    <property name="font">
     <font>
-     <pointsize>15</pointsize>
+     <family>Trebuchet MS</family>
+     <pointsize>10</pointsize>
+     <weight>50</weight>
+     <italic>false</italic>
+     <bold>false</bold>
     </font>
    </property>
    <property name="text">
-    <string>Select a theme: </string>
+    <string>Select Theme</string>
    </property>
   </widget>
   <widget class="QLabel" name="mode_label">
    <property name="geometry">
     <rect>
-     <x>50</x>
-     <y>290</y>
-     <width>101</width>
+     <x>70</x>
+     <y>310</y>
+     <width>211</width>
      <height>21</height>
     </rect>
    </property>
    <property name="font">
     <font>
-     <pointsize>15</pointsize>
+     <family>Trebuchet MS</family>
+     <pointsize>10</pointsize>
+     <weight>50</weight>
+     <italic>false</italic>
+     <bold>false</bold>
     </font>
    </property>
    <property name="text">
-    <string>Select a mode:</string>
-   </property>
-  </widget>
-  <widget class="QLabel" name="team_logo">
-   <property name="geometry">
-    <rect>
-     <x>10</x>
-     <y>20</y>
-     <width>81</width>
-     <height>21</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Team Logo</string>
+    <string>Select Mode</string>
    </property>
   </widget>
   <widget class="QLabel" name="game_name">
    <property name="geometry">
     <rect>
-     <x>160</x>
-     <y>20</y>
-     <width>191</width>
-     <height>51</height>
+     <x>0</x>
+     <y>0</y>
+     <width>501</width>
+     <height>61</height>
     </rect>
    </property>
    <property name="font">
     <font>
-     <pointsize>22</pointsize>
+     <family>Trebuchet MS</family>
+     <pointsize>16</pointsize>
+     <weight>75</weight>
+     <italic>false</italic>
+     <bold>true</bold>
     </font>
    </property>
    <property name="text">
     <string>Trivia Wheelhouse</string>
    </property>
   </widget>
-  <widget class="QRadioButton" name="single_player_button">
-   <property name="geometry">
-    <rect>
-     <x>50</x>
-     <y>330</y>
-     <width>99</width>
-     <height>20</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Single Player</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_mode</string>
-   </attribute>
-  </widget>
-  <widget class="QRadioButton" name="multi_player_botton">
-   <property name="geometry">
-    <rect>
-     <x>180</x>
-     <y>330</y>
-     <width>99</width>
-     <height>20</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Multi Player</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_mode</string>
-   </attribute>
-  </widget>
   <widget class="QPushButton" name="start_button">
    <property name="geometry">
     <rect>
-     <x>380</x>
-     <y>270</y>
-     <width>111</width>
+     <x>50</x>
+     <y>400</y>
+     <width>411</width>
      <height>41</height>
     </rect>
    </property>
    <property name="font">
     <font>
-     <pointsize>18</pointsize>
+     <family>Trebuchet MS</family>
+     <pointsize>14</pointsize>
+     <weight>87</weight>
+     <italic>false</italic>
+     <bold>true</bold>
     </font>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">/* Keep spin yellow */
+
+    background-color: rgb(245, 205, 0);
+    color: rgb(18, 43, 102);
+    border: 2px solid rgb(214, 171, 0);
+
+QPushButton {
+   /* background-color:  rgb(56, 108, 186);*/
+	/*background-color: rgb(0, 133, 199);*/
+    /*color: rgb(255, 214, 74);*/
+	color: rgb(18, 43, 102);
+    border: 2px solid rgb(44, 102, 184);
+    border-radius: 8px;
+    font: 700 16pt &quot;Trebuchet MS&quot;;
+}</string>
    </property>
    <property name="text">
     <string>Start</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="harry_potter_button">
+   <property name="geometry">
+    <rect>
+     <x>72</x>
+     <y>250</y>
+     <width>151</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Harry Potter</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="star_wars_button">
+   <property name="geometry">
+    <rect>
+     <x>240</x>
+     <y>250</y>
+     <width>151</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Star Wars</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="multi_player_button">
+   <property name="geometry">
+    <rect>
+     <x>240</x>
+     <y>340</y>
+     <width>151</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Multi Player</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="single_player_button">
+   <property name="geometry">
+    <rect>
+     <x>70</x>
+     <y>340</y>
+     <width>151</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Single Player</string>
    </property>
   </widget>
  </widget>
  <resources/>
  <connections/>
  <buttongroups>
-  <buttongroup name="buttonGroup_theme"/>
   <buttongroup name="buttonGroup_mode"/>
+  <buttongroup name="buttonGroup_theme"/>
  </buttongroups>
 </ui>
