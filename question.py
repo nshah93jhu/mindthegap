@@ -32,6 +32,9 @@ class Question:
     def mark_used(self):
         self.__used = True
 
+    def get_base_score_value(self) -> int:
+        return self.__base_score_value
+
     def get_score_value(self) -> int:
         return self.__base_score_value * self.__multiplier
 

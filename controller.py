@@ -169,7 +169,18 @@ class Controller:
     def next_turn(self):
         if not self.session.get_last_answer_correct():
             self.session.switch_player()
-            self.session.set_state(GameState.TURN_ENDED)
+        self.main_ui.player_label_text.setText(self.session.get_active_player().get_name())
+
+        # update new categories into UI to show the new game board
+        if self.session.get_spin_counter() == 30:
+            if self.session.get_round_counter() == 1:
+                self.session.start_round()
+                self.populate_categories_ui()
+                self.main_ui.round_label_text.setText(str(self.session.get_round_counter()))
+            elif self.session.get_round_counter() == 2:
+                self.show_end_game()
+                return # exit method so that we don't reset state or show main game
+
         self.session.set_state(GameState.WAITING_FOR_SPIN)
         self.show_main_game()
 

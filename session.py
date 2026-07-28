@@ -25,8 +25,7 @@ class Session:
         self.__active_question = None
         self.__last_answer_correct = False
 
-        self.__pending_round_state = None
-
+        
     def calculate_winner(self) -> "list":
         ranking = []
         ranking = sorted(
@@ -176,11 +175,3 @@ class Session:
 
     def increment_round_counter(self):
         self.__round_counter += 1
-
-    def is_round_transition_pending(self) -> bool:
-        return self.__pending_round_state == GameState.ROUND_TRANSITION_PENDING
-
-    def complete_turn(self):
-        if self.__pending_round_state == GameState.ROUND_TRANSITION_PENDING:
-            self.start_round()
-            self.__pending_round_state = None
