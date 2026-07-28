@@ -93,6 +93,7 @@ class Controller:
             q_button.setEnabled(False)
         for cat_button in self.main_ui.buttonGroup_categories.buttons():
             cat_button.setEnabled(False)
+        self.main_ui.spin_button.setEnabled(True)
 
         self.main_ui.spin_result_text.setText("Waiting for spin")
         self.main_game.show()
@@ -265,11 +266,19 @@ class Controller:
             )
 
     def spin_wheel(self):
-        # disable all question and category buttons while the wheel is spinning
+        # if a spin result is still being resolved (e.g. waiting for a
+        # category/question pick), ignore any extra clicks on the spin
+        # button instead of wiping out the buttons that are currently enabled
+        if not self.session.can_spin():
+            return
+
+        # disable all question and category buttons, and the spin button
+        # itself, while the wheel is spinning
         for q_button in self.main_ui.buttonGroup_questions.buttons():
             q_button.setEnabled(False)
         for cat_button in self.main_ui.buttonGroup_categories.buttons():
             cat_button.setEnabled(False)
+        self.main_ui.spin_button.setEnabled(False)
 
         wheel_spin_result = self.session.spin_wheel()
         self.main_ui.spin_counter_text.setText(str(self.session.get_spin_counter()))
@@ -314,6 +323,7 @@ class Controller:
                     f"{sector.label} already complete - spin again!"
                 )
                 self.session.set_state(GameState.WAITING_FOR_SPIN)
+                self.main_ui.spin_button.setEnabled(True)
 
         elif sector.sec_type == SectorType.FREE_SPIN:
             self.session.get_active_player().update_token(1)
@@ -358,6 +368,7 @@ class Controller:
                     f"{sector.label} - no categories left, spin again!"
                 )
                 self.session.set_state(GameState.WAITING_FOR_SPIN)
+                self.main_ui.spin_button.setEnabled(True)
 
     # This function enables only the category buttons that still have unused
     # questions, letting a player pick a category (Player's/Opponent's Choice).

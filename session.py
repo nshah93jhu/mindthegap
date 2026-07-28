@@ -91,7 +91,26 @@ class Session:
                 category = Category(category_id)
                 category.set_name(name)
                 category.set_fandom_id(self.__fandom_id)
-                for q in cat_questions[:5]:
+                # Each of the 5 money buttons (200/400/600/800/1000) needs
+                # exactly one question. Picking by score value here (instead
+                # of blindly taking the first 5 rows) guarantees this even
+                # though the incoming row order isn't guaranteed - the source
+                # data has 3 questions per score tier per category, and a
+                # naive positional slice could grab duplicate tiers and skip
+                # others, leaving some money buttons permanently unmatched
+                # (and greyed out) even though the category still has an
+                # unused question sitting behind a different tier.
+                for target_score in (200, 400, 600, 800, 1000):
+                    q = next(
+                        (
+                            cq
+                            for cq in cat_questions
+                            if cq["score_value"] == target_score
+                        ),
+                        None,
+                    )
+                    if q is None:
+                        continue
                     question = Question(
                         question_id=question_id,
                         question_text=q["question_text"],
