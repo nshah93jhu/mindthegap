@@ -16,7 +16,7 @@ def initialize_sectors():
                 label=sector.name.replace("_", " ").title(),
                 sec_type=sector,
                 start_degree=i * sector_size,
-                end_degree=(i + 1) * sector_size
+                end_degree=(i + 1) * sector_size,
             )
             sectors.append(sector)
     for i in range(0, 6):
@@ -24,7 +24,7 @@ def initialize_sectors():
             label=f"Category {i+1}",
             sec_type=sector_type.SectorType.CATEGORY,
             start_degree=(i + 5) * sector_size,
-            end_degree=(i + 6) * sector_size
+            end_degree=(i + 6) * sector_size,
         )
         sectors.append(sector)
     return sectors
@@ -40,6 +40,9 @@ class SpinningWheel:
         random_sector = random.randint(0, len(self.sectors) - 1)
         selected_sector = self.sectors[random_sector]
         return selected_sector
+
+    def spin(self):
+        return self.get_spin_result()
 
     @property
     def get_sectors(self):

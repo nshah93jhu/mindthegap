@@ -26,7 +26,7 @@ class Session:
         self.__last_answer_correct = False
 
         self.__pending_round_state = None
-        
+
     def calculate_winner(self) -> "list":
         ranking = []
         ranking = sorted(
@@ -56,7 +56,7 @@ class Session:
     def spin_wheel(self):
         if self.can_spin():
             self.__spin_counter += 1
-            result = self.__spinning_wheel.get_spin_result()
+            result = self.__spinning_wheel.spin()
             return result
         else:
             return None
@@ -108,10 +108,15 @@ class Session:
                     question_id += 1
                 game_board.add_category(category)
 
-    def update_score(self):
+    def update_score(self, question=None):
         active_player = self.__players[self.__active_player_index]
-        value = self.__active_question.get_score_value()
-        if self.__active_question.get_scored():
+        if question is None:
+            question = self.__active_question
+            scored = question.get_scored()
+        else:
+            scored = question.is_scored(self.__timer)
+        value = question.get_score_value()
+        if scored:
             active_player.update_score(value)
             self.__last_answer_correct = True
         else:
@@ -126,7 +131,7 @@ class Session:
 
     def get_spin_counter(self) -> int:
         return self.__spin_counter
-    
+
     def get_active_game_board(self) -> GameBoard:
         if self.__round_counter <= 1:
             return self.__game_board1
@@ -152,13 +157,6 @@ class Session:
 
     def increment_round_counter(self):
         self.__round_counter += 1
-        
-    def spin_wheel(self):
-        if self.can_spin():
-                self.__spin_counter += 1
-                self.__spinning_wheel.spin()
-                if self.__spin_counter == 30 and self.__round_counter < 2:
-                    self.__pending_round_state = GameState.ROUND_TRANSITION_PENDING
 
     def is_round_transition_pending(self) -> bool:
         return self.__pending_round_state == GameState.ROUND_TRANSITION_PENDING
