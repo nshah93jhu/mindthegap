@@ -44,6 +44,6 @@ class Category:
 
     def get_question_by_score(self, score: int) -> 'Question':
         for question in self.__questions:
-            if question.get_score_value() == score:
+            if question.get_base_score_value() == score:
                 return question
         return None
