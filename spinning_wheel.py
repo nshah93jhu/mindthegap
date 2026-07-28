@@ -8,7 +8,8 @@ import wheel_sector
 # import category
 def initialize_sectors():
     sectors = []
-    sector_size = 32.8
+    # must match WheelWidget.num_sectors (5 non-category + 6 category sectors)
+    sector_size = 360 / 11
     sector_types = list(sector_type.SectorType)
     for i, sector in enumerate(sector_types):
         if sector != sector_type.SectorType.CATEGORY:

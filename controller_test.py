@@ -82,6 +82,10 @@ class TestControllerQuestionFlow(unittest.TestCase):
         self.controller.prompt_redeem_ui.prompt_redeem_label = Mock()
         self.controller.prompt_redeem_ui.yes_button = Mock()
         self.controller.prompt_redeem_ui.no_button = Mock()
+        self.controller.main_ui = Mock()
+        self.controller.main_ui.buttonGroup_questions.buttons.return_value = []
+        self.controller.main_ui.buttonGroup_categories.buttons.return_value = []
+        self.controller.countdown_timer = Mock()
 
         self.question = Mock()
         self.question.get_question_text.return_value = "What is the capital of France?"
@@ -93,6 +97,7 @@ class TestControllerQuestionFlow(unittest.TestCase):
         self.question.is_scored.return_value = True
 
         self.timer = Mock()
+        self.timer.remain_time.return_value = 30000
         self.board = Mock()
         self.board.get_question.return_value = self.question
 
