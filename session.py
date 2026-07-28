@@ -124,18 +124,16 @@ class Session:
         self.__round_counter += 1
         
     def spin_wheel(self):
-    if self.can_spin():
-        self.__spin_counter += 1
-        self.__spinning_wheel.spin()
-        if self.__spin_counter == 30 and self.__round_counter < 2:
-            self.__pending_round_state = GameState.ROUND_TRANSITION_PENDING
+        if self.can_spin():
+                self.__spin_counter += 1
+                self.__spinning_wheel.spin()
+                if self.__spin_counter == 30 and self.__round_counter < 2:
+                    self.__pending_round_state = GameState.ROUND_TRANSITION_PENDING
 
-def is_round_transition_pending(self) -> bool:
-    return self.__pending_round_state == GameState.ROUND_TRANSITION_PENDING
+    def is_round_transition_pending(self) -> bool:
+        return self.__pending_round_state == GameState.ROUND_TRANSITION_PENDING
 
-def complete_turn(self):
-    """Call once the active turn's answer has been scored. Applies the
-    round-1 -> round-2 switch if the 30th spin happened this turn."""
-    if self.__pending_round_state == GameState.ROUND_TRANSITION_PENDING:
-        self.start_round()
-        self.__pending_round_state = None
+    def complete_turn(self):
+        if self.__pending_round_state == GameState.ROUND_TRANSITION_PENDING:
+            self.start_round()
+            self.__pending_round_state = None
