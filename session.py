@@ -17,12 +17,14 @@ class Session:
         self.__active_player_index = 0
         self.__spin_counter = 0
         self.__round_counter = 0
-        self.__spinning_wheel = SpinningWheel()
         self.__game_board1 = GameBoard()
         self.__game_board2 = GameBoard()
+        self.__spinning_wheel = SpinningWheel()
         self.__current_state = GameState.WAITING_FOR_SPIN
         self.__timer = Timer()
         self.__active_question = None
+        self.__last_answer_correct = False
+
         self.__pending_round_state = None
         
     def calculate_winner(self) -> "list":
@@ -34,8 +36,8 @@ class Session:
 
     def switch_player(self):
         self.__active_player_index = (
-            self.__active_player_index + 1
-        ) % self.__player_count
+                                             self.__active_player_index + 1
+                                     ) % self.__player_count
 
     def start_round(self):
         self.__round_counter += 1
@@ -43,7 +45,18 @@ class Session:
         self.__current_state = GameState.WAITING_FOR_SPIN
 
     def can_spin(self) -> bool:
-        return self.__spin_counter <= 30
+        if self.__current_state == GameState.WAITING_FOR_SPIN and self.__spin_counter <= 30:
+            return True
+        else:
+            return False
+
+    def spin_wheel(self):
+        if self.can_spin():
+            self.__spin_counter += 1
+            result = self.__spinning_wheel.get_spin_result()
+            return result
+        else:
+            return None
 
     def is_session_complete(self) -> bool:
         return self.__round_counter == 2 and self.__spin_counter == 30
@@ -94,8 +107,13 @@ class Session:
         value = self.__active_question.get_score_value()
         if self.__active_question.is_scored(self.__timer):
             active_player.update_score(value)
+            self.__last_answer_correct = True
         else:
             active_player.update_score(-value)
+            self.__last_answer_correct = False
+
+    def get_last_answer_correct(self) -> bool:
+        return self.__last_answer_correct
 
     def get_round_counter(self) -> int:
         return self.__round_counter
@@ -107,6 +125,9 @@ class Session:
 
     def set_state(self, game_state: GameState):
         self.__current_state = game_state
+
+    def get_state(self):
+        return self.__current_state
 
     def set_active_question(self, question):
         self.__active_question = question

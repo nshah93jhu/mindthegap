@@ -39,4 +39,10 @@ class GameBoard:
     def get_question(self, col: int, score: int) -> 'Question':
         category = self.__categories[col - 1]
         return category.get_question_by_score(score)
+    
+    def get_category_by_position(self, position: int) -> 'Category':
+        #1-indexed position matching category1..category6 / c{n}_{score} buttons
+        if 1 <= position <= len(self.__categories):
+            return self.__categories[position - 1]
+        return None
         

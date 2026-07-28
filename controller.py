@@ -1,7 +1,13 @@
 import random
 import sys
+import time
+
+from PyQt5.QtGui import QTransform
+import re
 from PyQt5.QtWidgets import QApplication, QDialog
 from PyQt5.QtCore import Qt
+
+import main_window
 from end_window import Ui_EndWindow
 from game_state import GameState
 from main_window import Ui_Dialog
@@ -28,9 +34,6 @@ class Controller:
     # each dialog and connects the buttons to the appropriate methods for
     # showing and hiding the dialogs.
     def __init__(self):
-        # Setup Class Connections
-        self.game_board = GameBoard()
-
         # Create actual dialog windows
         self.main_game = QDialog()
         self.question_prompt = QDialog()
@@ -52,9 +55,6 @@ class Controller:
         self.start_game_ui.setupUi(self.start_game_dialog)
         self.end_game_ui.setupUi(self.end_game)
 
-        # Connect buttons directly to controller methods
-        self.main_ui.spin_button.clicked.connect(self.show_random_category)
-
         # connect start button to start_game method
         self.start_game_ui.start_button.clicked.connect(lambda: self.start_game())
 
@@ -69,7 +69,10 @@ class Controller:
             lambda: self.submit_answer(self.question_ui.choice3.text())
         )
 
-        self.answer_ui.next_turn.clicked.connect(self.show_main_game)
+        # connect spin button to start_game method
+        self.main_ui.spin_button.clicked.connect(lambda: self.spin_wheel())
+
+        self.answer_ui.next_turn.clicked.connect(self.next_turn)
 
         # set up session
         self.session = None
@@ -78,6 +81,8 @@ class Controller:
     def show_main_game(self):
         self.answer_result.hide()
         self.question_prompt.hide()
+        self.main_ui.player_label_text.setText(self.session.get_active_player().get_name())
+        self.main_ui.score_label_text.setText(str(self.session.get_active_player().get_score()))
         self.main_game.show()
 
     def populate_categories_ui(self):
@@ -117,17 +122,36 @@ class Controller:
         self.main_game.hide()
         self.question_prompt.show()
 
-    # This function randomly selects a question category
-    def show_random_category(self):
-        wheel_sectors = [
-            "Category 1",
-            "Category 2",
-            "Category 3",
-            "Category 4",
-            "Category 5",
-            "Category 6",
-        ]
-        category = random.choice(wheel_sectors)
+    # this function selects an answer and check if it's correct. it updates player score and finish the turn
+    # author: silvia
+    def submit_answer(self, answer_text):
+        timer = self.session.get_timer()
+        timer.stop()
+        question = self.session.get_active_question()
+        active_player = self.session.get_active_player()
+        # store player response
+        question.set_response(answer_text)
+        self.session.update_score()
+        value = str(question.get_score_value())
+        correct_string = active_player.get_name() + "\n" + "Correct! +$" + value
+        incorrect_string = active_player.get_name() + "\n" + "Incorrect! -$" + value
+        if question.is_scored(timer):
+            self.answer_ui.result.setText(correct_string)
+        else:
+            self.answer_ui.result.setText(incorrect_string)
+        self.answer_ui.result.setWordWrap(True)
+        self.answer_ui.result.setAlignment(Qt.AlignCenter)
+        self.answer_ui.score_and_round.setText(
+            f"Score: {active_player.get_score()} Round {self.session.get_round_counter()}"
+        )
+        self.answer_result.show()
+
+    def next_turn(self):
+        if not self.session.get_last_answer_correct():
+            self.session.switch_player()
+            self.session.set_state(GameState.TURN_ENDED)
+        self.main_ui.player_label_text.setText(self.session.get_active_player().get_name())
+        self.show_main_game()
 
     # this function prints the first place winner of the game
     # author: silvia
@@ -159,7 +183,16 @@ class Controller:
         self.end_game_ui.ranking_label.setText(self.print_rankings())
         self.end_game.show()
 
+    # This function starts the game
     def start_game(self):
+        self.instantiate_session()
+        self.session.start_round()
+        self.show_main_game()
+        self.start_game_dialog.hide()
+
+    # This function defines players and instantiates session using Player information. Also makes
+    # call to grab the data from JSON file.
+    def instantiate_session(self):
         players = []
         if self.start_game_ui.player1_input.text() != "":
             player1 = Player(self.start_game_ui.player1_input.text())
@@ -185,11 +218,15 @@ class Controller:
             fandom_id = 2
 
         self.session = Session(fandom_id, players=players)
+        self.populate_data(fandom_id)
+
+    # This function pull data from dataset and instantiates the session object with this data.
+    def populate_data(self, fandom_id: int):
         self.db_manager = DatabaseManager(fandom_id=fandom_id)
 
         questions = self.db_manager.pull_question_list(fandom_id=fandom_id)
         self.session.populate_questions(questions)
-        
+
         self.populate_categories_ui()
 
         # Individual question category buttons connected to show_question_prompt method
@@ -199,6 +236,20 @@ class Controller:
                 button.clicked.connect(
                     lambda checked, c=category, s=score: self.select_question(c, s)
                 )
+
+    def spin_wheel(self):
+        wheel_spin_result = self.session.spin_wheel()
+        if wheel_spin_result is not None:
+            self.spinning_wheel_anim(wheel_spin_result)
+            self.session.set_state(GameState.WAITING_FOR_CATEGORY)
+            print(wheel_spin_result)
+
+    def spinning_wheel_anim(self, sector):
+        wheel = self.main_ui.wheel_widget
+        end = (360 - sector.start_degree + 100)%360
+        start = (360 - sector.end_degree + 100)%360
+        wheel.start_rotation(start, end)
+        print(sector.label)
         self.session.start_round()
 
         self.show_main_game()
@@ -234,3 +285,23 @@ class Controller:
 
     def show_start_window(self):
         self.start_game_dialog.show()
+        
+    def highlight_selected_category(self, category_position: int):
+        game_board = self.session.get_active_game_board()
+        selected_category = game_board.get_category_by_position(category_position)
+        unused_ids = set()
+        if selected_category:
+            unused_ids = {q.get_question_id() for q in selected_category.get_unused_question()}
+
+        for cat_button in self.main_ui.buttonGroup_categories.buttons():
+            cat_num = int(re.match(r"category(\d+)", cat_button.objectName()).group(1))
+            cat_button.setEnabled(cat_num == category_position)
+
+        for q_button in self.main_ui.buttonGroup_questions.buttons():
+            match = re.match(r"c(\d+)_(\d+)_button", q_button.objectName())
+            cat_num, score = int(match.group(1)), int(match.group(2))
+            if cat_num != category_position:
+                q_button.setEnabled(False)
+                continue
+            question = selected_category.get_question_by_score(score) if selected_category else None
+            q_button.setEnabled(question is not None and question.get_question_id() in unused_ids)
