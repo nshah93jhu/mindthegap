@@ -7,3 +7,4 @@ class GameState(Enum):
     TURN_ENDED = auto()
     ROUND_ENDED = auto()
     GAME_OVER = auto()
+    ROUND_TRANSITION_PENDING = auto() 

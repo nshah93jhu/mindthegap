@@ -232,6 +232,35 @@ class Controller:
         start = (360 - sector.end_degree + 100) % 360
         wheel.start_rotation(start, end)
         print(sector.label)
+        self.session.start_round()
+
+    # this function selects an answer and check if it's correct. it updates player score and finish the turn
+    # author: silvia
+    def submit_answer(self, answer_text):
+        timer = self.session.get_timer()
+        timer.stop()
+        question = self.session.get_active_question()
+        active_player = self.session.get_active_player()
+        # store player response
+        question.set_response(answer_text)
+        self.session.update_score()
+        value = str(question.get_score_value())
+        correct_string = active_player.get_name() + "\n" + "Correct! +$" + value
+        incorrect_string = active_player.get_name() + "\n" + "Incorrect! -$" + value
+        if question.is_scored(timer):
+            self.answer_ui.result.setText(correct_string)
+        else:
+            self.answer_ui.result.setText(incorrect_string)
+        self.answer_ui.result.setWordWrap(True)
+        self.answer_ui.result.setAlignment(Qt.AlignCenter)
+        self.answer_ui.score_and_round.setText(
+            f"Score: {active_player.get_score()} Round {self.session.get_round_counter()}"
+        )
+        self.answer_result.show()
+        self.session.set_state(GameState.TURN_ENDED)
+        self.session.complete_turn()
+        if self.session.is_round_transition_pending() is False and self.session.get_round_counter() == 2:
+            self.populate_categories_ui() 
 
     # this function selects an answer and check if it's correct. it updates player score and finish the turn.
     # If player answer wrong and has tokens, prompt to use a token
