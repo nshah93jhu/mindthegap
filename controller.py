@@ -252,9 +252,6 @@ class Controller:
         print(sector.label)
         self.session.start_round()
 
-        self.show_main_game()
-        self.start_game_dialog.hide()
-
     # this function selects an answer and check if it's correct. it updates player score and finish the turn
     # author: silvia
     def submit_answer(self, answer_text):
