@@ -232,7 +232,6 @@ class Controller:
         start = (360 - sector.end_degree + 100) % 360
         wheel.start_rotation(start, end)
         print(sector.label)
-        self.session.start_round()
 
     # this function selects an answer and check if it's correct. it updates player score and finish the turn.
     # If player answer wrong and has tokens, prompt to use a token
