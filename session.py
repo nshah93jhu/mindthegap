@@ -116,6 +116,9 @@ class Session:
     def get_round_counter(self) -> int:
         return self.__round_counter
 
+    def get_spin_counter(self) -> int:
+        return self.__spin_counter
+    
     def get_active_game_board(self) -> GameBoard:
         if self.__round_counter <= 1:
             return self.__game_board1

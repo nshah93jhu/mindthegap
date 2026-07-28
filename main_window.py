@@ -49,6 +49,21 @@ class Ui_Dialog(object):
 "}\n"
 "#category1:hover, #category2:hover, #category3:hover, #category4:hover, #category5:hover, #category6:hover {\n"
 "    background-color: rgb(31, 78, 176);\n"
+"}\n"
+"\n"
+"QLabel {\n"
+"    color: rgb(18, 43, 102);\n"
+"    font: 700 11pt \'Trebuchet MS\';\n"
+"}\n"
+"\n"
+"QLabel#score_and_round_2,\n"
+"QLabel#score_and_round_3 {\n"
+"    color: rgb(18, 43, 102);\n"
+"    font: 700 11pt \'Trebuchet MS\';\n"
+"    background-color: white;\n"
+"    border: 1px solid rgb(44, 102, 184);\n"
+"    border-radius: 4px;\n"
+"    padding: 2px 6px;\n"
 "}")
         self.wheel_widget = WheelWidget(Dialog)
         self.wheel_widget.setGeometry(QtCore.QRect(10, 25, 440, 440))
@@ -211,20 +226,38 @@ class Ui_Dialog(object):
         self.c6_1000_button.setGeometry(QtCore.QRect(1335, 425, 165, 52))
         self.c6_1000_button.setObjectName("c6_1000_button")
         self.buttonGroup_questions.addButton(self.c6_1000_button)
-        self.player_label_DONOTEDIT = QtWidgets.QLabel(Dialog)
-        self.player_label_DONOTEDIT.setGeometry(QtCore.QRect(460, 20, 111, 41))
-        self.player_label_DONOTEDIT.setObjectName("player_label_DONOTEDIT")
+        self.player_label = QtWidgets.QLabel(Dialog)
+        self.player_label.setGeometry(QtCore.QRect(980, 20, 151, 41))
+        self.player_label.setObjectName("player_label")
         self.score_label_DONOTEDIT = QtWidgets.QLabel(Dialog)
         self.score_label_DONOTEDIT.setGeometry(QtCore.QRect(1340, 20, 61, 41))
         self.score_label_DONOTEDIT.setObjectName("score_label_DONOTEDIT")
         self.score_label_text = QtWidgets.QLabel(Dialog)
-        self.score_label_text.setGeometry(QtCore.QRect(1430, 20, 61, 41))
+        self.score_label_text.setGeometry(QtCore.QRect(1400, 20, 91, 41))
         self.score_label_text.setText("")
         self.score_label_text.setObjectName("score_label_text")
         self.player_label_text = QtWidgets.QLabel(Dialog)
-        self.player_label_text.setGeometry(QtCore.QRect(580, 20, 191, 41))
+        self.player_label_text.setGeometry(QtCore.QRect(1120, 20, 191, 41))
         self.player_label_text.setText("")
         self.player_label_text.setObjectName("player_label_text")
+        self.round_label = QtWidgets.QLabel(Dialog)
+        self.round_label.setGeometry(QtCore.QRect(470, 20, 81, 41))
+        self.round_label.setObjectName("round_label")
+        self.round_label_text = QtWidgets.QLabel(Dialog)
+        self.round_label_text.setGeometry(QtCore.QRect(570, 20, 81, 41))
+        self.round_label_text.setText("")
+        self.round_label_text.setObjectName("round_label_text")
+        self.spin_counter_label = QtWidgets.QLabel(Dialog)
+        self.spin_counter_label.setGeometry(QtCore.QRect(660, 20, 121, 41))
+        self.spin_counter_label.setObjectName("spin_counter_label")
+        self.spin_counter_text = QtWidgets.QLabel(Dialog)
+        self.spin_counter_text.setGeometry(QtCore.QRect(790, 20, 121, 41))
+        self.spin_counter_text.setText("")
+        self.spin_counter_text.setObjectName("spin_counter_text")
+        self.spin_result_text = QtWidgets.QLabel(Dialog)
+        self.spin_result_text.setGeometry(QtCore.QRect(460, 490, 1041, 41))
+        self.spin_result_text.setText("")
+        self.spin_result_text.setObjectName("spin_result_text")
 
         self.retranslateUi(Dialog)
         QtCore.QMetaObject.connectSlotsByName(Dialog)
@@ -269,6 +302,8 @@ class Ui_Dialog(object):
         self.c4_1000_button.setText(_translate("Dialog", "$1000"))
         self.c5_1000_button.setText(_translate("Dialog", "$1000"))
         self.c6_1000_button.setText(_translate("Dialog", "$1000"))
-        self.player_label_DONOTEDIT.setText(_translate("Dialog", "Current Player:"))
+        self.player_label.setText(_translate("Dialog", "Current Player:"))
         self.score_label_DONOTEDIT.setText(_translate("Dialog", "Score:"))
+        self.round_label.setText(_translate("Dialog", "Round:"))
+        self.spin_counter_label.setText(_translate("Dialog", "Spin Counter:"))
 from wheel_widget import WheelWidget

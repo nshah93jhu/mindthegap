@@ -57,6 +57,8 @@ class Controller:
 
         # connect start button to start_game method
         self.start_game_ui.start_button.clicked.connect(lambda: self.start_game())
+        self.start_game_ui.harry_potter_button.setCheckable(True)
+        self.start_game_ui.star_wars_button.setCheckable(True)
 
         # Connect Answer choice buttons to controller methods
         self.question_ui.choice1.clicked.connect(
@@ -81,6 +83,8 @@ class Controller:
     def show_main_game(self):
         self.answer_result.hide()
         self.question_prompt.hide()
+        self.main_ui.spin_counter_text.setText(str(self.session.get_spin_counter()))
+        self.main_ui.round_label_text.setText(str(self.session.get_round_counter()))
         self.main_ui.player_label_text.setText(self.session.get_active_player().get_name())
         self.main_ui.score_label_text.setText(str(self.session.get_active_player().get_score()))
         self.main_game.show()
@@ -94,6 +98,9 @@ class Controller:
         for num in range(1, 7):
             button = getattr(self.main_ui, f"category{num}")
             button.setText(category_names[num - 1])
+
+        # populate wheel sectors with category names
+        self.main_ui.wheel_widget.set_category_labels(category_names)
 
     # This function shows the question prompt dialog and hides the main game window.
     # updated: silvia
@@ -151,6 +158,7 @@ class Controller:
             self.session.switch_player()
             self.session.set_state(GameState.TURN_ENDED)
         self.main_ui.player_label_text.setText(self.session.get_active_player().get_name())
+        self.session.set_state(GameState.WAITING_FOR_SPIN)
         self.show_main_game()
 
     # this function prints the first place winner of the game
@@ -239,6 +247,7 @@ class Controller:
 
     def spin_wheel(self):
         wheel_spin_result = self.session.spin_wheel()
+        self.main_ui.spin_counter_text.setText(str(self.session.get_spin_counter()))
         if wheel_spin_result is not None:
             self.spinning_wheel_anim(wheel_spin_result)
             self.session.set_state(GameState.WAITING_FOR_CATEGORY)
