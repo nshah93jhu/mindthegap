@@ -15,6 +15,7 @@ from start_window import Ui_StartWindow
 from session import Session
 from database_manager import DatabaseManager
 from player import Player
+from sector_type import SectorType
 
 
 # This class is responsible for managing the flow of the game.
@@ -227,12 +228,20 @@ class Controller:
                     lambda checked, c=category, s=score: self.select_question(c, s)
                 )
 
+        # Category buttons connected to select_category, used for the Player's Choice
+        # and Opponent's Choice wheel sectors where a category must be picked manually.
+        for category in range(1, 7):
+            category_button = getattr(self.main_ui, f"category{category}")
+            category_button.clicked.connect(
+                lambda checked, c=category: self.select_category(c)
+            )
+
     def spin_wheel(self):
         wheel_spin_result = self.session.spin_wheel()
         self.main_ui.spin_counter_text.setText(str(self.session.get_spin_counter()))
         if wheel_spin_result is not None:
             self.spinning_wheel_anim(wheel_spin_result)
-            self.session.set_state(GameState.WAITING_FOR_CATEGORY)
+            self.handle_spin_result(wheel_spin_result)
             print(wheel_spin_result)
 
     def spinning_wheel_anim(self, sector):
@@ -241,6 +250,59 @@ class Controller:
         start = (360 - sector.end_degree + 100) % 360
         wheel.start_rotation(start, end)
         print(sector.label)
+
+    # This function reacts to the sector the wheel landed on: it updates the
+    # session state and player score/tokens as needed, and highlights the
+    # appropriate category/question buttons for the player to continue.
+    def handle_spin_result(self, sector):
+        self.main_ui.spin_result_text.setText(sector.label)
+
+        if sector.sec_type == SectorType.CATEGORY:
+            category_position = int(re.match(r"Category (\d+)", sector.label).group(1))
+            self.session.set_state(GameState.WAITING_FOR_CATEGORY)
+            self.highlight_selected_category(category_position)
+
+        elif sector.sec_type == SectorType.FREE_SPIN:
+            self.session.get_active_player().update_token(1)
+            self.session.set_state(GameState.WAITING_FOR_SPIN)
+
+        elif sector.sec_type == SectorType.LOSE_TURN:
+            self.session.switch_player()
+            self.session.set_state(GameState.WAITING_FOR_SPIN)
+            self.show_main_game()
+
+        elif sector.sec_type == SectorType.BANKRUPT:
+            self.session.get_active_player().declare_bankruptcy()
+            self.session.switch_player()
+            self.session.set_state(GameState.WAITING_FOR_SPIN)
+            self.show_main_game()
+
+        elif sector.sec_type in (
+            SectorType.PLAYERS_CHOICE,
+            SectorType.OPPONENTS_CHOICE,
+        ):
+            self.session.set_state(GameState.WAITING_FOR_CATEGORY)
+            self.highlight_category_choices()
+
+    # This function enables only the category buttons that still have unused
+    # questions, letting a player pick a category (Player's/Opponent's Choice).
+    def highlight_category_choices(self):
+        game_board = self.session.get_active_game_board()
+
+        for cat_button in self.main_ui.buttonGroup_categories.buttons():
+            cat_num = int(re.match(r"category(\d+)", cat_button.objectName()).group(1))
+            category = game_board.get_category_by_position(cat_num)
+            cat_button.setEnabled(bool(category and category.get_unused_question()))
+
+        for q_button in self.main_ui.buttonGroup_questions.buttons():
+            q_button.setEnabled(False)
+
+    # This function handles a manual category pick (Player's/Opponent's Choice),
+    # highlighting the unused questions in the picked category.
+    def select_category(self, category_position: int):
+        if self.session.get_state() != GameState.WAITING_FOR_CATEGORY:
+            return
+        self.highlight_selected_category(category_position)
 
     # this function selects an answer and check if it's correct. it updates player score and finish the turn.
     # If player answer wrong and has tokens, prompt to use a token
