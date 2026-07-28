@@ -34,8 +34,8 @@ class Session:
 
     def switch_player(self):
         self.__active_player_index = (
-                                             self.__active_player_index + 1
-                                     ) % self.__player_count
+            self.__active_player_index + 1
+        ) % self.__player_count
 
     def start_round(self):
         self.__round_counter += 1
@@ -43,7 +43,10 @@ class Session:
         self.__current_state = GameState.WAITING_FOR_SPIN
 
     def can_spin(self) -> bool:
-        if self.__current_state == GameState.WAITING_FOR_SPIN and self.__spin_counter <= 30:
+        if (
+            self.__current_state == GameState.WAITING_FOR_SPIN
+            and self.__spin_counter <= 30
+        ):
             return True
         else:
             return False
@@ -67,7 +70,10 @@ class Session:
         category_map = {}
         for category_id, group in groupby(questions, key=lambda q: q["category_id"]):
             cat_questions = list(group)
-            category_map[category_id] = (cat_questions[0]["category_name"], cat_questions)
+            category_map[category_id] = (
+                cat_questions[0]["category_name"],
+                cat_questions,
+            )
 
         # Randomly select 12 unique categories and split evenly between rounds
         selected = random.sample(list(category_map.items()), k=12)
@@ -94,7 +100,7 @@ class Session:
                         multiplier=round_num,
                         fandom_id=self.__fandom_id,
                         category_id=category_id,
-                        category_name=name
+                        category_name=name,
                     )
                     category.add_question(question)
                     question_id += 1
@@ -103,7 +109,7 @@ class Session:
     def update_score(self):
         active_player = self.__players[self.__active_player_index]
         value = self.__active_question.get_score_value()
-        if self.__active_question.is_scored(self.__timer):
+        if self.__active_question.get_scored():
             active_player.update_score(value)
             self.__last_answer_correct = True
         else:
