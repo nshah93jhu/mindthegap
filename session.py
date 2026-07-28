@@ -23,7 +23,7 @@ class Session:
         self.__current_state = GameState.WAITING_FOR_SPIN
         self.__timer = Timer()
         self.__active_question = None
-        self.__round_transition_pending = False 
+        self.__pending_round_state = None
         
     def calculate_winner(self) -> "list":
         ranking = []
@@ -44,21 +44,6 @@ class Session:
 
     def can_spin(self) -> bool:
         return self.__spin_counter <= 30
-
-    def spin_wheel(self):
-        if self.can_spin():
-            self.__spin_counter += 1
-            self.__spinning_wheel.spin()
-            if self.__spin_counter == 30 and self.__round_counter < 2:
-             self.__round_transition_pending = True
-            
-    def is_round_transition_pending(self) -> bool:
-        return self.__round_transition_pending
-    
-    def complete_turn(self):
-        if self.__round_transition_pending:
-            self.start_round()
-            self.__round_transition_pending = False
 
     def is_session_complete(self) -> bool:
         return self.__round_counter == 2 and self.__spin_counter == 30
@@ -137,3 +122,20 @@ class Session:
 
     def increment_round_counter(self):
         self.__round_counter += 1
+        
+    def spin_wheel(self):
+    if self.can_spin():
+        self.__spin_counter += 1
+        self.__spinning_wheel.spin()
+        if self.__spin_counter == 30 and self.__round_counter < 2:
+            self.__pending_round_state = GameState.ROUND_TRANSITION_PENDING
+
+def is_round_transition_pending(self) -> bool:
+    return self.__pending_round_state == GameState.ROUND_TRANSITION_PENDING
+
+def complete_turn(self):
+    """Call once the active turn's answer has been scored. Applies the
+    round-1 -> round-2 switch if the 30th spin happened this turn."""
+    if self.__pending_round_state == GameState.ROUND_TRANSITION_PENDING:
+        self.start_round()
+        self.__pending_round_state = None
