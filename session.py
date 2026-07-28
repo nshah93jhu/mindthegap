@@ -55,7 +55,7 @@ class Session:
     def spin_wheel(self):
         if self.can_spin():
             self.__spin_counter += 1
-            result = self.__spinning_wheel.get_spin_result()
+            result = self.__spinning_wheel.spin()
             return result
         else:
             return None
@@ -90,7 +90,26 @@ class Session:
                 category = Category(category_id)
                 category.set_name(name)
                 category.set_fandom_id(self.__fandom_id)
-                for q in cat_questions[:5]:
+                # Each of the 5 money buttons (200/400/600/800/1000) needs
+                # exactly one question. Picking by score value here (instead
+                # of blindly taking the first 5 rows) guarantees this even
+                # though the incoming row order isn't guaranteed - the source
+                # data has 3 questions per score tier per category, and a
+                # naive positional slice could grab duplicate tiers and skip
+                # others, leaving some money buttons permanently unmatched
+                # (and greyed out) even though the category still has an
+                # unused question sitting behind a different tier.
+                for target_score in (200, 400, 600, 800, 1000):
+                    q = next(
+                        (
+                            cq
+                            for cq in cat_questions
+                            if cq["score_value"] == target_score
+                        ),
+                        None,
+                    )
+                    if q is None:
+                        continue
                     question = Question(
                         question_id=question_id,
                         question_text=q["question_text"],
@@ -107,10 +126,15 @@ class Session:
                     question_id += 1
                 game_board.add_category(category)
 
-    def update_score(self):
+    def update_score(self, question=None):
         active_player = self.__players[self.__active_player_index]
-        value = self.__active_question.get_score_value()
-        if self.__active_question.get_scored():
+        if question is None:
+            question = self.__active_question
+            scored = question.get_scored()
+        else:
+            scored = question.is_scored(self.__timer)
+        value = question.get_score_value()
+        if scored:
             active_player.update_score(value)
             self.__last_answer_correct = True
         else:
@@ -125,7 +149,7 @@ class Session:
 
     def get_spin_counter(self) -> int:
         return self.__spin_counter
-    
+
     def get_active_game_board(self) -> GameBoard:
         if self.__round_counter <= 1:
             return self.__game_board1

@@ -2,7 +2,7 @@ import random
 import re
 
 from PyQt5.QtWidgets import QDialog
-from PyQt5.QtCore import Qt
+from PyQt5.QtCore import Qt, QTimer
 
 from end_window import Ui_EndWindow
 from game_state import GameState
@@ -15,6 +15,7 @@ from start_window import Ui_StartWindow
 from session import Session
 from database_manager import DatabaseManager
 from player import Player
+from sector_type import SectorType
 
 
 # This class is responsible for managing the flow of the game.
@@ -62,6 +63,11 @@ class Controller:
 
         self.answer_ui.next_turn.clicked.connect(self.next_turn)
 
+        # QTimer that periodically refreshes the countdown label shown in the
+        # question prompt dialog, based on the session's Timer instance
+        self.countdown_timer = QTimer()
+        self.countdown_timer.timeout.connect(self.update_countdown_display)
+
         # set up session
         self.session = None
 
@@ -75,12 +81,27 @@ class Controller:
         self.main_ui.spin_counter_text.setText(str(self.session.get_spin_counter()))
         self.main_ui.round_label_text.setText(str(self.session.get_round_counter()))
         self.main_ui.player_label_text.setText(
-            self.session.get_active_player().get_name()
+            self.format_player_label(self.session.get_active_player())
         )
         self.main_ui.score_label_text.setText(
             str(self.session.get_active_player().get_score())
         )
+
+        # question/category selection is only valid right after a spin, so
+        # clear out any buttons left enabled from the previous player's turn
+        for q_button in self.main_ui.buttonGroup_questions.buttons():
+            q_button.setEnabled(False)
+        for cat_button in self.main_ui.buttonGroup_categories.buttons():
+            cat_button.setEnabled(False)
+        self.main_ui.spin_button.setEnabled(True)
+
+        self.main_ui.spin_result_text.setText("Waiting for spin")
         self.main_game.show()
+
+    # This function formats the current player's name along with their available
+    # token count, shown in the main game window's player label.
+    def format_player_label(self, player) -> str:
+        return f"{player.get_name()}  (Tokens: {player.get_token()})"
 
     def populate_categories_ui(self):
         # fill board before the session starts while round counter is still 0
@@ -102,6 +123,8 @@ class Controller:
         self.session.set_active_question(question)
         question.mark_used()
         self.session.get_timer().start_timer()
+        self.update_countdown_display()
+        self.countdown_timer.start(200)
         self.session.set_state(GameState.WAITING_FOR_ANSWER)
         self.question_ui.question.setWordWrap(True)
         self.question_ui.question.setAlignment(Qt.AlignCenter)
@@ -132,6 +155,16 @@ class Controller:
         )
         self.main_game.hide()
         self.question_prompt.show()
+
+    # This function refreshes the question prompt dialog's timer label with
+    # the number of seconds remaining on the current question's timer, and
+    # stops the countdown once the timer has expired.
+    def update_countdown_display(self):
+        remaining_ms = self.session.get_timer().remain_time()
+        remaining_sec = (remaining_ms + 999) // 1000
+        self.question_ui.timer.setText(f"{remaining_sec}s")
+        if remaining_ms <= 0:
+            self.countdown_timer.stop()
 
     def next_turn(self):
         if not self.session.get_last_answer_correct():
@@ -235,20 +268,138 @@ class Controller:
                     lambda checked, c=category, s=score: self.select_question(c, s)
                 )
 
+        # Category buttons connected to select_category, used for the Player's Choice
+        # and Opponent's Choice wheel sectors where a category must be picked manually.
+        for category in range(1, 7):
+            category_button = getattr(self.main_ui, f"category{category}")
+            category_button.clicked.connect(
+                lambda checked, c=category: self.select_category(c)
+            )
+
     def spin_wheel(self):
+        # if a spin result is still being resolved (e.g. waiting for a
+        # category/question pick), ignore any extra clicks on the spin
+        # button instead of wiping out the buttons that are currently enabled
+        if not self.session.can_spin():
+            return
+
+        # disable all question and category buttons, and the spin button
+        # itself, while the wheel is spinning
+        for q_button in self.main_ui.buttonGroup_questions.buttons():
+            q_button.setEnabled(False)
+        for cat_button in self.main_ui.buttonGroup_categories.buttons():
+            cat_button.setEnabled(False)
+        self.main_ui.spin_button.setEnabled(False)
+
         wheel_spin_result = self.session.spin_wheel()
         self.main_ui.spin_counter_text.setText(str(self.session.get_spin_counter()))
         if wheel_spin_result is not None:
             self.spinning_wheel_anim(wheel_spin_result)
-            self.session.set_state(GameState.WAITING_FOR_CATEGORY)
+            self.handle_spin_result(wheel_spin_result)
             print(wheel_spin_result)
 
     def spinning_wheel_anim(self, sector):
         wheel = self.main_ui.wheel_widget
-        end = (360 - sector.start_degree + 100) % 360
-        start = (360 - sector.end_degree + 100) % 360
+        # the pointer is fixed at the 12 o'clock position, which is 90 degrees
+        # in Qt's drawPie convention (0 degrees = 3 o'clock, counter-clockwise)
+        end = (90 - sector.start_degree) % 360
+        start = (90 - sector.end_degree) % 360
         wheel.start_rotation(start, end)
         print(sector.label)
+
+    # This function reacts to the sector the wheel landed on: it updates the
+    # session state and player score/tokens as needed, and highlights the
+    # appropriate category/question buttons for the player to continue.
+    def handle_spin_result(self, sector):
+        # always refresh the player name and score labels after a spin
+        self.main_ui.score_label_text.setText(
+            str(self.session.get_active_player().get_score())
+        )
+        self.main_ui.player_label_text.setText(
+            self.format_player_label(self.session.get_active_player())
+        )
+
+        if sector.sec_type == SectorType.CATEGORY:
+            category_position = int(re.match(r"Category (\d+)", sector.label).group(1))
+            game_board = self.session.get_active_game_board()
+            selected_category = game_board.get_category_by_position(category_position)
+            if selected_category and selected_category.get_unused_question():
+                self.main_ui.spin_result_text.setText(selected_category.get_name())
+                self.session.set_state(GameState.WAITING_FOR_CATEGORY)
+                self.highlight_selected_category(category_position)
+            else:
+                # every question in this category has been used already,
+                # so let the same player spin again instead of getting stuck
+                self.main_ui.spin_result_text.setText(
+                    f"{sector.label} already complete - spin again!"
+                )
+                self.session.set_state(GameState.WAITING_FOR_SPIN)
+                self.main_ui.spin_button.setEnabled(True)
+
+        elif sector.sec_type == SectorType.FREE_SPIN:
+            self.session.get_active_player().update_token(1)
+            self.session.set_state(GameState.WAITING_FOR_SPIN)
+            self.show_main_game()
+            self.main_ui.spin_result_text.setText(sector.label)
+
+        elif sector.sec_type == SectorType.LOSE_TURN:
+            active_player = self.session.get_active_player()
+            if active_player.get_token() > 0:
+                # give the player a chance to redeem a token instead of losing their turn
+                self.main_ui.spin_result_text.setText(sector.label)
+                self.session.set_state(GameState.TURN_ENDED)
+                self.prompt_redeem_token()
+            else:
+                self.session.switch_player()
+                self.session.set_state(GameState.WAITING_FOR_SPIN)
+                self.show_main_game()
+                self.main_ui.spin_result_text.setText(sector.label)
+
+        elif sector.sec_type == SectorType.BANKRUPT:
+            self.session.get_active_player().declare_bankruptcy()
+            self.session.switch_player()
+            self.session.set_state(GameState.WAITING_FOR_SPIN)
+            self.show_main_game()
+            self.main_ui.spin_result_text.setText(sector.label)
+
+        elif sector.sec_type in (
+            SectorType.PLAYERS_CHOICE,
+            SectorType.OPPONENTS_CHOICE,
+        ):
+            game_board = self.session.get_active_game_board()
+            if game_board.get_unused_question():
+                self.main_ui.spin_result_text.setText(sector.label)
+                self.session.set_state(GameState.WAITING_FOR_CATEGORY)
+                self.highlight_category_choices()
+            else:
+                # every category has already been completed, so there is no
+                # category left to choose from - let the same player spin
+                # again instead of getting stuck with every button disabled
+                self.main_ui.spin_result_text.setText(
+                    f"{sector.label} - no categories left, spin again!"
+                )
+                self.session.set_state(GameState.WAITING_FOR_SPIN)
+                self.main_ui.spin_button.setEnabled(True)
+
+    # This function enables only the category buttons that still have unused
+    # questions, letting a player pick a category (Player's/Opponent's Choice).
+    def highlight_category_choices(self):
+        game_board = self.session.get_active_game_board()
+
+        for cat_button in self.main_ui.buttonGroup_categories.buttons():
+            cat_num = int(re.match(r"category(\d+)", cat_button.objectName()).group(1))
+            category = game_board.get_category_by_position(cat_num)
+            cat_button.setEnabled(bool(category and category.get_unused_question()))
+
+        for q_button in self.main_ui.buttonGroup_questions.buttons():
+            q_button.setEnabled(False)
+
+    # This function handles a manual category pick (Player's/Opponent's Choice),
+    # highlighting the unused questions in the picked category.
+    def select_category(self, category_position: int):
+        if self.session.get_state() != GameState.WAITING_FOR_CATEGORY:
+            return
+        self.highlight_selected_category(category_position)
 
     # this function selects an answer and check if it's correct. it updates player score and finish the turn.
     # If player answer wrong and has tokens, prompt to use a token
@@ -263,6 +414,7 @@ class Controller:
         was_scored = question.is_scored(timer)
 
         timer.stop()
+        self.countdown_timer.stop()
 
         self.session.update_score()
 
@@ -332,10 +484,7 @@ class Controller:
                 player.update_token(-1)
 
                 self.session.set_state(GameState.WAITING_FOR_SPIN)
-
-                self.answer_result.hide()
-                self.question_prompt.hide()
-                self.main_game.show()
+                self.show_main_game()
 
                 return True
 
@@ -343,10 +492,7 @@ class Controller:
             # Player does not redeem, so turn passes
             self.session.switch_player()
             self.session.set_state(GameState.WAITING_FOR_SPIN)
-
-            self.answer_result.hide()
-            self.question_prompt.hide()
-            self.main_game.show()
+            self.show_main_game()
             return False
 
         return False
