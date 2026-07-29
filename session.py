@@ -46,7 +46,7 @@ class Session:
     def can_spin(self) -> bool:
         if (
             self.__current_state == GameState.WAITING_FOR_SPIN
-            and self.__spin_counter < 30
+            and self.__spin_counter <= 30
         ):
             return True
         else:

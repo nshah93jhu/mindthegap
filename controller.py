@@ -84,6 +84,9 @@ class Controller:
                 self.populate_categories_ui()
                 self.update_question_button_scores(2)
             elif self.session.get_round_counter() == 2:
+                self.answer_result.hide()
+                self.question_prompt.hide()
+                self.main_game.hide()
                 self.show_end_game()
                 return
 
