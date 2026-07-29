@@ -116,6 +116,12 @@ class Controller:
         # populate wheel sectors with category names
         self.main_ui.wheel_widget.set_category_labels(category_names)
 
+    def update_question_button_scores(self, multiplier: int):
+        for base_score in [200, 400, 600, 800, 1000]:
+            for category in range(1, 7):
+                button = getattr(self.main_ui, f"c{category}_{base_score}_button")
+                button.setText(f"${base_score * multiplier}")
+
     # This function shows the question prompt dialog and hides the main game window.
     # updated: silvia
     def select_question(self, category_id, score):
@@ -176,6 +182,7 @@ class Controller:
             if self.session.get_round_counter() == 1:
                 self.session.start_round()
                 self.populate_categories_ui()
+                self.update_question_button_scores(2)
                 self.main_ui.round_label_text.setText(str(self.session.get_round_counter()))
             elif self.session.get_round_counter() == 2:
                 self.show_end_game()
@@ -195,7 +202,7 @@ class Controller:
         for i in range(1, len(result_list)):
             if result_list[i].get_score() == max_score:
                 result_string = result_string + " " + result_list[i].get_name()
-        return result_string
+        return result_string + " wins!"
 
     # this function prints a list of rankings
     # author: silvia
@@ -212,6 +219,13 @@ class Controller:
         self.answer_result.hide()
         self.end_game_ui.winner_label.setText(self.print_winner())
         self.end_game_ui.ranking_label.setText(self.print_rankings())
+
+        fandom_name = self.session.get_fandom_name()
+        rounds = self.session.get_round_counter()
+        spins = self.session.get_spin_counter() + (30 * (rounds - 1))
+        self.end_game_ui.game_stats_label.setText(
+            f"{fandom_name}  |  {rounds} Round(s)  |  {spins} Total Spins"
+        )
         self.end_game.show()
 
     # This function starts the game
