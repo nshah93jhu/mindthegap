@@ -15,7 +15,7 @@ class Session:
         self.__players = players
         self.__player_count = len(players)
         self.__active_player_index = 0
-        self.__spin_counter = 28
+        self.__spin_counter = 0
         self.__round_counter = 0
         self.__game_board1 = GameBoard()
         self.__game_board2 = GameBoard()
@@ -40,7 +40,7 @@ class Session:
 
     def start_round(self):
         self.__round_counter += 1
-        self.__spin_counter = 28
+        self.__spin_counter = 0
         self.__current_state = GameState.WAITING_FOR_SPIN
 
     def can_spin(self) -> bool:
