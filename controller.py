@@ -76,6 +76,17 @@ class Controller:
 
     # This function shows the main game window and hides the question prompt and answer result dialogs.
     def show_main_game(self):
+        # handle round/game transition whenever spin 30 is reached,
+        # regardless of which path (FREE_SPIN, BANKRUPT, redeem, etc.) got here
+        if self.session.get_spin_counter() == 30:
+            if self.session.get_round_counter() == 1:
+                self.session.start_round()
+                self.populate_categories_ui()
+                self.update_question_button_scores(2)
+            elif self.session.get_round_counter() == 2:
+                self.show_end_game()
+                return
+
         self.answer_result.hide()
         self.question_prompt.hide()
         self.main_ui.spin_counter_text.setText(str(self.session.get_spin_counter()))
@@ -175,19 +186,6 @@ class Controller:
     def next_turn(self):
         if not self.session.get_last_answer_correct():
             self.session.switch_player()
-        self.main_ui.player_label_text.setText(self.session.get_active_player().get_name())
-
-        # update new categories into UI to show the new game board
-        if self.session.get_spin_counter() == 30:
-            if self.session.get_round_counter() == 1:
-                self.session.start_round()
-                self.populate_categories_ui()
-                self.update_question_button_scores(2)
-                self.main_ui.round_label_text.setText(str(self.session.get_round_counter()))
-            elif self.session.get_round_counter() == 2:
-                self.show_end_game()
-                return # exit method so that we don't reset state or show main game
-
         self.session.set_state(GameState.WAITING_FOR_SPIN)
         self.show_main_game()
 
@@ -342,13 +340,17 @@ class Controller:
                 self.session.set_state(GameState.WAITING_FOR_CATEGORY)
                 self.highlight_selected_category(category_position)
             else:
-                # every question in this category has been used already,
-                # so let the same player spin again instead of getting stuck
-                self.main_ui.spin_result_text.setText(
-                    f"{sector.label} already complete - spin again!"
-                )
+                # every question in this category has been used already;
+                # on spin 30 this must trigger a round/end transition,
+                # otherwise just re-enable the spin button
                 self.session.set_state(GameState.WAITING_FOR_SPIN)
-                self.main_ui.spin_button.setEnabled(True)
+                if self.session.get_spin_counter() == 30:
+                    self.show_main_game()
+                else:
+                    self.main_ui.spin_result_text.setText(
+                        f"{selected_category.get_name()} already complete - spin again!"
+                    )
+                    self.main_ui.spin_button.setEnabled(True)
 
         elif sector.sec_type == SectorType.FREE_SPIN:
             self.session.get_active_player().update_token(1)
@@ -386,14 +388,16 @@ class Controller:
                 self.session.set_state(GameState.WAITING_FOR_CATEGORY)
                 self.highlight_category_choices()
             else:
-                # every category has already been completed, so there is no
-                # category left to choose from - let the same player spin
-                # again instead of getting stuck with every button disabled
-                self.main_ui.spin_result_text.setText(
-                    f"{sector.label} - no categories left, spin again!"
-                )
+                # every category has already been completed; on spin 30 this
+                # must trigger a round/end transition, otherwise spin again
                 self.session.set_state(GameState.WAITING_FOR_SPIN)
-                self.main_ui.spin_button.setEnabled(True)
+                if self.session.get_spin_counter() == 30:
+                    self.show_main_game()
+                else:
+                    self.main_ui.spin_result_text.setText(
+                        f"{sector.label} - no categories left, spin again!"
+                    )
+                    self.main_ui.spin_button.setEnabled(True)
 
     # This function enables only the category buttons that still have unused
     # questions, letting a player pick a category (Player's/Opponent's Choice).
