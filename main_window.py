@@ -14,75 +14,69 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 class Ui_Dialog(object):
     def setupUi(self, Dialog):
         Dialog.setObjectName("Dialog")
-        Dialog.resize(1578, 541)
-        Dialog.setStyleSheet(
-            "QMainWindow, QWidget {\n"
-            "    background-color: rgb(197, 217, 236);\n"
-            "}\n"
-            "\n"
-            "/* Default all buttons to the mid-blue money style */\n"
-            "QPushButton {\n"
-            "   /* background-color:  rgb(56, 108, 186);*/\n"
-            "    /*background-color: rgb(0, 133, 199);*/\n"
-            "    /*color: rgb(255, 214, 74);*/\n"
-            "    color: rgb(18, 43, 102);\n"
-            "    border: 2px solid rgb(44, 102, 184);\n"
-            "    border-radius: 8px;\n"
-            '    font: 700 16pt "Trebuchet MS";\n'
-            "}\n"
-            "\n"
-            "/* Category row darker than money row */\n"
-            "#category1, #category2, #category3, #category4, #category5, #category6 {\n"
-            "    background-color: rgb(22, 66, 160);\n"
-            "    color: rgb(197, 217, 236);\n"
-            "    border-color: rgb(36, 86, 190);\n"
-            "}\n"
-            "\n"
-            "/* Keep spin yellow */\n"
-            "#spin_button {\n"
-            "    background-color: rgb(245, 205, 0);\n"
-            "    color: rgb(18, 43, 102);\n"
-            "    border: 2px solid rgb(214, 171, 0);\n"
-            "}\n"
-            "\n"
-            "QPushButton:hover {\n"
-            "    background-color: rgb(79, 136, 214);\n"
-            "}\n"
-            "#category1:hover, #category2:hover, #category3:hover, #category4:hover, #category5:hover, #category6:hover {\n"
-            "    background-color: rgb(31, 78, 176);\n"
-            "}\n"
-            "\n"
-            "/* Grey out disabled money (question) buttons */\n"
-            "#c1_200_button:disabled, #c2_200_button:disabled, #c3_200_button:disabled, #c4_200_button:disabled, #c5_200_button:disabled, #c6_200_button:disabled,\n"
-            "#c1_400_button:disabled, #c2_400_button:disabled, #c3_400_button:disabled, #c4_400_button:disabled, #c5_400_button:disabled, #c6_400_button:disabled,\n"
-            "#c1_600_button:disabled, #c2_600_button:disabled, #c3_600_button:disabled, #c4_600_button:disabled, #c5_600_button:disabled, #c6_600_button:disabled,\n"
-            "#c1_800_button:disabled, #c2_800_button:disabled, #c3_800_button:disabled, #c4_800_button:disabled, #c5_800_button:disabled, #c6_800_button:disabled,\n"
-            "#c1_1000_button:disabled, #c2_1000_button:disabled, #c3_1000_button:disabled, #c4_1000_button:disabled, #c5_1000_button:disabled, #c6_1000_button:disabled {\n"
-            "    background-color: rgb(160, 160, 160);\n"
-            "    color: rgb(90, 90, 90);\n"
-            "    border-color: rgb(130, 130, 130);\n"
-            "}\n"
-            "\n"
-            "QLabel {\n"
-            "    color: rgb(18, 43, 102);\n"
-            "    font: 700 11pt 'Trebuchet MS';\n"
-            "}\n"
-            "\n"
-            "QLabel#score_and_round_2,\n"
-            "QLabel#score_and_round_3 {\n"
-            "    color: rgb(18, 43, 102);\n"
-            "    font: 700 11pt 'Trebuchet MS';\n"
-            "    background-color: white;\n"
-            "    border: 1px solid rgb(44, 102, 184);\n"
-            "    border-radius: 4px;\n"
-            "    padding: 2px 6px;\n"
-            "}"
-        )
+        Dialog.resize(1585, 808)
+        Dialog.setStyleSheet("QMainWindow, QWidget {\n"
+"    background-color:rgb(227, 239, 250)\n"
+"}\n"
+"\n"
+"/* Default all buttons to the mid-blue money style */\n"
+"QPushButton {\n"
+"   /* background-color:  rgb(56, 108, 186);*/\n"
+"    /*background-color: rgb(0, 133, 199);*/\n"
+"    /*color: rgb(255, 214, 74);*/\n"
+"    color: rgb(18, 43, 102);\n"
+"    border: 2px solid rgb(44, 102, 184);\n"
+"    border-radius: 8px;\n"
+"    font: 700 16pt \"Trebuchet MS\";\n"
+"}\n"
+"\n"
+"/* Category row darker than money row */\n"
+"#category1, #category2, #category3, #category4, #category5, #category6 {\n"
+"    background-color: rgb(0, 112, 192);\n"
+"    color:white;\n"
+"    border-color: rgb(36, 86, 190);\n"
+"}\n"
+"\n"
+"/* Keep spin yellow */\n"
+"#spin_button {\n"
+"    background-color: rgb(245, 205, 0);\n"
+"    color: rgb(18, 43, 102);\n"
+"    border: 2px solid rgb(214, 171, 0);\n"
+"}\n"
+"\n"
+"QPushButton:hover {\n"
+"    background-color: rgb(79, 136, 214);\n"
+"}\n"
+"#category1:hover, #category2:hover, #category3:hover, #category4:hover, #category5:hover, #category6:hover {\n"
+"    background-color: rgb(31, 78, 176);\n"
+"}\n"
+"\n"
+"QLabel {\n"
+"    color: rgb(18, 43, 102);\n"
+"    font: 700 11pt \'Trebuchet MS\';\n"
+"}\n"
+"\n"
+"QLabel{\n"
+"    color: rgb(18, 43, 102);\n"
+"    font: 700 16pt \'Trebuchet MS\';\n"
+"    padding: 2px 6px;\n"
+"}\n"
+"\n"
+"/* Grey out disabled money (question) buttons */\n"
+"#c1_200_button:disabled, #c2_200_button:disabled, #c3_200_button:disabled, #c4_200_button:disabled, #c5_200_button:disabled, #c6_200_button:disabled,\n"
+"#c1_400_button:disabled, #c2_400_button:disabled, #c3_400_button:disabled, #c4_400_button:disabled, #c5_400_button:disabled, #c6_400_button:disabled,\n"
+"#c1_600_button:disabled, #c2_600_button:disabled, #c3_600_button:disabled, #c4_600_button:disabled, #c5_600_button:disabled, #c6_600_button:disabled,\n"
+"#c1_800_button:disabled, #c2_800_button:disabled, #c3_800_button:disabled, #c4_800_button:disabled, #c5_800_button:disabled, #c6_800_button:disabled,\n"
+"#c1_1000_button:disabled, #c2_1000_button:disabled, #c3_1000_button:disabled, #c4_1000_button:disabled, #c5_1000_button:disabled, #c6_1000_button:disabled {\n"
+"            background-color: rgb(160, 160, 160);\n"
+"            color: rgb(90, 90, 90);\n"
+"            border-color: rgb(130, 130, 130);\n"
+"          }")
         self.wheel_widget = WheelWidget(Dialog)
-        self.wheel_widget.setGeometry(QtCore.QRect(10, 25, 440, 440))
+        self.wheel_widget.setGeometry(QtCore.QRect(10, 210, 440, 440))
         self.wheel_widget.setObjectName("wheel_widget")
         self.spin_button = QtWidgets.QPushButton(Dialog)
-        self.spin_button.setGeometry(QtCore.QRect(159, 490, 141, 51))
+        self.spin_button.setGeometry(QtCore.QRect(100, 660, 261, 51))
         font = QtGui.QFont()
         font.setFamily("Trebuchet MS")
         font.setPointSize(16)
@@ -92,185 +86,280 @@ class Ui_Dialog(object):
         self.spin_button.setFont(font)
         self.spin_button.setObjectName("spin_button")
         self.category1 = QtWidgets.QPushButton(Dialog)
-        self.category1.setGeometry(QtCore.QRect(460, 78, 165, 75))
+        self.category1.setGeometry(QtCore.QRect(460, 208, 165, 75))
         self.category1.setObjectName("category1")
         self.buttonGroup_categories = QtWidgets.QButtonGroup(Dialog)
         self.buttonGroup_categories.setObjectName("buttonGroup_categories")
         self.buttonGroup_categories.addButton(self.category1)
         self.c1_200_button = QtWidgets.QPushButton(Dialog)
-        self.c1_200_button.setGeometry(QtCore.QRect(460, 165, 165, 52))
+        self.c1_200_button.setGeometry(QtCore.QRect(460, 295, 165, 52))
         self.c1_200_button.setObjectName("c1_200_button")
         self.buttonGroup_questions = QtWidgets.QButtonGroup(Dialog)
         self.buttonGroup_questions.setObjectName("buttonGroup_questions")
         self.buttonGroup_questions.addButton(self.c1_200_button)
         self.c1_400_button = QtWidgets.QPushButton(Dialog)
-        self.c1_400_button.setGeometry(QtCore.QRect(460, 230, 165, 52))
+        self.c1_400_button.setGeometry(QtCore.QRect(460, 360, 165, 52))
         self.c1_400_button.setObjectName("c1_400_button")
         self.buttonGroup_questions.addButton(self.c1_400_button)
         self.c1_600_button = QtWidgets.QPushButton(Dialog)
-        self.c1_600_button.setGeometry(QtCore.QRect(460, 295, 165, 52))
+        self.c1_600_button.setGeometry(QtCore.QRect(460, 425, 165, 52))
         self.c1_600_button.setObjectName("c1_600_button")
         self.buttonGroup_questions.addButton(self.c1_600_button)
         self.c1_800_button = QtWidgets.QPushButton(Dialog)
-        self.c1_800_button.setGeometry(QtCore.QRect(460, 360, 165, 52))
+        self.c1_800_button.setGeometry(QtCore.QRect(460, 490, 165, 52))
         self.c1_800_button.setObjectName("c1_800_button")
         self.buttonGroup_questions.addButton(self.c1_800_button)
         self.c1_1000_button = QtWidgets.QPushButton(Dialog)
-        self.c1_1000_button.setGeometry(QtCore.QRect(460, 425, 165, 52))
+        self.c1_1000_button.setGeometry(QtCore.QRect(460, 555, 165, 52))
         self.c1_1000_button.setObjectName("c1_1000_button")
         self.buttonGroup_questions.addButton(self.c1_1000_button)
         self.category2 = QtWidgets.QPushButton(Dialog)
-        self.category2.setGeometry(QtCore.QRect(635, 78, 165, 75))
+        self.category2.setGeometry(QtCore.QRect(635, 208, 165, 75))
         self.category2.setObjectName("category2")
         self.buttonGroup_categories.addButton(self.category2)
         self.category3 = QtWidgets.QPushButton(Dialog)
-        self.category3.setGeometry(QtCore.QRect(810, 78, 165, 75))
+        self.category3.setGeometry(QtCore.QRect(810, 208, 165, 75))
         self.category3.setObjectName("category3")
         self.buttonGroup_categories.addButton(self.category3)
         self.category4 = QtWidgets.QPushButton(Dialog)
-        self.category4.setGeometry(QtCore.QRect(985, 78, 165, 75))
+        self.category4.setGeometry(QtCore.QRect(985, 208, 165, 75))
         self.category4.setObjectName("category4")
         self.buttonGroup_categories.addButton(self.category4)
         self.category5 = QtWidgets.QPushButton(Dialog)
-        self.category5.setGeometry(QtCore.QRect(1160, 78, 165, 75))
+        self.category5.setGeometry(QtCore.QRect(1160, 208, 165, 75))
         self.category5.setObjectName("category5")
         self.buttonGroup_categories.addButton(self.category5)
         self.category6 = QtWidgets.QPushButton(Dialog)
-        self.category6.setGeometry(QtCore.QRect(1335, 78, 165, 75))
+        self.category6.setGeometry(QtCore.QRect(1335, 208, 165, 75))
         self.category6.setObjectName("category6")
         self.buttonGroup_categories.addButton(self.category6)
         self.c2_200_button = QtWidgets.QPushButton(Dialog)
-        self.c2_200_button.setGeometry(QtCore.QRect(635, 165, 165, 52))
+        self.c2_200_button.setGeometry(QtCore.QRect(635, 295, 165, 52))
         self.c2_200_button.setObjectName("c2_200_button")
         self.buttonGroup_questions.addButton(self.c2_200_button)
         self.c3_200_button = QtWidgets.QPushButton(Dialog)
-        self.c3_200_button.setGeometry(QtCore.QRect(810, 165, 165, 52))
+        self.c3_200_button.setGeometry(QtCore.QRect(810, 295, 165, 52))
         self.c3_200_button.setObjectName("c3_200_button")
         self.buttonGroup_questions.addButton(self.c3_200_button)
         self.c4_200_button = QtWidgets.QPushButton(Dialog)
-        self.c4_200_button.setGeometry(QtCore.QRect(985, 165, 165, 52))
+        self.c4_200_button.setGeometry(QtCore.QRect(985, 295, 165, 52))
         self.c4_200_button.setObjectName("c4_200_button")
         self.buttonGroup_questions.addButton(self.c4_200_button)
         self.c5_200_button = QtWidgets.QPushButton(Dialog)
-        self.c5_200_button.setGeometry(QtCore.QRect(1160, 165, 165, 52))
+        self.c5_200_button.setGeometry(QtCore.QRect(1160, 295, 165, 52))
         self.c5_200_button.setObjectName("c5_200_button")
         self.buttonGroup_questions.addButton(self.c5_200_button)
         self.c6_200_button = QtWidgets.QPushButton(Dialog)
-        self.c6_200_button.setGeometry(QtCore.QRect(1335, 165, 165, 52))
+        self.c6_200_button.setGeometry(QtCore.QRect(1335, 295, 165, 52))
         self.c6_200_button.setObjectName("c6_200_button")
         self.buttonGroup_questions.addButton(self.c6_200_button)
         self.c2_400_button = QtWidgets.QPushButton(Dialog)
-        self.c2_400_button.setGeometry(QtCore.QRect(635, 230, 165, 52))
+        self.c2_400_button.setGeometry(QtCore.QRect(635, 360, 165, 52))
         self.c2_400_button.setObjectName("c2_400_button")
         self.buttonGroup_questions.addButton(self.c2_400_button)
         self.c3_400_button = QtWidgets.QPushButton(Dialog)
-        self.c3_400_button.setGeometry(QtCore.QRect(810, 230, 165, 52))
+        self.c3_400_button.setGeometry(QtCore.QRect(810, 360, 165, 52))
         self.c3_400_button.setObjectName("c3_400_button")
         self.buttonGroup_questions.addButton(self.c3_400_button)
         self.c4_400_button = QtWidgets.QPushButton(Dialog)
-        self.c4_400_button.setGeometry(QtCore.QRect(985, 230, 165, 52))
+        self.c4_400_button.setGeometry(QtCore.QRect(985, 360, 165, 52))
         self.c4_400_button.setObjectName("c4_400_button")
         self.buttonGroup_questions.addButton(self.c4_400_button)
         self.c5_400_button = QtWidgets.QPushButton(Dialog)
-        self.c5_400_button.setGeometry(QtCore.QRect(1160, 230, 165, 52))
+        self.c5_400_button.setGeometry(QtCore.QRect(1160, 360, 165, 52))
         self.c5_400_button.setObjectName("c5_400_button")
         self.buttonGroup_questions.addButton(self.c5_400_button)
         self.c6_400_button = QtWidgets.QPushButton(Dialog)
-        self.c6_400_button.setGeometry(QtCore.QRect(1335, 230, 165, 52))
+        self.c6_400_button.setGeometry(QtCore.QRect(1335, 360, 165, 52))
         self.c6_400_button.setObjectName("c6_400_button")
         self.buttonGroup_questions.addButton(self.c6_400_button)
         self.c2_600_button = QtWidgets.QPushButton(Dialog)
-        self.c2_600_button.setGeometry(QtCore.QRect(635, 295, 165, 52))
+        self.c2_600_button.setGeometry(QtCore.QRect(635, 425, 165, 52))
         self.c2_600_button.setObjectName("c2_600_button")
         self.buttonGroup_questions.addButton(self.c2_600_button)
         self.c3_600_button = QtWidgets.QPushButton(Dialog)
-        self.c3_600_button.setGeometry(QtCore.QRect(810, 295, 165, 52))
+        self.c3_600_button.setGeometry(QtCore.QRect(810, 425, 165, 52))
         self.c3_600_button.setObjectName("c3_600_button")
         self.buttonGroup_questions.addButton(self.c3_600_button)
         self.c2_800_button = QtWidgets.QPushButton(Dialog)
-        self.c2_800_button.setGeometry(QtCore.QRect(635, 360, 165, 52))
+        self.c2_800_button.setGeometry(QtCore.QRect(635, 490, 165, 52))
         self.c2_800_button.setObjectName("c2_800_button")
         self.buttonGroup_questions.addButton(self.c2_800_button)
         self.c2_1000_button = QtWidgets.QPushButton(Dialog)
-        self.c2_1000_button.setGeometry(QtCore.QRect(635, 425, 165, 52))
+        self.c2_1000_button.setGeometry(QtCore.QRect(635, 555, 165, 52))
         self.c2_1000_button.setObjectName("c2_1000_button")
         self.buttonGroup_questions.addButton(self.c2_1000_button)
         self.c4_600_button = QtWidgets.QPushButton(Dialog)
-        self.c4_600_button.setGeometry(QtCore.QRect(985, 295, 165, 52))
+        self.c4_600_button.setGeometry(QtCore.QRect(985, 425, 165, 52))
         self.c4_600_button.setObjectName("c4_600_button")
         self.buttonGroup_questions.addButton(self.c4_600_button)
         self.c5_600_button = QtWidgets.QPushButton(Dialog)
-        self.c5_600_button.setGeometry(QtCore.QRect(1160, 295, 165, 52))
+        self.c5_600_button.setGeometry(QtCore.QRect(1160, 425, 165, 52))
         self.c5_600_button.setObjectName("c5_600_button")
         self.buttonGroup_questions.addButton(self.c5_600_button)
         self.c6_600_button = QtWidgets.QPushButton(Dialog)
-        self.c6_600_button.setGeometry(QtCore.QRect(1335, 295, 165, 52))
+        self.c6_600_button.setGeometry(QtCore.QRect(1335, 425, 165, 52))
         self.c6_600_button.setObjectName("c6_600_button")
         self.buttonGroup_questions.addButton(self.c6_600_button)
         self.c3_800_button = QtWidgets.QPushButton(Dialog)
-        self.c3_800_button.setGeometry(QtCore.QRect(810, 360, 165, 52))
+        self.c3_800_button.setGeometry(QtCore.QRect(810, 490, 165, 52))
         self.c3_800_button.setObjectName("c3_800_button")
         self.buttonGroup_questions.addButton(self.c3_800_button)
         self.c4_800_button = QtWidgets.QPushButton(Dialog)
-        self.c4_800_button.setGeometry(QtCore.QRect(985, 360, 165, 52))
+        self.c4_800_button.setGeometry(QtCore.QRect(985, 490, 165, 52))
         self.c4_800_button.setObjectName("c4_800_button")
         self.buttonGroup_questions.addButton(self.c4_800_button)
         self.c5_800_button = QtWidgets.QPushButton(Dialog)
-        self.c5_800_button.setGeometry(QtCore.QRect(1160, 360, 165, 52))
+        self.c5_800_button.setGeometry(QtCore.QRect(1160, 490, 165, 52))
         self.c5_800_button.setObjectName("c5_800_button")
         self.buttonGroup_questions.addButton(self.c5_800_button)
         self.c6_800_button = QtWidgets.QPushButton(Dialog)
-        self.c6_800_button.setGeometry(QtCore.QRect(1335, 360, 165, 52))
+        self.c6_800_button.setGeometry(QtCore.QRect(1335, 490, 165, 52))
         self.c6_800_button.setObjectName("c6_800_button")
         self.buttonGroup_questions.addButton(self.c6_800_button)
         self.c3_1000_button = QtWidgets.QPushButton(Dialog)
-        self.c3_1000_button.setGeometry(QtCore.QRect(810, 425, 165, 52))
+        self.c3_1000_button.setGeometry(QtCore.QRect(810, 555, 165, 52))
         self.c3_1000_button.setObjectName("c3_1000_button")
         self.buttonGroup_questions.addButton(self.c3_1000_button)
         self.c4_1000_button = QtWidgets.QPushButton(Dialog)
-        self.c4_1000_button.setGeometry(QtCore.QRect(985, 425, 165, 52))
+        self.c4_1000_button.setGeometry(QtCore.QRect(985, 555, 165, 52))
         self.c4_1000_button.setObjectName("c4_1000_button")
         self.buttonGroup_questions.addButton(self.c4_1000_button)
         self.c5_1000_button = QtWidgets.QPushButton(Dialog)
-        self.c5_1000_button.setGeometry(QtCore.QRect(1160, 425, 165, 52))
+        self.c5_1000_button.setGeometry(QtCore.QRect(1160, 555, 165, 52))
         self.c5_1000_button.setObjectName("c5_1000_button")
         self.buttonGroup_questions.addButton(self.c5_1000_button)
         self.c6_1000_button = QtWidgets.QPushButton(Dialog)
-        self.c6_1000_button.setGeometry(QtCore.QRect(1335, 425, 165, 52))
+        self.c6_1000_button.setGeometry(QtCore.QRect(1335, 555, 165, 52))
         self.c6_1000_button.setObjectName("c6_1000_button")
         self.buttonGroup_questions.addButton(self.c6_1000_button)
-        self.player_label = QtWidgets.QLabel(Dialog)
-        self.player_label.setGeometry(QtCore.QRect(980, 20, 151, 41))
-        self.player_label.setObjectName("player_label")
         self.score_label_DONOTEDIT = QtWidgets.QLabel(Dialog)
-        self.score_label_DONOTEDIT.setGeometry(QtCore.QRect(1340, 20, 61, 41))
+        self.score_label_DONOTEDIT.setGeometry(QtCore.QRect(1280, 0, 141, 101))
+        self.score_label_DONOTEDIT.setStyleSheet("background-color: rgb(0, 112, 192);\n"
+" color: white;")
+        self.score_label_DONOTEDIT.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
         self.score_label_DONOTEDIT.setObjectName("score_label_DONOTEDIT")
         self.score_label_text = QtWidgets.QLabel(Dialog)
-        self.score_label_text.setGeometry(QtCore.QRect(1400, 20, 91, 41))
+        self.score_label_text.setGeometry(QtCore.QRect(1420, 0, 161, 101))
+        self.score_label_text.setStyleSheet("background-color: rgb(0, 112, 192);\n"
+" color: white;")
         self.score_label_text.setText("")
         self.score_label_text.setObjectName("score_label_text")
-        self.player_label_text = QtWidgets.QLabel(Dialog)
-        self.player_label_text.setGeometry(QtCore.QRect(1120, 20, 191, 41))
-        self.player_label_text.setText("")
-        self.player_label_text.setObjectName("player_label_text")
         self.round_label = QtWidgets.QLabel(Dialog)
-        self.round_label.setGeometry(QtCore.QRect(470, 20, 81, 41))
+        self.round_label.setGeometry(QtCore.QRect(70, 0, 161, 101))
+        self.round_label.setStyleSheet("background-color: rgb(0, 112, 192);\n"
+" color: white;")
+        self.round_label.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
         self.round_label.setObjectName("round_label")
         self.round_label_text = QtWidgets.QLabel(Dialog)
-        self.round_label_text.setGeometry(QtCore.QRect(570, 20, 81, 41))
+        self.round_label_text.setGeometry(QtCore.QRect(230, 0, 131, 101))
+        self.round_label_text.setStyleSheet("background-color: rgb(0, 112, 192);\n"
+" color: white;")
         self.round_label_text.setText("")
         self.round_label_text.setObjectName("round_label_text")
         self.spin_counter_label = QtWidgets.QLabel(Dialog)
-        self.spin_counter_label.setGeometry(QtCore.QRect(660, 20, 121, 41))
+        self.spin_counter_label.setGeometry(QtCore.QRect(30, 120, 201, 71))
+        font = QtGui.QFont()
+        font.setFamily("Trebuchet MS")
+        font.setPointSize(16)
+        font.setBold(True)
+        font.setItalic(False)
+        font.setWeight(87)
+        self.spin_counter_label.setFont(font)
+        self.spin_counter_label.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
         self.spin_counter_label.setObjectName("spin_counter_label")
         self.spin_counter_text = QtWidgets.QLabel(Dialog)
-        self.spin_counter_text.setGeometry(QtCore.QRect(790, 20, 121, 41))
+        self.spin_counter_text.setGeometry(QtCore.QRect(250, 120, 171, 71))
+        self.spin_counter_text.setStyleSheet("background:rgb(227, 239, 250)")
         self.spin_counter_text.setText("")
         self.spin_counter_text.setObjectName("spin_counter_text")
         self.spin_result_text = QtWidgets.QLabel(Dialog)
-        self.spin_result_text.setGeometry(QtCore.QRect(460, 490, 1041, 41))
+        self.spin_result_text.setGeometry(QtCore.QRect(460, 120, 1041, 71))
         self.spin_result_text.setText("")
         self.spin_result_text.setObjectName("spin_result_text")
+        self.player_label_text = QtWidgets.QLabel(Dialog)
+        self.player_label_text.setGeometry(QtCore.QRect(0, 0, 1581, 101))
+        font = QtGui.QFont()
+        font.setFamily("Trebuchet MS")
+        font.setPointSize(22)
+        font.setBold(True)
+        font.setItalic(False)
+        font.setWeight(75)
+        self.player_label_text.setFont(font)
+        self.player_label_text.setStyleSheet("QLabel{\n"
+"    background-color: rgb(0, 112, 192);\n"
+"    color: white;\n"
+"    font: bold 22pt \'Trebuchet MS\';\n"
+"    padding: 8px;\n"
+"    qproperty-alignment: AlignCenter;\n"
+"}\n"
+"")
+        self.player_label_text.setObjectName("player_label_text")
+        self.player_rankings_text = QtWidgets.QLabel(Dialog)
+        self.player_rankings_text.setGeometry(QtCore.QRect(460, 630, 1041, 161))
+        self.player_rankings_text.setText("")
+        self.player_rankings_text.setObjectName("player_rankings_text")
+        self.token_label = QtWidgets.QLabel(Dialog)
+        self.token_label.setGeometry(QtCore.QRect(1010, 0, 141, 101))
+        self.token_label.setStyleSheet("background-color: rgb(0, 112, 192);\n"
+" color: white;")
+        self.token_label.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
+        self.token_label.setObjectName("token_label")
+        self.token_label_text = QtWidgets.QLabel(Dialog)
+        self.token_label_text.setGeometry(QtCore.QRect(1150, 0, 161, 101))
+        self.token_label_text.setStyleSheet("background-color: rgb(0, 112, 192);\n"
+" color: white;")
+        self.token_label_text.setText("")
+        self.token_label_text.setObjectName("token_label_text")
+        self.wheel_widget.raise_()
+        self.spin_button.raise_()
+        self.category1.raise_()
+        self.c1_200_button.raise_()
+        self.c1_400_button.raise_()
+        self.c1_600_button.raise_()
+        self.c1_800_button.raise_()
+        self.c1_1000_button.raise_()
+        self.category2.raise_()
+        self.category3.raise_()
+        self.category4.raise_()
+        self.category5.raise_()
+        self.category6.raise_()
+        self.c2_200_button.raise_()
+        self.c3_200_button.raise_()
+        self.c4_200_button.raise_()
+        self.c5_200_button.raise_()
+        self.c6_200_button.raise_()
+        self.c2_400_button.raise_()
+        self.c3_400_button.raise_()
+        self.c4_400_button.raise_()
+        self.c5_400_button.raise_()
+        self.c6_400_button.raise_()
+        self.c2_600_button.raise_()
+        self.c3_600_button.raise_()
+        self.c2_800_button.raise_()
+        self.c2_1000_button.raise_()
+        self.c4_600_button.raise_()
+        self.c5_600_button.raise_()
+        self.c6_600_button.raise_()
+        self.c3_800_button.raise_()
+        self.c4_800_button.raise_()
+        self.c5_800_button.raise_()
+        self.c6_800_button.raise_()
+        self.c3_1000_button.raise_()
+        self.c4_1000_button.raise_()
+        self.c5_1000_button.raise_()
+        self.c6_1000_button.raise_()
+        self.spin_result_text.raise_()
+        self.player_label_text.raise_()
+        self.spin_counter_label.raise_()
+        self.round_label.raise_()
+        self.spin_counter_text.raise_()
+        self.round_label_text.raise_()
+        self.score_label_DONOTEDIT.raise_()
+        self.score_label_text.raise_()
+        self.player_rankings_text.raise_()
+        self.token_label.raise_()
+        self.token_label_text.raise_()
 
         self.retranslateUi(Dialog)
         QtCore.QMetaObject.connectSlotsByName(Dialog)
@@ -315,10 +404,9 @@ class Ui_Dialog(object):
         self.c4_1000_button.setText(_translate("Dialog", "$1000"))
         self.c5_1000_button.setText(_translate("Dialog", "$1000"))
         self.c6_1000_button.setText(_translate("Dialog", "$1000"))
-        self.player_label.setText(_translate("Dialog", "Current Player:"))
         self.score_label_DONOTEDIT.setText(_translate("Dialog", "Score:"))
-        self.round_label.setText(_translate("Dialog", "Round:"))
-        self.spin_counter_label.setText(_translate("Dialog", "Spin Counter:"))
-
-
+        self.round_label.setText(_translate("Dialog", "Round"))
+        self.spin_counter_label.setText(_translate("Dialog", "Spin Counter"))
+        self.player_label_text.setText(_translate("Dialog", "Trivia Wheelhouse"))
+        self.token_label.setText(_translate("Dialog", "Tokens:"))
 from wheel_widget import WheelWidget

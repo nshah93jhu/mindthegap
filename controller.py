@@ -70,6 +70,10 @@ class Controller:
 
         # set up session
         self.session = None
+        self._pending_sector = None
+
+        # fire handle_spin_result only after the wheel animation finishes
+        self.main_ui.wheel_widget.rotation_finished.connect(self._on_wheel_finished)
 
         # connect redeem submit button to redeem method
         self.prompt_redeem_ui.submit_button.clicked.connect(lambda: self.redeem_token())
@@ -81,7 +85,10 @@ class Controller:
         self.main_ui.spin_counter_text.setText(str(self.session.get_spin_counter()))
         self.main_ui.round_label_text.setText(str(self.session.get_round_counter()))
         self.main_ui.player_label_text.setText(
-            self.format_player_label(self.session.get_active_player())
+            self.format_player_mainwindow_label(self.session.get_active_player())
+        )
+        self.main_ui.token_label_text.setText(
+            self.format_token_label(self.session.get_active_player())
         )
         self.main_ui.score_label_text.setText(
             str(self.session.get_active_player().get_score())
@@ -98,10 +105,13 @@ class Controller:
         self.main_ui.spin_result_text.setText("Waiting for spin")
         self.main_game.show()
 
-    # This function formats the current player's name along with their available
-    # token count, shown in the main game window's player label.
-    def format_player_label(self, player) -> str:
-        return f"{player.get_name()}  (Tokens: {player.get_token()})"
+    # This formats the token label in the main window
+    def format_token_label(self, player) -> str:
+        return f"{player.get_token()}"
+
+    # This formats the player's name in the main window
+    def format_player_mainwindow_label(self,player) -> str:
+        return f"{player.get_name()}'s turn"
 
     def populate_categories_ui(self):
         # fill board before the session starts while round counter is still 0
@@ -294,9 +304,14 @@ class Controller:
         wheel_spin_result = self.session.spin_wheel()
         self.main_ui.spin_counter_text.setText(str(self.session.get_spin_counter()))
         if wheel_spin_result is not None:
+            self._pending_sector = wheel_spin_result
             self.spinning_wheel_anim(wheel_spin_result)
-            self.handle_spin_result(wheel_spin_result)
             print(wheel_spin_result)
+
+    def _on_wheel_finished(self):
+        if self._pending_sector is not None:
+            self.handle_spin_result(self._pending_sector)
+            self._pending_sector = None
 
     def spinning_wheel_anim(self, sector):
         wheel = self.main_ui.wheel_widget
@@ -316,7 +331,7 @@ class Controller:
             str(self.session.get_active_player().get_score())
         )
         self.main_ui.player_label_text.setText(
-            self.format_player_label(self.session.get_active_player())
+            self.format_player_mainwindow_label(self.session.get_active_player())
         )
 
         if sector.sec_type == SectorType.CATEGORY:
