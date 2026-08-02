@@ -6,10 +6,25 @@ from PyQt5.QtCore import Qt, QTimer
 
 from end_window import Ui_EndWindow
 from game_state import GameState
+import re
+
+from PyQt5.QtWidgets import QDialog
+from PyQt5.QtCore import Qt, QTimer
+
+from end_window import Ui_EndWindow
+from game_state import GameState
 from main_window import Ui_Dialog
+from prompt_redeem import Ui_PromptRedeem
 from prompt_redeem import Ui_PromptRedeem
 from question_prompt import Ui_QuestionPromptDialog
 from answer_result import Ui_AnswerResultDialog
+from start_window import Ui_StartWindow
+
+from session import Session
+from database_manager import DatabaseManager
+from player import Player
+from sector_type import SectorType
+
 from start_window import Ui_StartWindow
 
 from session import Session
@@ -80,6 +95,20 @@ class Controller:
 
     # This function shows the main game window and hides the question prompt and answer result dialogs.
     def show_main_game(self):
+        # handle round/game transition whenever spin 30 is reached,
+        # regardless of which path (FREE_SPIN, BANKRUPT, redeem, etc.) got here
+        if self.session.get_spin_counter() == 30:
+            if self.session.get_round_counter() == 1:
+                self.session.start_round()
+                self.populate_categories_ui()
+                self.update_question_button_scores(2)
+            elif self.session.get_round_counter() == 2:
+                self.answer_result.hide()
+                self.question_prompt.hide()
+                self.main_game.hide()
+                self.show_end_game()
+                return
+
         self.answer_result.hide()
         self.question_prompt.hide()
         self.main_ui.spin_counter_text.setText(str(self.session.get_spin_counter()))
@@ -126,7 +155,22 @@ class Controller:
         # populate wheel sectors with category names
         self.main_ui.wheel_widget.set_category_labels(category_names)
 
+    def update_question_button_scores(self, multiplier: int):
+        for base_score in [200, 400, 600, 800, 1000]:
+            for category in range(1, 7):
+                button = getattr(self.main_ui, f"c{category}_{base_score}_button")
+                button.setText(f"${base_score * multiplier}")
+
     # This function shows the question prompt dialog and hides the main game window.
+    # updated: silvia
+    def select_question(self, category_id, score):
+        question = self.session.get_active_game_board().get_question(category_id, score)
+        self.session.set_active_question(question)
+        question.mark_used()
+        self.session.get_timer().start_timer()
+        self.update_countdown_display()
+        self.countdown_timer.start(200)
+        self.session.set_state(GameState.WAITING_FOR_ANSWER)
     # updated: silvia
     def select_question(self, category_id, score):
         question = self.session.get_active_game_board().get_question(category_id, score)
@@ -138,6 +182,31 @@ class Controller:
         self.session.set_state(GameState.WAITING_FOR_ANSWER)
         self.question_ui.question.setWordWrap(True)
         self.question_ui.question.setAlignment(Qt.AlignCenter)
+        self.question_ui.question.setText(question.get_question_text())
+
+        # randomize the answers
+        answers = [
+            question.get_correct_answer_text(),
+            question.get_incorrect_answer_1(),
+            question.get_incorrect_answer_2(),
+        ]
+
+        random.shuffle(answers)
+
+        self.question_ui.choice1.setText(answers[0])
+        self.question_ui.choice2.setText(answers[1])
+        self.question_ui.choice3.setText(answers[2])
+
+        active_player = self.session.get_active_player()
+        self.question_ui.player_info.setText(
+            "Player: "
+            + active_player.get_name()
+            + " in Category: "
+            + str(question.get_category_name())
+        )
+        self.question_ui.score_and_round.setText(
+            f"Score: {active_player.get_score()}     Token available: {active_player.get_token()}  Round {self.session.get_round_counter()}"
+        )
         self.question_ui.question.setText(question.get_question_text())
 
         # randomize the answers
@@ -180,17 +249,6 @@ class Controller:
         if not self.session.get_last_answer_correct():
             self.session.switch_player()
         self.main_ui.player_label_text.setText(self.session.get_active_player().get_name())
-
-        # update new categories into UI to show the new game board
-        if self.session.get_spin_counter() == 30:
-            if self.session.get_round_counter() == 1:
-                self.session.start_round()
-                self.populate_categories_ui()
-                self.main_ui.round_label_text.setText(str(self.session.get_round_counter()))
-            elif self.session.get_round_counter() == 2:
-                self.show_end_game()
-                return # exit method so that we don't reset state or show main game
-
         self.session.set_state(GameState.WAITING_FOR_SPIN)
         self.show_main_game()
 
@@ -205,7 +263,7 @@ class Controller:
         for i in range(1, len(result_list)):
             if result_list[i].get_score() == max_score:
                 result_string = result_string + " " + result_list[i].get_name()
-        return result_string
+        return result_string + " wins!"
 
     # this function prints a list of rankings
     # author: silvia
@@ -451,8 +509,87 @@ class Controller:
         )
 
         self.question_prompt.hide()
+
+        self.answer_ui.score_and_round.setText(
+            f"Score: {active_player.get_score()}    Token available: {active_player.get_token()}  in Round {self.session.get_round_counter()}"
+        )
+
+        self.question_prompt.hide()
         self.answer_result.show()
 
+        self.session.set_state(GameState.TURN_ENDED)
+        # prompt player to redeem token
+        if not was_scored and active_player.get_token() > 0:
+            self.prompt_redeem_token()
+
+    def show_start_window(self):
+        self.start_game_dialog.show()
+
+    def highlight_selected_category(self, category_position: int):
+        game_board = self.session.get_active_game_board()
+        selected_category = game_board.get_category_by_position(category_position)
+        unused_ids = set()
+        if selected_category:
+            unused_ids = {
+                q.get_question_id() for q in selected_category.get_unused_question()
+            }
+
+        for cat_button in self.main_ui.buttonGroup_categories.buttons():
+            cat_num = int(re.match(r"category(\d+)", cat_button.objectName()).group(1))
+            cat_button.setEnabled(cat_num == category_position)
+
+        for q_button in self.main_ui.buttonGroup_questions.buttons():
+            match = re.match(r"c(\d+)_(\d+)_button", q_button.objectName())
+            cat_num, score = int(match.group(1)), int(match.group(2))
+            if cat_num != category_position:
+                q_button.setEnabled(False)
+                continue
+            question = (
+                selected_category.get_question_by_score(score)
+                if selected_category
+                else None
+            )
+            q_button.setEnabled(
+                question is not None and question.get_question_id() in unused_ids
+            )
+
+    def redeem_token(self) -> bool:
+        self.prompt_redeem.hide()
+
+        player = self.session.get_active_player()
+
+        if self.prompt_redeem_ui.yes_button.isChecked():
+            if player.get_token() > 0:
+                player.update_token(-1)
+
+                self.session.set_state(GameState.WAITING_FOR_SPIN)
+                self.show_main_game()
+
+                return True
+
+        if self.prompt_redeem_ui.no_button.isChecked():
+            # Player does not redeem, so turn passes
+            self.session.switch_player()
+            self.session.set_state(GameState.WAITING_FOR_SPIN)
+            self.show_main_game()
+            return False
+
+        return False
+
+    def prompt_redeem_token(self):
+        active_player = self.session.get_active_player()
+
+        self.prompt_redeem_ui.prompt_redeem_label.setText(
+            active_player.get_name()
+            + " has "
+            + str(active_player.get_token())
+            + " token(s). Redeem one to spin again?"
+        )
+
+        self.prompt_redeem_ui.yes_button.setChecked(False)
+        self.prompt_redeem_ui.no_button.setChecked(False)
+
+        self.prompt_redeem.show()
         self.session.set_state(GameState.TURN_ENDED)
         # prompt player to redeem token
         if not was_scored and active_player.get_token() > 0:
