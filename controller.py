@@ -171,15 +171,6 @@ class Controller:
         self.update_countdown_display()
         self.countdown_timer.start(200)
         self.session.set_state(GameState.WAITING_FOR_ANSWER)
-    # updated: silvia
-    def select_question(self, category_id, score):
-        question = self.session.get_active_game_board().get_question(category_id, score)
-        self.session.set_active_question(question)
-        question.mark_used()
-        self.session.get_timer().start_timer()
-        self.update_countdown_display()
-        self.countdown_timer.start(200)
-        self.session.set_state(GameState.WAITING_FOR_ANSWER)
         self.question_ui.question.setWordWrap(True)
         self.question_ui.question.setAlignment(Qt.AlignCenter)
         self.question_ui.question.setText(question.get_question_text())
