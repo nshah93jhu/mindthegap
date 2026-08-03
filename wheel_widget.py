@@ -1,10 +1,11 @@
 import math
 from PyQt5.QtWidgets import QWidget, QLabel, QGraphicsRotation
 from PyQt5.QtGui import QPainter, QColor, QPen, QFont, QPolygon
-from PyQt5.QtCore import Qt, QRect, QPropertyAnimation, QEasingCurve, QTimer, QElapsedTimer, QPoint
+from PyQt5.QtCore import Qt, QRect, QPropertyAnimation, QEasingCurve, QTimer, QElapsedTimer, QPoint, pyqtSignal
 
 
 class WheelWidget(QWidget):
+    rotation_finished = pyqtSignal()
     SECTOR_LABELS = [
         "Lose\nTurn", "Free\nSpin", "Bankrupt", "Player's\nChoice", "Opponent's\nChoice",
         "Category1", "Category2", "Category3", "Category4", "Category5", "Category6",
@@ -56,6 +57,7 @@ class WheelWidget(QWidget):
                 in_range = self.rotation_angle > start or self.rotation_angle < stop
             if in_range:
                 self.timer.stop()
+                self.rotation_finished.emit()
 
     def stop_rotation(self, wheel_start_degree: int, wheel_stop_degree: int):
         self.timer.stop()
