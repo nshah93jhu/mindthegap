@@ -58,9 +58,7 @@ class Controller:
         # connect next turn button to next_turn method
         self.main_ui.next_turn.clicked.connect(lambda: self.next_turn())
 
-        self.main_ui.next_round_button.clicked.connect(
-            lambda: self.main_ui.stackedWidget.setCurrentIndex(0)
-        )
+        self.main_ui.next_round_button.clicked.connect(lambda: self.show_main_game())
 
         # QTimer that periodically refreshes the countdown label shown in the
         # question prompt dialog, based on the session's Timer instance
@@ -186,8 +184,11 @@ class Controller:
                 self.session.start_round()
                 self.populate_categories_ui()
                 self.update_question_button_scores(2)
+                return
             elif self.session.get_round_counter() == 2:
                 self.main_ui.stackedWidget.setCurrentIndex(4)
+                self.main_ui.winner_label.setText(self.print_winner())
+                self.main_ui.ranking_label.setText(self.print_rankings())
                 return
 
         self.main_ui.spin_counter_text.setText(str(self.session.get_spin_counter()))
@@ -210,7 +211,10 @@ class Controller:
             cat_button.setEnabled(False)
         self.main_ui.spin_button.setEnabled(True)
 
-        self.main_ui.spin_result_text.setText("Waiting for spin")
+        self.main_ui.spin_result_text.setText(
+            "Waiting for " + self.session.get_active_player().get_name() + " to spin"
+        )
+        self.main_ui.player_rankings_text.setText(self.print_rankings())
         self.main_game.show()
         self.main_ui.stackedWidget.setCurrentIndex(0)
 
@@ -275,7 +279,11 @@ class Controller:
             game_board = self.session.get_active_game_board()
             selected_category = game_board.get_category_by_position(category_position)
             if selected_category and selected_category.get_unused_question():
-                self.main_ui.spin_result_text.setText(selected_category.get_name())
+                self.main_ui.spin_result_text.setText(
+                    self.session.get_active_player().get_name()
+                    + " got "
+                    + selected_category.get_name()
+                )
                 self.session.set_state(GameState.WAITING_FOR_CATEGORY)
                 self.highlight_selected_category(category_position)
             else:
@@ -291,27 +299,43 @@ class Controller:
             self.session.get_active_player().update_token(1)
             self.session.set_state(GameState.WAITING_FOR_SPIN)
             self.show_main_game()
-            self.main_ui.spin_result_text.setText(sector.label)
+            self.main_ui.spin_result_text.setText(
+                self.session.get_active_player().get_name()
+                + " got "
+                + sector.label
+                + " - spin again!"
+            )
 
         elif sector.sec_type == SectorType.LOSE_TURN:
             active_player = self.session.get_active_player()
             if active_player.get_token() > 0:
                 # give the player a chance to redeem a token instead of losing their turn
-                self.main_ui.spin_result_text.setText(sector.label)
+                self.main_ui.spin_result_text.setText(
+                    self.session.get_active_player().get_name()
+                    + " got "
+                    + sector.label
+                    + " - redeem a token to spin again?"
+                )
                 self.session.set_state(GameState.TURN_ENDED)
                 self.prompt_redeem_token()
             else:
-                self.session.switch_player()
-                self.session.set_state(GameState.WAITING_FOR_SPIN)
-                self.show_main_game()
-                self.main_ui.spin_result_text.setText(sector.label)
+                self.main_ui.spin_result_text.setText(
+                    self.session.get_active_player().get_name()
+                    + " got "
+                    + sector.label
+                    + " - no tokens to redeem, turn lost!"
+                )
+                QTimer.singleShot(2000, self._switch_player_and_refresh)
 
         elif sector.sec_type == SectorType.BANKRUPT:
             self.session.get_active_player().declare_bankruptcy()
-            self.session.switch_player()
-            self.session.set_state(GameState.WAITING_FOR_SPIN)
-            self.show_main_game()
-            self.main_ui.spin_result_text.setText(sector.label)
+            self.main_ui.spin_result_text.setText(
+                self.session.get_active_player().get_name()
+                + " got "
+                + sector.label
+                + " - score reset to $0, turn lost!"
+            )
+            QTimer.singleShot(2000, self._switch_player_and_refresh)
 
         elif sector.sec_type in (
             SectorType.PLAYERS_CHOICE,
@@ -319,7 +343,22 @@ class Controller:
         ):
             game_board = self.session.get_active_game_board()
             if game_board.get_unused_question():
-                self.main_ui.spin_result_text.setText(sector.label)
+                if sector.sec_type == SectorType.PLAYERS_CHOICE:
+                    self.main_ui.spin_result_text.setText(
+                        self.session.get_active_player().get_name()
+                        + " got "
+                        + sector.label
+                        + " - you can pick a category!"
+                    )
+                else:
+                    self.main_ui.spin_result_text.setText(
+                        self.session.get_active_player().get_name()
+                        + " got "
+                        + sector.label
+                        + " - "
+                        + self.session.get_next_player_name()
+                        + " can pick a category!"
+                    )
                 self.session.set_state(GameState.WAITING_FOR_CATEGORY)
                 self.highlight_category_choices()
             else:
@@ -331,6 +370,13 @@ class Controller:
                 )
                 self.session.set_state(GameState.WAITING_FOR_SPIN)
                 self.main_ui.spin_button.setEnabled(True)
+
+    # Passes the turn to the next player and refreshes the board; deferred via
+    # QTimer.singleShot so the spin_result_text message stays visible briefly.
+    def _switch_player_and_refresh(self):
+        self.session.switch_player()
+        self.session.set_state(GameState.WAITING_FOR_SPIN)
+        self.show_main_game()
 
     # This function enables only the category buttons that still have unused
     # questions, letting a player pick a category (Player's/Opponent's Choice).
@@ -500,7 +546,7 @@ class Controller:
                 player.update_token(-1)
 
                 self.session.set_state(GameState.WAITING_FOR_SPIN)
-                self.main_ui.stackedWidget.setCurrentIndex(0)
+                self.show_main_game()
 
                 return True
 
@@ -508,27 +554,18 @@ class Controller:
             # Player does not redeem, so turn passes
             self.session.switch_player()
             self.session.set_state(GameState.WAITING_FOR_SPIN)
-            self.main_ui.stackedWidget.setCurrentIndex(0)
+            self.show_main_game()
             return False
 
         return False
 
+    # Same player continues (and may spin again) on a correct answer;
+    # an incorrect answer passes the turn to the next player.
     def next_turn(self):
         if not self.session.get_last_answer_correct():
             self.session.switch_player()
-        self.main_ui.player_label_text.setText(
-            self.session.get_active_player().get_name()
-        )
         self.session.set_state(GameState.WAITING_FOR_SPIN)
-        self.main_ui.stackedWidget.setCurrentIndex(0)
-
-    # This function shows the end game dialog and hides the answer result dialog.
-    # author: silvia
-    def show_end_game(self):
-        self.answer_result.hide()
-        self.main_ui.winner_label.setText(self.print_winner())
-        self.main_ui.ranking_label.setText(self.print_rankings())
-        self.main_ui.stackedWidget.setCurrentIndex(4)
+        self.show_main_game()
 
     # this function prints the first place winner of the game
     # author: silvia
@@ -541,7 +578,7 @@ class Controller:
         for i in range(1, len(result_list)):
             if result_list[i].get_score() == max_score:
                 result_string = result_string + " " + result_list[i].get_name()
-        return result_string + " wins!"
+        return "Congratulations: " + result_string + " wins!"
 
     # this function prints a list of rankings
     # author: silvia

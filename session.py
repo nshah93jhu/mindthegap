@@ -186,3 +186,7 @@ class Session:
 
     def get_player_count(self) -> int:
         return self.__player_count
+
+    def get_next_player_name(self) -> str:
+        next_index = (self.__active_player_index + 1) % self.__player_count
+        return self.__players[next_index].get_name()
