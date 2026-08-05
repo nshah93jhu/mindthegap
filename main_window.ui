@@ -75,18 +75,8 @@ QLabel{
   <widget class="WheelWidget" name="wheel_widget" native="true">
    <property name="geometry">
     <rect>
-     <x>-1570</x>
-     <y>-570</y>
-     <width>440</width>
-     <height>440</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="WheelWidget" name="wheel_widget" native="true">
-   <property name="geometry">
-    <rect>
-     <x>-1570</x>
-     <y>-570</y>
+     <x>10</x>
+     <y>205</y>
      <width>440</width>
      <height>440</height>
     </rect>
@@ -130,7 +120,7 @@ QLabel{
     <string>Score:</string>
    </property>
    <property name="alignment">
-    <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+    <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
    </property>
   </widget>
   <widget class="QLabel" name="score_label_text">
@@ -167,7 +157,7 @@ QLabel{
     <string>Round</string>
    </property>
    <property name="alignment">
-    <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+    <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
    </property>
   </widget>
   <widget class="QLabel" name="round_label_text">
@@ -208,7 +198,7 @@ QLabel{
     <string>Spin Counter</string>
    </property>
    <property name="alignment">
-    <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+    <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
    </property>
   </widget>
   <widget class="QLabel" name="spin_counter_text">
@@ -301,7 +291,7 @@ QLabel{
     <string>Tokens:</string>
    </property>
    <property name="alignment">
-    <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+    <set>Qt::AlignRight|Qt::AlignTrailing|Qt::AlignVCenter</set>
    </property>
   </widget>
   <widget class="QLabel" name="token_label_text">
@@ -334,7 +324,7 @@ QLabel{
     <string notr="true"/>
    </property>
    <property name="currentIndex">
-    <number>0</number>
+    <number>3</number>
    </property>
    <widget class="QWidget" name="game_board">
     <widget class="QPushButton" name="c6_800_button">
@@ -1047,7 +1037,7 @@ QPushButton#choice3:hover {
   border-radius: 8px;</string>
      </property>
      <property name="frameShape">
-      <enum>QFrame::Shape::NoFrame</enum>
+      <enum>QFrame::NoFrame</enum>
      </property>
      <property name="lineWidth">
       <number>2</number>
@@ -1119,13 +1109,13 @@ QPushButton:hover {
     </widget>
    </widget>
    <widget class="QWidget" name="round_transition">
-    <widget class="QLabel" name="round_label_2">
+    <widget class="QLabel" name="round_transition_label">
      <property name="geometry">
       <rect>
        <x>180</x>
        <y>100</y>
-       <width>741</width>
-       <height>231</height>
+       <width>721</width>
+       <height>131</height>
       </rect>
      </property>
      <property name="font">
@@ -1139,6 +1129,19 @@ QPushButton:hover {
      </property>
      <property name="text">
       <string>First round is finished. Let's start the second round! The money value is doubled!</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="next_round_button">
+     <property name="geometry">
+      <rect>
+       <x>420</x>
+       <y>290</y>
+       <width>181</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Next Round -&gt;</string>
      </property>
     </widget>
    </widget>
@@ -1231,7 +1234,7 @@ QPushButton {
       <string>&quot;name&quot; wins!</string>
      </property>
      <property name="alignment">
-      <set>Qt::AlignmentFlag::AlignCenter</set>
+      <set>Qt::AlignCenter</set>
      </property>
     </widget>
     <widget class="QLabel" name="game_stats_label">
@@ -1255,7 +1258,7 @@ QPushButton {
       <string>Game Info</string>
      </property>
      <property name="alignment">
-      <set>Qt::AlignmentFlag::AlignCenter</set>
+      <set>Qt::AlignCenter</set>
      </property>
     </widget>
    </widget>
@@ -1278,7 +1281,7 @@ QPushButton {
     </font>
    </property>
    <property name="layoutDirection">
-    <enum>Qt::LayoutDirection::LeftToRight</enum>
+    <enum>Qt::LeftToRight</enum>
    </property>
    <property name="styleSheet">
     <string notr="true">background-color: rgb(0, 112, 192);
@@ -1288,7 +1291,7 @@ QPushButton {
     <string>Trivia Wheelhouse</string>
    </property>
    <property name="alignment">
-    <set>Qt::AlignmentFlag::AlignCenter</set>
+    <set>Qt::AlignCenter</set>
    </property>
   </widget>
   <widget class="QLabel" name="logo_label">
@@ -1309,7 +1312,7 @@ QPushButton {
     </font>
    </property>
    <property name="layoutDirection">
-    <enum>Qt::LayoutDirection::LeftToRight</enum>
+    <enum>Qt::LeftToRight</enum>
    </property>
    <property name="styleSheet">
     <string notr="true">background-color: rgb(0, 112, 192);
@@ -1325,10 +1328,9 @@ QPushButton {
     <bool>true</bool>
    </property>
    <property name="alignment">
-    <set>Qt::AlignmentFlag::AlignCenter</set>
+    <set>Qt::AlignCenter</set>
    </property>
   </widget>
-  <zorder>wheel_widget</zorder>
   <zorder>wheel_widget</zorder>
   <zorder>spin_button</zorder>
   <zorder>spin_result_text</zorder>
