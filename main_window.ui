@@ -349,6 +349,9 @@ QLabel{
      <property name="text">
       <string>$800</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c5_200_button">
      <property name="geometry">
@@ -362,6 +365,9 @@ QLabel{
      <property name="text">
       <string>$200</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c2_600_button">
      <property name="geometry">
@@ -375,6 +381,9 @@ QLabel{
      <property name="text">
       <string>$600</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c1_400_button">
      <property name="geometry">
@@ -388,6 +397,9 @@ QLabel{
      <property name="text">
       <string>$400</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c3_1000_button">
      <property name="geometry">
@@ -401,6 +413,9 @@ QLabel{
      <property name="text">
       <string>$1000</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c6_1000_button">
      <property name="geometry">
@@ -414,6 +429,9 @@ QLabel{
      <property name="text">
       <string>$1000</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="category6">
      <property name="geometry">
@@ -427,6 +445,9 @@ QLabel{
      <property name="text">
       <string>Category 6</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_categories</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c3_600_button">
      <property name="geometry">
@@ -440,6 +461,9 @@ QLabel{
      <property name="text">
       <string>$600</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c5_400_button">
      <property name="geometry">
@@ -453,6 +477,9 @@ QLabel{
      <property name="text">
       <string>$400</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c4_400_button">
      <property name="geometry">
@@ -466,6 +493,9 @@ QLabel{
      <property name="text">
       <string>$400</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c5_1000_button">
      <property name="geometry">
@@ -479,6 +509,9 @@ QLabel{
      <property name="text">
       <string>$1000</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c1_800_button">
      <property name="geometry">
@@ -492,6 +525,9 @@ QLabel{
      <property name="text">
       <string>$800</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c4_200_button">
      <property name="geometry">
@@ -505,6 +541,9 @@ QLabel{
      <property name="text">
       <string>$200</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c2_200_button">
      <property name="geometry">
@@ -518,6 +557,9 @@ QLabel{
      <property name="text">
       <string>$200</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c1_600_button">
      <property name="geometry">
@@ -531,6 +573,9 @@ QLabel{
      <property name="text">
       <string>$600</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c6_600_button">
      <property name="geometry">
@@ -544,6 +589,9 @@ QLabel{
      <property name="text">
       <string>$600</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c2_800_button">
      <property name="geometry">
@@ -557,6 +605,9 @@ QLabel{
      <property name="text">
       <string>$800</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c5_600_button">
      <property name="geometry">
@@ -570,6 +621,9 @@ QLabel{
      <property name="text">
       <string>$600</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c4_800_button">
      <property name="geometry">
@@ -583,6 +637,9 @@ QLabel{
      <property name="text">
       <string>$800</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c3_800_button">
      <property name="geometry">
@@ -596,6 +653,9 @@ QLabel{
      <property name="text">
       <string>$800</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="category2">
      <property name="geometry">
@@ -609,6 +669,9 @@ QLabel{
      <property name="text">
       <string>Category 2</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_categories</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="category3">
      <property name="geometry">
@@ -622,6 +685,9 @@ QLabel{
      <property name="text">
       <string>Category 3</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_categories</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c6_200_button">
      <property name="geometry">
@@ -635,6 +701,9 @@ QLabel{
      <property name="text">
       <string>$200</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="category4">
      <property name="geometry">
@@ -648,6 +717,9 @@ QLabel{
      <property name="text">
       <string>Category 4</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_categories</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c2_1000_button">
      <property name="geometry">
@@ -661,6 +733,9 @@ QLabel{
      <property name="text">
       <string>$1000</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c1_200_button">
      <property name="geometry">
@@ -674,6 +749,9 @@ QLabel{
      <property name="text">
       <string>$200</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c3_400_button">
      <property name="geometry">
@@ -687,6 +765,9 @@ QLabel{
      <property name="text">
       <string>$400</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c3_200_button">
      <property name="geometry">
@@ -700,6 +781,9 @@ QLabel{
      <property name="text">
       <string>$200</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c6_400_button">
      <property name="geometry">
@@ -713,6 +797,9 @@ QLabel{
      <property name="text">
       <string>$400</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c1_1000_button">
      <property name="geometry">
@@ -726,6 +813,9 @@ QLabel{
      <property name="text">
       <string>$1000</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="category1">
      <property name="geometry">
@@ -739,6 +829,9 @@ QLabel{
      <property name="text">
       <string>Category 1</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_categories</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c4_600_button">
      <property name="geometry">
@@ -752,6 +845,9 @@ QLabel{
      <property name="text">
       <string>$600</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="category5">
      <property name="geometry">
@@ -765,6 +861,9 @@ QLabel{
      <property name="text">
       <string>Category 5</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_categories</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c5_800_button">
      <property name="geometry">
@@ -778,6 +877,9 @@ QLabel{
      <property name="text">
       <string>$800</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c4_1000_button">
      <property name="geometry">
@@ -791,6 +893,9 @@ QLabel{
      <property name="text">
       <string>$1000</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
     <widget class="QPushButton" name="c2_400_button">
      <property name="geometry">
@@ -804,6 +909,9 @@ QLabel{
      <property name="text">
       <string>$400</string>
      </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
     </widget>
    </widget>
    <widget class="QWidget" name="question_prompt">

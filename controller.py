@@ -58,9 +58,12 @@ class Controller:
             setattr(self, ui_attr, ui)
 
         # connect start button to start_game method
-        self.start_game_ui.start_button.clicked.connect(lambda: self.start_game())
         self.start_game_ui.harry_potter_button.setCheckable(True)
         self.start_game_ui.star_wars_button.setCheckable(True)
+        self.start_game_ui.single_player_button.setCheckable(True)
+        self.start_game_ui.multi_player_button.setCheckable(True)
+
+        self.start_game_ui.start_button.clicked.connect(lambda: self.start_game())
 
         # Connect Answer choice buttons to controller methods
         self.question_ui.choice1.clicked.connect(
@@ -86,6 +89,9 @@ class Controller:
         # set up session
         self.session = None
         self._pending_sector = None
+
+        # set up player mode
+        self.single_mode = False
 
         # fire handle_spin_result only after the wheel animation finishes
         self.main_ui.wheel_widget.rotation_finished.connect(self._on_wheel_finished)
@@ -139,7 +145,7 @@ class Controller:
         return f"{player.get_token()}"
 
     # This formats the player's name in the main window
-    def format_player_mainwindow_label(self,player) -> str:
+    def format_player_mainwindow_label(self, player) -> str:
         return f"{player.get_name()}'s turn"
 
     def populate_categories_ui(self):
@@ -239,7 +245,9 @@ class Controller:
     def next_turn(self):
         if not self.session.get_last_answer_correct():
             self.session.switch_player()
-        self.main_ui.player_label_text.setText(self.session.get_active_player().get_name())
+        self.main_ui.player_label_text.setText(
+            self.session.get_active_player().get_name()
+        )
         self.session.set_state(GameState.WAITING_FOR_SPIN)
         self.show_main_game()
 
@@ -275,7 +283,12 @@ class Controller:
 
     # This function starts the game
     def start_game(self):
-        self.instantiate_session()
+        # check if the player information and play mode are valid, if not, raise ValueError
+        try:
+            self.instantiate_session()
+        except ValueError as e:
+            print(e)
+            return
         self.session.start_round()
         self.show_main_game()
         self.start_game_dialog.hide()
@@ -298,7 +311,14 @@ class Controller:
             players.append(player4)
 
         if len(players) < 2:
-            raise ValueError("Game must have at least 2 player to start.")
+            if self.start_game_ui.single_player_button.isChecked():
+                self.single_mode = True
+            else:
+                raise ValueError("Play mode and player information does not match.")
+
+        else:
+            if self.start_game_ui.single_player_button.isChecked():
+                raise ValueError("Play mode and player information does not match.")
 
         # set fandom_id
         fandom_id = 0

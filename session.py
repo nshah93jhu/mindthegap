@@ -25,7 +25,6 @@ class Session:
         self.__active_question = None
         self.__last_answer_correct = False
 
-        
     def calculate_winner(self) -> "list":
         ranking = []
         ranking = sorted(
@@ -184,3 +183,6 @@ class Session:
 
     def increment_round_counter(self):
         self.__round_counter += 1
+
+    def get_player_count(self) -> int:
+        return self.__player_count
