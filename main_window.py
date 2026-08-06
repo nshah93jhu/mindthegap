@@ -15,63 +15,65 @@ class Ui_Dialog(object):
     def setupUi(self, Dialog):
         Dialog.setObjectName("Dialog")
         Dialog.resize(1585, 808)
-        Dialog.setStyleSheet("QMainWindow, QWidget {\n"
-"    background-color:rgb(227, 239, 250)\n"
-"}\n"
-"\n"
-"/* Default all buttons to the mid-blue money style */\n"
-"QPushButton {\n"
-"   /* background-color:  rgb(56, 108, 186);*/\n"
-"    /*background-color: rgb(0, 133, 199);*/\n"
-"    /*color: rgb(255, 214, 74);*/\n"
-"    color: rgb(18, 43, 102);\n"
-"    border: 2px solid rgb(44, 102, 184);\n"
-"    border-radius: 8px;\n"
-"    font: 700 16pt \"Trebuchet MS\";\n"
-"}\n"
-"\n"
-"/* Category row darker than money row */\n"
-"#category1, #category2, #category3, #category4, #category5, #category6 {\n"
-"    background-color: rgb(0, 112, 192);\n"
-"    color:white;\n"
-"    border-color: rgb(36, 86, 190);\n"
-"}\n"
-"\n"
-"/* Keep spin yellow */\n"
-"#spin_button {\n"
-"    background-color: rgb(245, 205, 0);\n"
-"    color: rgb(18, 43, 102);\n"
-"    border: 2px solid rgb(214, 171, 0);\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: rgb(79, 136, 214);\n"
-"}\n"
-"#category1:hover, #category2:hover, #category3:hover, #category4:hover, #category5:hover, #category6:hover {\n"
-"    background-color: rgb(31, 78, 176);\n"
-"}\n"
-"\n"
-"QLabel {\n"
-"    color: rgb(18, 43, 102);\n"
-"    font: 700 11pt \'Trebuchet MS\';\n"
-"}\n"
-"\n"
-"QLabel{\n"
-"    color: rgb(18, 43, 102);\n"
-"    font: 700 16pt \'Trebuchet MS\';\n"
-"    padding: 2px 6px;\n"
-"}\n"
-"\n"
-"/* Grey out disabled money (question) buttons */\n"
-"#c1_200_button:disabled, #c2_200_button:disabled, #c3_200_button:disabled, #c4_200_button:disabled, #c5_200_button:disabled, #c6_200_button:disabled,\n"
-"#c1_400_button:disabled, #c2_400_button:disabled, #c3_400_button:disabled, #c4_400_button:disabled, #c5_400_button:disabled, #c6_400_button:disabled,\n"
-"#c1_600_button:disabled, #c2_600_button:disabled, #c3_600_button:disabled, #c4_600_button:disabled, #c5_600_button:disabled, #c6_600_button:disabled,\n"
-"#c1_800_button:disabled, #c2_800_button:disabled, #c3_800_button:disabled, #c4_800_button:disabled, #c5_800_button:disabled, #c6_800_button:disabled,\n"
-"#c1_1000_button:disabled, #c2_1000_button:disabled, #c3_1000_button:disabled, #c4_1000_button:disabled, #c5_1000_button:disabled, #c6_1000_button:disabled {\n"
-"            background-color: rgb(160, 160, 160);\n"
-"            color: rgb(90, 90, 90);\n"
-"            border-color: rgb(130, 130, 130);\n"
-"          }")
+        Dialog.setStyleSheet(
+            "QMainWindow, QWidget {\n"
+            "    background-color:rgb(227, 239, 250)\n"
+            "}\n"
+            "\n"
+            "/* Default all buttons to the mid-blue money style */\n"
+            "QPushButton {\n"
+            "   /* background-color:  rgb(56, 108, 186);*/\n"
+            "    /*background-color: rgb(0, 133, 199);*/\n"
+            "    /*color: rgb(255, 214, 74);*/\n"
+            "    color: rgb(18, 43, 102);\n"
+            "    border: 2px solid rgb(44, 102, 184);\n"
+            "    border-radius: 8px;\n"
+            '    font: 700 16pt "Trebuchet MS";\n'
+            "}\n"
+            "\n"
+            "/* Category row darker than money row */\n"
+            "#category1, #category2, #category3, #category4, #category5, #category6 {\n"
+            "    background-color: rgb(0, 112, 192);\n"
+            "    color:white;\n"
+            "    border-color: rgb(36, 86, 190);\n"
+            "}\n"
+            "\n"
+            "/* Keep spin yellow */\n"
+            "#spin_button {\n"
+            "    background-color: rgb(245, 205, 0);\n"
+            "    color: rgb(18, 43, 102);\n"
+            "    border: 2px solid rgb(214, 171, 0);\n"
+            "}\n"
+            "\n"
+            "QPushButton:hover {\n"
+            "    background-color: rgb(79, 136, 214);\n"
+            "}\n"
+            "#category1:hover, #category2:hover, #category3:hover, #category4:hover, #category5:hover, #category6:hover {\n"
+            "    background-color: rgb(31, 78, 176);\n"
+            "}\n"
+            "\n"
+            "QLabel {\n"
+            "    color: rgb(18, 43, 102);\n"
+            "    font: 700 11pt 'Trebuchet MS';\n"
+            "}\n"
+            "\n"
+            "QLabel{\n"
+            "    color: rgb(18, 43, 102);\n"
+            "    font: 700 16pt 'Trebuchet MS';\n"
+            "    padding: 2px 6px;\n"
+            "}\n"
+            "\n"
+            "/* Grey out disabled money (question) buttons */\n"
+            "#c1_200_button:disabled, #c2_200_button:disabled, #c3_200_button:disabled, #c4_200_button:disabled, #c5_200_button:disabled, #c6_200_button:disabled,\n"
+            "#c1_400_button:disabled, #c2_400_button:disabled, #c3_400_button:disabled, #c4_400_button:disabled, #c5_400_button:disabled, #c6_400_button:disabled,\n"
+            "#c1_600_button:disabled, #c2_600_button:disabled, #c3_600_button:disabled, #c4_600_button:disabled, #c5_600_button:disabled, #c6_600_button:disabled,\n"
+            "#c1_800_button:disabled, #c2_800_button:disabled, #c3_800_button:disabled, #c4_800_button:disabled, #c5_800_button:disabled, #c6_800_button:disabled,\n"
+            "#c1_1000_button:disabled, #c2_1000_button:disabled, #c3_1000_button:disabled, #c4_1000_button:disabled, #c5_1000_button:disabled, #c6_1000_button:disabled {\n"
+            "            background-color: rgb(160, 160, 160);\n"
+            "            color: rgb(90, 90, 90);\n"
+            "            border-color: rgb(130, 130, 130);\n"
+            "          }"
+        )
         self.wheel_widget = WheelWidget(Dialog)
         self.wheel_widget.setGeometry(QtCore.QRect(10, 205, 440, 440))
         self.wheel_widget.setObjectName("wheel_widget")
@@ -86,26 +88,34 @@ class Ui_Dialog(object):
         self.spin_button.setObjectName("spin_button")
         self.score_label_DONOTEDIT = QtWidgets.QLabel(Dialog)
         self.score_label_DONOTEDIT.setGeometry(QtCore.QRect(1280, 0, 141, 101))
-        self.score_label_DONOTEDIT.setStyleSheet("background-color: rgb(0, 112, 192);\n"
-" color: white;")
-        self.score_label_DONOTEDIT.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
+        self.score_label_DONOTEDIT.setStyleSheet(
+            "background-color: rgb(0, 112, 192);\n" " color: white;"
+        )
+        self.score_label_DONOTEDIT.setAlignment(
+            QtCore.Qt.AlignRight | QtCore.Qt.AlignTrailing | QtCore.Qt.AlignVCenter
+        )
         self.score_label_DONOTEDIT.setObjectName("score_label_DONOTEDIT")
         self.score_label_text = QtWidgets.QLabel(Dialog)
         self.score_label_text.setGeometry(QtCore.QRect(1420, 0, 161, 101))
-        self.score_label_text.setStyleSheet("background-color: rgb(0, 112, 192);\n"
-" color: white;")
+        self.score_label_text.setStyleSheet(
+            "background-color: rgb(0, 112, 192);\n" " color: white;"
+        )
         self.score_label_text.setText("")
         self.score_label_text.setObjectName("score_label_text")
         self.round_label = QtWidgets.QLabel(Dialog)
         self.round_label.setGeometry(QtCore.QRect(70, 0, 161, 101))
-        self.round_label.setStyleSheet("background-color: rgb(0, 112, 192);\n"
-" color: white;")
-        self.round_label.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
+        self.round_label.setStyleSheet(
+            "background-color: rgb(0, 112, 192);\n" " color: white;"
+        )
+        self.round_label.setAlignment(
+            QtCore.Qt.AlignRight | QtCore.Qt.AlignTrailing | QtCore.Qt.AlignVCenter
+        )
         self.round_label.setObjectName("round_label")
         self.round_label_text = QtWidgets.QLabel(Dialog)
         self.round_label_text.setGeometry(QtCore.QRect(230, 0, 131, 101))
-        self.round_label_text.setStyleSheet("background-color: rgb(0, 112, 192);\n"
-" color: white;")
+        self.round_label_text.setStyleSheet(
+            "background-color: rgb(0, 112, 192);\n" " color: white;"
+        )
         self.round_label_text.setText("")
         self.round_label_text.setObjectName("round_label_text")
         self.spin_counter_label = QtWidgets.QLabel(Dialog)
@@ -116,7 +126,9 @@ class Ui_Dialog(object):
         font.setBold(True)
         font.setItalic(False)
         self.spin_counter_label.setFont(font)
-        self.spin_counter_label.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
+        self.spin_counter_label.setAlignment(
+            QtCore.Qt.AlignRight | QtCore.Qt.AlignTrailing | QtCore.Qt.AlignVCenter
+        )
         self.spin_counter_label.setObjectName("spin_counter_label")
         self.spin_counter_text = QtWidgets.QLabel(Dialog)
         self.spin_counter_text.setGeometry(QtCore.QRect(250, 120, 171, 71))
@@ -135,14 +147,16 @@ class Ui_Dialog(object):
         font.setBold(True)
         font.setItalic(False)
         self.player_label_text.setFont(font)
-        self.player_label_text.setStyleSheet("QLabel{\n"
-"    background-color: rgb(0, 112, 192);\n"
-"    color: white;\n"
-"    font: bold 22pt \'Trebuchet MS\';\n"
-"    padding: 8px;\n"
-"    qproperty-alignment: AlignCenter;\n"
-"}\n"
-"")
+        self.player_label_text.setStyleSheet(
+            "QLabel{\n"
+            "    background-color: rgb(0, 112, 192);\n"
+            "    color: white;\n"
+            "    font: bold 22pt 'Trebuchet MS';\n"
+            "    padding: 8px;\n"
+            "    qproperty-alignment: AlignCenter;\n"
+            "}\n"
+            ""
+        )
         self.player_label_text.setText("")
         self.player_label_text.setObjectName("player_label_text")
         self.player_rankings_text = QtWidgets.QLabel(Dialog)
@@ -151,14 +165,18 @@ class Ui_Dialog(object):
         self.player_rankings_text.setObjectName("player_rankings_text")
         self.token_label = QtWidgets.QLabel(Dialog)
         self.token_label.setGeometry(QtCore.QRect(1010, 0, 141, 101))
-        self.token_label.setStyleSheet("background-color: rgb(0, 112, 192);\n"
-" color: white;")
-        self.token_label.setAlignment(QtCore.Qt.AlignRight|QtCore.Qt.AlignTrailing|QtCore.Qt.AlignVCenter)
+        self.token_label.setStyleSheet(
+            "background-color: rgb(0, 112, 192);\n" " color: white;"
+        )
+        self.token_label.setAlignment(
+            QtCore.Qt.AlignRight | QtCore.Qt.AlignTrailing | QtCore.Qt.AlignVCenter
+        )
         self.token_label.setObjectName("token_label")
         self.token_label_text = QtWidgets.QLabel(Dialog)
         self.token_label_text.setGeometry(QtCore.QRect(1150, 0, 161, 101))
-        self.token_label_text.setStyleSheet("background-color: rgb(0, 112, 192);\n"
-" color: white;")
+        self.token_label_text.setStyleSheet(
+            "background-color: rgb(0, 112, 192);\n" " color: white;"
+        )
         self.token_label_text.setText("")
         self.token_label_text.setObjectName("token_label_text")
         self.stackedWidget = QtWidgets.QStackedWidget(Dialog)
@@ -326,15 +344,17 @@ class Ui_Dialog(object):
         font.setBold(True)
         font.setItalic(False)
         self.choice1.setFont(font)
-        self.choice1.setStyleSheet("QPushButton#choice1 {\n"
-"    background-color: rgb(238, 90, 67);\n"
-" border: 2px solid rgb(190, 61, 41);\n"
-"    border-radius: 8px;\n"
-"}\n"
-"QPushButton#choice1:hover {\n"
-"    background-color: rgb(222, 77, 55);\n"
-"}\n"
-"")
+        self.choice1.setStyleSheet(
+            "QPushButton#choice1 {\n"
+            "    background-color: rgb(238, 90, 67);\n"
+            " border: 2px solid rgb(190, 61, 41);\n"
+            "    border-radius: 8px;\n"
+            "}\n"
+            "QPushButton#choice1:hover {\n"
+            "    background-color: rgb(222, 77, 55);\n"
+            "}\n"
+            ""
+        )
         self.choice1.setObjectName("choice1")
         self.choice2 = QtWidgets.QPushButton(self.question_prompt)
         self.choice2.setGeometry(QtCore.QRect(550, 230, 321, 71))
@@ -344,16 +364,18 @@ class Ui_Dialog(object):
         font.setBold(True)
         font.setItalic(False)
         self.choice2.setFont(font)
-        self.choice2.setStyleSheet("QPushButton#choice2 {\n"
-"    background-color: rgb(50, 181, 100);\n"
-" border: 2px solid rgb(31, 140, 72);\n"
-"    border-radius: 8px;\n"
-"}\n"
-"\n"
-"QPushButton#choice2:hover {\n"
-"    background-color: rgb(40, 162, 88);\n"
-"}\n"
-"")
+        self.choice2.setStyleSheet(
+            "QPushButton#choice2 {\n"
+            "    background-color: rgb(50, 181, 100);\n"
+            " border: 2px solid rgb(31, 140, 72);\n"
+            "    border-radius: 8px;\n"
+            "}\n"
+            "\n"
+            "QPushButton#choice2:hover {\n"
+            "    background-color: rgb(40, 162, 88);\n"
+            "}\n"
+            ""
+        )
         self.choice2.setObjectName("choice2")
         self.timer = QtWidgets.QLabel(self.question_prompt)
         self.timer.setGeometry(QtCore.QRect(220, 70, 171, 41))
@@ -366,14 +388,16 @@ class Ui_Dialog(object):
         font.setBold(True)
         font.setItalic(False)
         self.choice3.setFont(font)
-        self.choice3.setStyleSheet("QPushButton#choice3 {\n"
-"    background-color: rgb(138, 73, 182);\n"
-" border: 2px solid rgb(97, 47, 135);\n"
-"    border-radius: 8px;\n"
-"}\n"
-"QPushButton#choice3:hover {\n"
-"    background-color: rgb(122, 61, 167);\n"
-"}")
+        self.choice3.setStyleSheet(
+            "QPushButton#choice3 {\n"
+            "    background-color: rgb(138, 73, 182);\n"
+            " border: 2px solid rgb(97, 47, 135);\n"
+            "    border-radius: 8px;\n"
+            "}\n"
+            "QPushButton#choice3:hover {\n"
+            "    background-color: rgb(122, 61, 167);\n"
+            "}"
+        )
         self.choice3.setObjectName("choice3")
         self.question = QtWidgets.QLabel(self.question_prompt)
         self.question.setGeometry(QtCore.QRect(80, 140, 431, 251))
@@ -383,9 +407,11 @@ class Ui_Dialog(object):
         font.setBold(True)
         font.setItalic(False)
         self.question.setFont(font)
-        self.question.setStyleSheet(" background-color: rgb(245, 205, 0);\n"
-"    border: 2px solid rgb(214, 171, 0);\n"
-"  border-radius: 8px;")
+        self.question.setStyleSheet(
+            " background-color: rgb(245, 205, 0);\n"
+            "    border: 2px solid rgb(214, 171, 0);\n"
+            "  border-radius: 8px;"
+        )
         self.question.setFrameShape(QtWidgets.QFrame.NoFrame)
         self.question.setLineWidth(2)
         self.question.setText("")
@@ -401,9 +427,11 @@ class Ui_Dialog(object):
         font.setBold(True)
         font.setItalic(False)
         self.result.setFont(font)
-        self.result.setStyleSheet("  background-color: rgb(245, 205, 0);\n"
-"    color: rgb(18, 43, 102);\n"
-"    border: 2px solid rgb(214, 171, 0);")
+        self.result.setStyleSheet(
+            "  background-color: rgb(245, 205, 0);\n"
+            "    color: rgb(18, 43, 102);\n"
+            "    border: 2px solid rgb(214, 171, 0);"
+        )
         self.result.setText("")
         self.result.setObjectName("result")
         self.next_turn = QtWidgets.QPushButton(self.answer_result)
@@ -414,16 +442,18 @@ class Ui_Dialog(object):
         font.setBold(True)
         font.setItalic(False)
         self.next_turn.setFont(font)
-        self.next_turn.setStyleSheet("QPushButton {\n"
-"    background-color: rgb(50, 181, 100);\n"
-" border: 2px solid rgb(31, 140, 72);\n"
-"    border-radius: 8px;\n"
-"}\n"
-"\n"
-"QPushButton:hover {\n"
-"    background-color: rgb(40, 162, 88);\n"
-"}\n"
-"")
+        self.next_turn.setStyleSheet(
+            "QPushButton {\n"
+            "    background-color: rgb(50, 181, 100);\n"
+            " border: 2px solid rgb(31, 140, 72);\n"
+            "    border-radius: 8px;\n"
+            "}\n"
+            "\n"
+            "QPushButton:hover {\n"
+            "    background-color: rgb(40, 162, 88);\n"
+            "}\n"
+            ""
+        )
         self.next_turn.setObjectName("next_turn")
         self.stackedWidget.addWidget(self.answer_result)
         self.round_transition = QtWidgets.QWidget()
@@ -452,12 +482,14 @@ class Ui_Dialog(object):
         font.setBold(False)
         font.setItalic(False)
         self.ranking_label.setFont(font)
-        self.ranking_label.setStyleSheet(" border: 1px solid rgb(0, 112, 192);\n"
-"    border-radius: 4px;\n"
-"    padding: 4px 8px;\n"
-"    font: 10pt \'Trebuchet MS\';\n"
-"    color: rgb(18, 43, 102);\n"
-"background-color:white;")
+        self.ranking_label.setStyleSheet(
+            " border: 1px solid rgb(0, 112, 192);\n"
+            "    border-radius: 4px;\n"
+            "    padding: 4px 8px;\n"
+            "    font: 10pt 'Trebuchet MS';\n"
+            "    color: rgb(18, 43, 102);\n"
+            "background-color:white;"
+        )
         self.ranking_label.setObjectName("ranking_label")
         self.play_again_button = QtWidgets.QPushButton(self.end_page)
         self.play_again_button.setGeometry(QtCore.QRect(480, 330, 141, 41))
@@ -467,21 +499,23 @@ class Ui_Dialog(object):
         font.setBold(True)
         font.setItalic(False)
         self.play_again_button.setFont(font)
-        self.play_again_button.setStyleSheet("/* Keep spin yellow */\n"
-"\n"
-"    background-color: rgb(245, 205, 0);\n"
-"    color: rgb(18, 43, 102);\n"
-"    border: 2px solid rgb(214, 171, 0);\n"
-"\n"
-"QPushButton {\n"
-"   /* background-color:  rgb(56, 108, 186);*/\n"
-"    /*background-color: rgb(0, 133, 199);*/\n"
-"    /*color: rgb(255, 214, 74);*/\n"
-"    color: rgb(18, 43, 102);\n"
-"    border: 2px solid rgb(44, 102, 184);\n"
-"    border-radius: 8px;\n"
-"    font: 700 16pt \"Trebuchet MS\";\n"
-"}")
+        self.play_again_button.setStyleSheet(
+            "/* Keep spin yellow */\n"
+            "\n"
+            "    background-color: rgb(245, 205, 0);\n"
+            "    color: rgb(18, 43, 102);\n"
+            "    border: 2px solid rgb(214, 171, 0);\n"
+            "\n"
+            "QPushButton {\n"
+            "   /* background-color:  rgb(56, 108, 186);*/\n"
+            "    /*background-color: rgb(0, 133, 199);*/\n"
+            "    /*color: rgb(255, 214, 74);*/\n"
+            "    color: rgb(18, 43, 102);\n"
+            "    border: 2px solid rgb(44, 102, 184);\n"
+            "    border-radius: 8px;\n"
+            '    font: 700 16pt "Trebuchet MS";\n'
+            "}"
+        )
         self.play_again_button.setObjectName("play_again_button")
         self.winner_label = QtWidgets.QLabel(self.end_page)
         self.winner_label.setGeometry(QtCore.QRect(300, 40, 501, 41))
@@ -513,8 +547,9 @@ class Ui_Dialog(object):
         font.setItalic(False)
         self.Game_name_label.setFont(font)
         self.Game_name_label.setLayoutDirection(QtCore.Qt.LeftToRight)
-        self.Game_name_label.setStyleSheet("background-color: rgb(0, 112, 192);\n"
-" color: white;")
+        self.Game_name_label.setStyleSheet(
+            "background-color: rgb(0, 112, 192);\n" " color: white;"
+        )
         self.Game_name_label.setAlignment(QtCore.Qt.AlignCenter)
         self.Game_name_label.setObjectName("Game_name_label")
         self.logo_label = QtWidgets.QLabel(Dialog)
@@ -526,8 +561,9 @@ class Ui_Dialog(object):
         font.setItalic(False)
         self.logo_label.setFont(font)
         self.logo_label.setLayoutDirection(QtCore.Qt.LeftToRight)
-        self.logo_label.setStyleSheet("background-color: rgb(0, 112, 192);\n"
-" color: white;")
+        self.logo_label.setStyleSheet(
+            "background-color: rgb(0, 112, 192);\n" " color: white;"
+        )
         self.logo_label.setText("")
         self.logo_label.setPixmap(QtGui.QPixmap("logo.png"))
         self.logo_label.setScaledContents(True)
@@ -578,7 +614,6 @@ class Ui_Dialog(object):
         self.c2_200_button.setText(_translate("Dialog", "$200"))
         self.c1_600_button.setText(_translate("Dialog", "$600"))
         self.c6_600_button.setText(_translate("Dialog", "$600"))
-        self.c2_800_button.setText(_translate("Dialog", "$800"))
         self.c5_600_button.setText(_translate("Dialog", "$600"))
         self.c4_800_button.setText(_translate("Dialog", "$800"))
         self.c3_800_button.setText(_translate("Dialog", "$800"))
@@ -603,18 +638,26 @@ class Ui_Dialog(object):
         self.timer.setText(_translate("Dialog", "add timer"))
         self.choice3.setText(_translate("Dialog", "add choice 3 here"))
         self.next_turn.setText(_translate("Dialog", "Next turn→"))
-        self.round_transition_label.setText(_translate("Dialog", "First round is finished. Let\'s start the second round! The money value is doubled!"))
+        self.round_transition_label.setText(
+            _translate(
+                "Dialog",
+                "First round is finished. Let's start the second round! The money value is doubled!",
+            )
+        )
         self.next_round_button.setText(_translate("Dialog", "Next Round ->"))
         self.ranking_label.setText(_translate("Dialog", "Ranking"))
         self.play_again_button.setText(_translate("Dialog", "Play Again"))
-        self.winner_label.setText(_translate("Dialog", "\"name\" wins!"))
+        self.winner_label.setText(_translate("Dialog", '"name" wins!'))
         self.game_stats_label.setText(_translate("Dialog", "Game Info"))
         self.Game_name_label.setText(_translate("Dialog", "Trivia Wheelhouse"))
+
+
 from wheel_widget import WheelWidget
 
 
 if __name__ == "__main__":
     import sys
+
     app = QtWidgets.QApplication(sys.argv)
     Dialog = QtWidgets.QDialog()
     ui = Ui_Dialog()

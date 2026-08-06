@@ -78,6 +78,9 @@ class Controller:
         # connect redeem submit button to redeem method
         self.prompt_redeem_ui.submit_button.clicked.connect(lambda: self.redeem_token())
 
+        # connect play again button to reset_game method
+        self.main_ui.play_again_button.clicked.connect(lambda: self.reset_game())
+
     def show_start_window(self):
         self.start_game_dialog.show()
 
@@ -588,3 +591,17 @@ class Controller:
             player.get_name() + ": " + str(player.get_score()) for player in result_list
         )
         return result_string
+
+    def reset_game(self):
+        self.session = None
+        self._pending_sector = None
+        self.single_mode = False
+        self.start_game_ui.harry_potter_button.setChecked(False)
+        self.start_game_ui.star_wars_button.setChecked(False)
+        self.start_game_ui.single_player_button.setChecked(False)
+        self.start_game_ui.multi_player_button.setChecked(False)
+        self.start_game_ui.player1_input.clear()
+        self.start_game_ui.player2_input.clear()
+        self.start_game_ui.player3_input.clear()
+        self.start_game_ui.player4_input.clear()
+        self.show_start_window()
