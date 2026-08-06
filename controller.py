@@ -456,25 +456,6 @@ class Controller:
         self.main_ui.choice2.setText(answers[1])
         self.main_ui.choice3.setText(answers[2])
 
-        active_player = self.session.get_active_player()
-
-        self.main_ui.question.setText(question.get_question_text())
-
-        # randomize the answers
-        answers = [
-            question.get_correct_answer_text(),
-            question.get_incorrect_answer_1(),
-            question.get_incorrect_answer_2(),
-        ]
-
-        random.shuffle(answers)
-
-        self.main_ui.choice1.setText(answers[0])
-        self.main_ui.choice2.setText(answers[1])
-        self.main_ui.choice3.setText(answers[2])
-
-        active_player = self.session.get_active_player()
-
         self.main_ui.stackedWidget.setCurrentIndex(1)
 
     # This function refreshes the question prompt dialog's timer label with

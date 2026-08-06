@@ -605,6 +605,7 @@ class Ui_Dialog(object):
         self.c3_1000_button.setText(_translate("Dialog", "$1000"))
         self.c6_1000_button.setText(_translate("Dialog", "$1000"))
         self.category6.setText(_translate("Dialog", "Category 6"))
+        self.c2_800_button.setText(_translate("Dialog", "$800"))
         self.c3_600_button.setText(_translate("Dialog", "$600"))
         self.c5_400_button.setText(_translate("Dialog", "$400"))
         self.c4_400_button.setText(_translate("Dialog", "$400"))

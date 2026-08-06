@@ -38,9 +38,6 @@ class Question:
     def get_score_value(self) -> int:
         return self.__base_score_value * self.__multiplier
 
-    def get_base_score_value(self) -> int:
-        return self.__base_score_value
-
     def get_correct_answer_text(self) -> str:
         return self.__correct_answer_text
 
