@@ -301,17 +301,27 @@ class Controller:
         elif sector.sec_type == SectorType.FREE_SPIN:
             self.session.get_active_player().update_token(1)
             self.session.set_state(GameState.WAITING_FOR_SPIN)
-            self.show_main_game()
-            self.main_ui.spin_result_text.setText(
+            free_spin_message = (
                 self.session.get_active_player().get_name()
                 + " got "
                 + sector.label
                 + " - spin again!"
             )
+            if self.session.get_spin_counter() == 30:
+                # keep the game board visible with the result message for a
+                # moment before show_main_game() jumps to the round/end page
+                self.main_ui.spin_result_text.setText(free_spin_message)
+                QTimer.singleShot(3000, self.show_main_game)
+            else:
+                self.show_main_game()
+                self.main_ui.spin_result_text.setText(free_spin_message)
 
         elif sector.sec_type == SectorType.LOSE_TURN:
             active_player = self.session.get_active_player()
-            if active_player.get_token() > 0:
+            # on the last spin of the round/game, skip the redeem prompt
+            # entirely (regardless of tokens) and go straight to the
+            # round transition / end page
+            if active_player.get_token() > 0 and self.session.get_spin_counter() != 30:
                 # give the player a chance to redeem a token instead of losing their turn
                 self.main_ui.spin_result_text.setText(
                     self.session.get_active_player().get_name()
@@ -328,7 +338,10 @@ class Controller:
                     + sector.label
                     + " - no tokens to redeem, turn lost!"
                 )
-                QTimer.singleShot(2000, self._switch_player_and_refresh)
+                # last spin of the round/game gets a longer pause so the
+                # message is readable before the round/end page appears
+                delay_ms = 3000 if self.session.get_spin_counter() == 30 else 4000
+                QTimer.singleShot(delay_ms, self._switch_player_and_refresh)
 
         elif sector.sec_type == SectorType.BANKRUPT:
             self.session.get_active_player().declare_bankruptcy()
@@ -338,7 +351,10 @@ class Controller:
                 + sector.label
                 + " - score reset to $0, turn lost!"
             )
-            QTimer.singleShot(2000, self._switch_player_and_refresh)
+            # last spin of the round/game gets a longer pause so the
+            # message is readable before the round/end page appears
+            delay_ms = 3000 if self.session.get_spin_counter() == 30 else 4000
+            QTimer.singleShot(delay_ms, self._switch_player_and_refresh)
 
         elif sector.sec_type in (
             SectorType.PLAYERS_CHOICE,
