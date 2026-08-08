@@ -75,18 +75,8 @@ QLabel{
   <widget class="WheelWidget" name="wheel_widget" native="true">
    <property name="geometry">
     <rect>
-     <x>-1570</x>
-     <y>-570</y>
-     <width>440</width>
-     <height>440</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="WheelWidget" name="wheel_widget" native="true">
-   <property name="geometry">
-    <rect>
-     <x>-1570</x>
-     <y>-570</y>
+     <x>10</x>
+     <y>205</y>
      <width>440</width>
      <height>440</height>
     </rect>
@@ -105,7 +95,6 @@ QLabel{
     <font>
      <family>Trebuchet MS</family>
      <pointsize>16</pointsize>
-     <weight>87</weight>
      <italic>false</italic>
      <bold>true</bold>
     </font>
@@ -113,687 +102,6 @@ QLabel{
    <property name="text">
     <string>Spin</string>
    </property>
-  </widget>
-  <widget class="QPushButton" name="category1">
-   <property name="geometry">
-    <rect>
-     <x>460</x>
-     <y>208</y>
-     <width>165</width>
-     <height>75</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Category 1</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_categories</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_categories</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c1_200_button">
-   <property name="geometry">
-    <rect>
-     <x>460</x>
-     <y>295</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$200</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c1_400_button">
-   <property name="geometry">
-    <rect>
-     <x>460</x>
-     <y>360</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$400</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c1_600_button">
-   <property name="geometry">
-    <rect>
-     <x>460</x>
-     <y>425</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$600</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c1_800_button">
-   <property name="geometry">
-    <rect>
-     <x>460</x>
-     <y>490</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$800</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c1_1000_button">
-   <property name="geometry">
-    <rect>
-     <x>460</x>
-     <y>555</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$1000</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="category2">
-   <property name="geometry">
-    <rect>
-     <x>635</x>
-     <y>208</y>
-     <width>165</width>
-     <height>75</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Category 2</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_categories</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_categories</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="category3">
-   <property name="geometry">
-    <rect>
-     <x>810</x>
-     <y>208</y>
-     <width>165</width>
-     <height>75</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Category 3</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_categories</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_categories</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="category4">
-   <property name="geometry">
-    <rect>
-     <x>985</x>
-     <y>208</y>
-     <width>165</width>
-     <height>75</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Category 4</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_categories</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_categories</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="category5">
-   <property name="geometry">
-    <rect>
-     <x>1160</x>
-     <y>208</y>
-     <width>165</width>
-     <height>75</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Category 5</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_categories</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_categories</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="category6">
-   <property name="geometry">
-    <rect>
-     <x>1335</x>
-     <y>208</y>
-     <width>165</width>
-     <height>75</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Category 6</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_categories</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_categories</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c2_200_button">
-   <property name="geometry">
-    <rect>
-     <x>635</x>
-     <y>295</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$200</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c3_200_button">
-   <property name="geometry">
-    <rect>
-     <x>810</x>
-     <y>295</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$200</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c4_200_button">
-   <property name="geometry">
-    <rect>
-     <x>985</x>
-     <y>295</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$200</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c5_200_button">
-   <property name="geometry">
-    <rect>
-     <x>1160</x>
-     <y>295</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$200</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c6_200_button">
-   <property name="geometry">
-    <rect>
-     <x>1335</x>
-     <y>295</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$200</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c2_400_button">
-   <property name="geometry">
-    <rect>
-     <x>635</x>
-     <y>360</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$400</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c3_400_button">
-   <property name="geometry">
-    <rect>
-     <x>810</x>
-     <y>360</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$400</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c4_400_button">
-   <property name="geometry">
-    <rect>
-     <x>985</x>
-     <y>360</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$400</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c5_400_button">
-   <property name="geometry">
-    <rect>
-     <x>1160</x>
-     <y>360</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$400</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c6_400_button">
-   <property name="geometry">
-    <rect>
-     <x>1335</x>
-     <y>360</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$400</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c2_600_button">
-   <property name="geometry">
-    <rect>
-     <x>635</x>
-     <y>425</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$600</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c3_600_button">
-   <property name="geometry">
-    <rect>
-     <x>810</x>
-     <y>425</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$600</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c2_800_button">
-   <property name="geometry">
-    <rect>
-     <x>635</x>
-     <y>490</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$800</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c2_1000_button">
-   <property name="geometry">
-    <rect>
-     <x>635</x>
-     <y>555</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$1000</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c4_600_button">
-   <property name="geometry">
-    <rect>
-     <x>985</x>
-     <y>425</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$600</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c5_600_button">
-   <property name="geometry">
-    <rect>
-     <x>1160</x>
-     <y>425</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$600</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c6_600_button">
-   <property name="geometry">
-    <rect>
-     <x>1335</x>
-     <y>425</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$600</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c3_800_button">
-   <property name="geometry">
-    <rect>
-     <x>810</x>
-     <y>490</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$800</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c4_800_button">
-   <property name="geometry">
-    <rect>
-     <x>985</x>
-     <y>490</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$800</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c5_800_button">
-   <property name="geometry">
-    <rect>
-     <x>1160</x>
-     <y>490</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$800</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c6_800_button">
-   <property name="geometry">
-    <rect>
-     <x>1335</x>
-     <y>490</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$800</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c3_1000_button">
-   <property name="geometry">
-    <rect>
-     <x>810</x>
-     <y>555</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$1000</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c4_1000_button">
-   <property name="geometry">
-    <rect>
-     <x>985</x>
-     <y>555</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$1000</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c5_1000_button">
-   <property name="geometry">
-    <rect>
-     <x>1160</x>
-     <y>555</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$1000</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
-  </widget>
-  <widget class="QPushButton" name="c6_1000_button">
-   <property name="geometry">
-    <rect>
-     <x>1335</x>
-     <y>555</y>
-     <width>165</width>
-     <height>52</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>$1000</string>
-   </property>
-   <attribute name="buttonGroup">
-    <string notr="true">buttonGroup_questions</string>
-   </attribute>
   </widget>
   <widget class="QLabel" name="score_label_DONOTEDIT">
    <property name="geometry">
@@ -882,7 +190,6 @@ QLabel{
     <font>
      <family>Trebuchet MS</family>
      <pointsize>16</pointsize>
-     <weight>87</weight>
      <italic>false</italic>
      <bold>true</bold>
     </font>
@@ -936,7 +243,6 @@ QLabel{
     <font>
      <family>Trebuchet MS</family>
      <pointsize>22</pointsize>
-     <weight>75</weight>
      <italic>false</italic>
      <bold>true</bold>
     </font>
@@ -952,16 +258,16 @@ QLabel{
 </string>
    </property>
    <property name="text">
-    <string>Trivia Wheelhouse</string>
+    <string/>
    </property>
   </widget>
   <widget class="QLabel" name="player_rankings_text">
    <property name="geometry">
     <rect>
      <x>460</x>
-     <y>630</y>
+     <y>670</y>
      <width>1041</width>
-     <height>161</height>
+     <height>121</height>
     </rect>
    </property>
    <property name="text">
@@ -1005,44 +311,1028 @@ QLabel{
     <string/>
    </property>
   </widget>
+  <widget class="QStackedWidget" name="stackedWidget">
+   <property name="geometry">
+    <rect>
+     <x>460</x>
+     <y>210</y>
+     <width>1081</width>
+     <height>441</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true"/>
+   </property>
+   <property name="currentIndex">
+    <number>3</number>
+   </property>
+   <widget class="QWidget" name="game_board">
+    <widget class="QPushButton" name="c6_800_button">
+     <property name="geometry">
+      <rect>
+       <x>890</x>
+       <y>310</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$800</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c5_200_button">
+     <property name="geometry">
+      <rect>
+       <x>715</x>
+       <y>115</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$200</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c2_600_button">
+     <property name="geometry">
+      <rect>
+       <x>190</x>
+       <y>245</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$600</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c1_400_button">
+     <property name="geometry">
+      <rect>
+       <x>15</x>
+       <y>180</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$400</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c3_1000_button">
+     <property name="geometry">
+      <rect>
+       <x>365</x>
+       <y>375</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$1000</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c6_1000_button">
+     <property name="geometry">
+      <rect>
+       <x>890</x>
+       <y>375</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$1000</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="category6">
+     <property name="geometry">
+      <rect>
+       <x>890</x>
+       <y>28</y>
+       <width>165</width>
+       <height>75</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Category 6</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_categories</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c3_600_button">
+     <property name="geometry">
+      <rect>
+       <x>365</x>
+       <y>245</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$600</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c5_400_button">
+     <property name="geometry">
+      <rect>
+       <x>715</x>
+       <y>180</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$400</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c4_400_button">
+     <property name="geometry">
+      <rect>
+       <x>540</x>
+       <y>180</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$400</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c5_1000_button">
+     <property name="geometry">
+      <rect>
+       <x>715</x>
+       <y>375</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$1000</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c1_800_button">
+     <property name="geometry">
+      <rect>
+       <x>15</x>
+       <y>310</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$800</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c4_200_button">
+     <property name="geometry">
+      <rect>
+       <x>540</x>
+       <y>115</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$200</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c2_200_button">
+     <property name="geometry">
+      <rect>
+       <x>190</x>
+       <y>115</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$200</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c1_600_button">
+     <property name="geometry">
+      <rect>
+       <x>15</x>
+       <y>245</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$600</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c6_600_button">
+     <property name="geometry">
+      <rect>
+       <x>890</x>
+       <y>245</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$600</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c2_800_button">
+     <property name="geometry">
+      <rect>
+       <x>190</x>
+       <y>310</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$800</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c5_600_button">
+     <property name="geometry">
+      <rect>
+       <x>715</x>
+       <y>245</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$600</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c4_800_button">
+     <property name="geometry">
+      <rect>
+       <x>540</x>
+       <y>310</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$800</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c3_800_button">
+     <property name="geometry">
+      <rect>
+       <x>365</x>
+       <y>310</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$800</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="category2">
+     <property name="geometry">
+      <rect>
+       <x>190</x>
+       <y>28</y>
+       <width>165</width>
+       <height>75</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Category 2</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_categories</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="category3">
+     <property name="geometry">
+      <rect>
+       <x>365</x>
+       <y>28</y>
+       <width>165</width>
+       <height>75</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Category 3</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_categories</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c6_200_button">
+     <property name="geometry">
+      <rect>
+       <x>890</x>
+       <y>115</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$200</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="category4">
+     <property name="geometry">
+      <rect>
+       <x>540</x>
+       <y>28</y>
+       <width>165</width>
+       <height>75</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Category 4</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_categories</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c2_1000_button">
+     <property name="geometry">
+      <rect>
+       <x>190</x>
+       <y>375</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$1000</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c1_200_button">
+     <property name="geometry">
+      <rect>
+       <x>15</x>
+       <y>115</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$200</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c3_400_button">
+     <property name="geometry">
+      <rect>
+       <x>365</x>
+       <y>180</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$400</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c3_200_button">
+     <property name="geometry">
+      <rect>
+       <x>365</x>
+       <y>115</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$200</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c6_400_button">
+     <property name="geometry">
+      <rect>
+       <x>890</x>
+       <y>180</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$400</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c1_1000_button">
+     <property name="geometry">
+      <rect>
+       <x>15</x>
+       <y>375</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$1000</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="category1">
+     <property name="geometry">
+      <rect>
+       <x>15</x>
+       <y>28</y>
+       <width>165</width>
+       <height>75</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Category 1</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_categories</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c4_600_button">
+     <property name="geometry">
+      <rect>
+       <x>540</x>
+       <y>245</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$600</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="category5">
+     <property name="geometry">
+      <rect>
+       <x>715</x>
+       <y>28</y>
+       <width>165</width>
+       <height>75</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Category 5</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_categories</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c5_800_button">
+     <property name="geometry">
+      <rect>
+       <x>715</x>
+       <y>310</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$800</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c4_1000_button">
+     <property name="geometry">
+      <rect>
+       <x>540</x>
+       <y>375</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$1000</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+    <widget class="QPushButton" name="c2_400_button">
+     <property name="geometry">
+      <rect>
+       <x>190</x>
+       <y>180</y>
+       <width>165</width>
+       <height>52</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>$400</string>
+     </property>
+     <attribute name="buttonGroup">
+      <string notr="true">buttonGroup_questions</string>
+     </attribute>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="question_prompt">
+    <widget class="QPushButton" name="choice1">
+     <property name="geometry">
+      <rect>
+       <x>550</x>
+       <y>140</y>
+       <width>321</width>
+       <height>71</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <family>Trebuchet MS</family>
+       <pointsize>16</pointsize>
+       <italic>false</italic>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton#choice1 {
+    background-color: rgb(238, 90, 67);
+ border: 2px solid rgb(190, 61, 41);
+    border-radius: 8px;
+}
+QPushButton#choice1:hover {
+    background-color: rgb(222, 77, 55);
+}
+</string>
+     </property>
+     <property name="text">
+      <string>add choice 1 here</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="choice2">
+     <property name="geometry">
+      <rect>
+       <x>550</x>
+       <y>230</y>
+       <width>321</width>
+       <height>71</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <family>Trebuchet MS</family>
+       <pointsize>16</pointsize>
+       <italic>false</italic>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton#choice2 {
+    background-color: rgb(50, 181, 100);
+ border: 2px solid rgb(31, 140, 72);
+    border-radius: 8px;
+}
+
+QPushButton#choice2:hover {
+    background-color: rgb(40, 162, 88);
+}
+</string>
+     </property>
+     <property name="text">
+      <string>add choice 2 here</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="timer">
+     <property name="geometry">
+      <rect>
+       <x>220</x>
+       <y>70</y>
+       <width>171</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>add timer</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="choice3">
+     <property name="geometry">
+      <rect>
+       <x>550</x>
+       <y>320</y>
+       <width>321</width>
+       <height>71</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <family>Trebuchet MS</family>
+       <pointsize>16</pointsize>
+       <italic>false</italic>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton#choice3 {
+    background-color: rgb(138, 73, 182);
+ border: 2px solid rgb(97, 47, 135);
+    border-radius: 8px;
+}
+QPushButton#choice3:hover {
+    background-color: rgb(122, 61, 167);
+}</string>
+     </property>
+     <property name="text">
+      <string>add choice 3 here</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="question">
+     <property name="geometry">
+      <rect>
+       <x>80</x>
+       <y>140</y>
+       <width>431</width>
+       <height>251</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <family>Trebuchet MS</family>
+       <pointsize>16</pointsize>
+       <italic>false</italic>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"> background-color: rgb(245, 205, 0);
+    border: 2px solid rgb(214, 171, 0);
+  border-radius: 8px;</string>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <property name="lineWidth">
+      <number>2</number>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="answer_result">
+    <widget class="QLabel" name="result">
+     <property name="geometry">
+      <rect>
+       <x>40</x>
+       <y>30</y>
+       <width>661</width>
+       <height>391</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <family>Trebuchet MS</family>
+       <pointsize>16</pointsize>
+       <italic>false</italic>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">  background-color: rgb(245, 205, 0);
+    color: rgb(18, 43, 102);
+    border: 2px solid rgb(214, 171, 0);</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="next_turn">
+     <property name="geometry">
+      <rect>
+       <x>820</x>
+       <y>350</y>
+       <width>201</width>
+       <height>61</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <family>Trebuchet MS</family>
+       <pointsize>16</pointsize>
+       <italic>false</italic>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton {
+    background-color: rgb(50, 181, 100);
+ border: 2px solid rgb(31, 140, 72);
+    border-radius: 8px;
+}
+
+QPushButton:hover {
+    background-color: rgb(40, 162, 88);
+}
+</string>
+     </property>
+     <property name="text">
+      <string>Next turn→</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="round_transition">
+    <widget class="QLabel" name="round_transition_label">
+     <property name="geometry">
+      <rect>
+       <x>180</x>
+       <y>100</y>
+       <width>721</width>
+       <height>131</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <family>Trebuchet MS</family>
+       <pointsize>16</pointsize>
+       <italic>false</italic>
+       <bold>true</bold>
+       <kerning>true</kerning>
+      </font>
+     </property>
+     <property name="text">
+      <string>First round is finished. Let's start the second round! The money value is doubled!</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="next_round_button">
+     <property name="geometry">
+      <rect>
+       <x>420</x>
+       <y>290</y>
+       <width>181</width>
+       <height>32</height>
+      </rect>
+     </property>
+     <property name="text">
+      <string>Next Round -&gt;</string>
+     </property>
+    </widget>
+   </widget>
+   <widget class="QWidget" name="end_page">
+    <widget class="QLabel" name="ranking_label">
+     <property name="geometry">
+      <rect>
+       <x>360</x>
+       <y>160</y>
+       <width>381</width>
+       <height>151</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <family>Trebuchet MS</family>
+       <pointsize>10</pointsize>
+       <italic>false</italic>
+       <bold>false</bold>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true"> border: 1px solid rgb(0, 112, 192);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font: 10pt 'Trebuchet MS';
+    color: rgb(18, 43, 102);
+background-color:white;</string>
+     </property>
+     <property name="text">
+      <string>Ranking</string>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="play_again_button">
+     <property name="geometry">
+      <rect>
+       <x>480</x>
+       <y>330</y>
+       <width>141</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <family>Trebuchet MS</family>
+       <pointsize>16</pointsize>
+       <italic>false</italic>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">/* Keep spin yellow */
+
+    background-color: rgb(245, 205, 0);
+    color: rgb(18, 43, 102);
+    border: 2px solid rgb(214, 171, 0);
+
+QPushButton {
+   /* background-color:  rgb(56, 108, 186);*/
+	/*background-color: rgb(0, 133, 199);*/
+    /*color: rgb(255, 214, 74);*/
+	color: rgb(18, 43, 102);
+    border: 2px solid rgb(44, 102, 184);
+    border-radius: 8px;
+    font: 700 16pt &quot;Trebuchet MS&quot;;
+}</string>
+     </property>
+     <property name="text">
+      <string>Play Again</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="winner_label">
+     <property name="geometry">
+      <rect>
+       <x>300</x>
+       <y>40</y>
+       <width>501</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <family>Trebuchet MS</family>
+       <pointsize>16</pointsize>
+       <italic>false</italic>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="text">
+      <string>&quot;name&quot; wins!</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QLabel" name="game_stats_label">
+     <property name="geometry">
+      <rect>
+       <x>300</x>
+       <y>100</y>
+       <width>501</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="font">
+      <font>
+       <family>Trebuchet MS</family>
+       <pointsize>16</pointsize>
+       <italic>false</italic>
+       <bold>true</bold>
+      </font>
+     </property>
+     <property name="text">
+      <string>Game Info</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+   </widget>
+  </widget>
+  <widget class="QLabel" name="Game_name_label">
+   <property name="geometry">
+    <rect>
+     <x>690</x>
+     <y>0</y>
+     <width>221</width>
+     <height>101</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <family>Trebuchet MS</family>
+     <pointsize>16</pointsize>
+     <italic>false</italic>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="layoutDirection">
+    <enum>Qt::LeftToRight</enum>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: rgb(0, 112, 192);
+ color: white;</string>
+   </property>
+   <property name="text">
+    <string>Trivia Wheelhouse</string>
+   </property>
+   <property name="alignment">
+    <set>Qt::AlignCenter</set>
+   </property>
+  </widget>
+  <widget class="QLabel" name="logo_label">
+   <property name="geometry">
+    <rect>
+     <x>600</x>
+     <y>20</y>
+     <width>111</width>
+     <height>61</height>
+    </rect>
+   </property>
+   <property name="font">
+    <font>
+     <family>Trebuchet MS</family>
+     <pointsize>16</pointsize>
+     <italic>false</italic>
+     <bold>true</bold>
+    </font>
+   </property>
+   <property name="layoutDirection">
+    <enum>Qt::LeftToRight</enum>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color: rgb(0, 112, 192);
+ color: white;</string>
+   </property>
+   <property name="text">
+    <string/>
+   </property>
+   <property name="pixmap">
+    <pixmap>logo.png</pixmap>
+   </property>
+   <property name="scaledContents">
+    <bool>true</bool>
+   </property>
+   <property name="alignment">
+    <set>Qt::AlignCenter</set>
+   </property>
+  </widget>
   <zorder>wheel_widget</zorder>
   <zorder>spin_button</zorder>
-  <zorder>category1</zorder>
-  <zorder>c1_200_button</zorder>
-  <zorder>c1_400_button</zorder>
-  <zorder>c1_600_button</zorder>
-  <zorder>c1_800_button</zorder>
-  <zorder>c1_1000_button</zorder>
-  <zorder>category2</zorder>
-  <zorder>category3</zorder>
-  <zorder>category4</zorder>
-  <zorder>category5</zorder>
-  <zorder>category6</zorder>
-  <zorder>c2_200_button</zorder>
-  <zorder>c3_200_button</zorder>
-  <zorder>c4_200_button</zorder>
-  <zorder>c5_200_button</zorder>
-  <zorder>c6_200_button</zorder>
-  <zorder>c2_400_button</zorder>
-  <zorder>c3_400_button</zorder>
-  <zorder>c4_400_button</zorder>
-  <zorder>c5_400_button</zorder>
-  <zorder>c6_400_button</zorder>
-  <zorder>c2_600_button</zorder>
-  <zorder>c3_600_button</zorder>
-  <zorder>c2_800_button</zorder>
-  <zorder>c2_1000_button</zorder>
-  <zorder>c4_600_button</zorder>
-  <zorder>c5_600_button</zorder>
-  <zorder>c6_600_button</zorder>
-  <zorder>c3_800_button</zorder>
-  <zorder>c4_800_button</zorder>
-  <zorder>c5_800_button</zorder>
-  <zorder>c6_800_button</zorder>
-  <zorder>c3_1000_button</zorder>
-  <zorder>c4_1000_button</zorder>
-  <zorder>c5_1000_button</zorder>
-  <zorder>c6_1000_button</zorder>
   <zorder>spin_result_text</zorder>
   <zorder>player_label_text</zorder>
   <zorder>spin_counter_label</zorder>
@@ -1054,14 +1344,10 @@ QLabel{
   <zorder>player_rankings_text</zorder>
   <zorder>token_label</zorder>
   <zorder>token_label_text</zorder>
+  <zorder>stackedWidget</zorder>
+  <zorder>Game_name_label</zorder>
+  <zorder>logo_label</zorder>
  </widget>
- <customwidgets>
-  <customwidget>
-   <class>WheelWidget</class>
-   <extends>QWidget</extends>
-   <header>wheel_widget</header>
-  </customwidget>
- </customwidgets>
  <customwidgets>
   <customwidget>
    <class>WheelWidget</class>
@@ -1071,10 +1357,6 @@ QLabel{
  </customwidgets>
  <resources/>
  <connections/>
- <buttongroups>
-  <buttongroup name="buttonGroup_categories"/>
-  <buttongroup name="buttonGroup_questions"/>
- </buttongroups>
  <buttongroups>
   <buttongroup name="buttonGroup_categories"/>
   <buttongroup name="buttonGroup_questions"/>
