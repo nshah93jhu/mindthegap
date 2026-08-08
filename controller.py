@@ -192,6 +192,10 @@ class Controller:
                 self.main_ui.stackedWidget.setCurrentIndex(4)
                 self.main_ui.winner_label.setText(self.print_winner())
                 self.main_ui.ranking_label.setText(self.print_rankings())
+                self.main_ui.player_rankings_text.setText(self.print_rankings())
+                self.main_ui.score_label_text.setText(
+                    str(self.session.get_active_player().get_score())
+                )
                 return
 
         self.main_ui.spin_counter_text.setText(str(self.session.get_spin_counter()))
@@ -571,14 +575,27 @@ class Controller:
     # author: silvia
     def print_winner(self) -> str:
         result_string = ""
-        result_list = self.session.calculate_winner()
-        result_string = result_string + result_list[0].get_name()
-        max_score = result_list[0].get_score()
-        # deal with tie winners
-        for i in range(1, len(result_list)):
-            if result_list[i].get_score() == max_score:
-                result_string = result_string + " " + result_list[i].get_name()
-        return "Congratulations: " + result_string + " wins!"
+        if self.single_mode == True:
+            result_string = self.session.get_active_player().get_name()
+            if self.session.get_active_player().get_score() > 5000:
+                return (
+                    "Congratulations: "
+                    + result_string
+                    + " scores more than $5000 and you win!"
+                )
+            else:
+                return (
+                    "Sorry: " + result_string + " scores less than $5000 and you lose!"
+                )
+        else:
+            result_list = self.session.calculate_winner()
+            result_string = result_string + result_list[0].get_name()
+            max_score = result_list[0].get_score()
+            # deal with tie winners
+            for i in range(1, len(result_list)):
+                if result_list[i].get_score() == max_score:
+                    result_string = result_string + " " + result_list[i].get_name()
+            return "Congratulations: " + result_string + " wins!"
 
     # this function prints a list of rankings
     # author: silvia
