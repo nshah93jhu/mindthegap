@@ -82,8 +82,12 @@ class Controller:
         # connect play again button to reset_game method
         self.main_ui.play_again_button.clicked.connect(lambda: self.reset_game())
 
+        # Create audio handler
+        self.audio = AudioPlayer()
+
     def show_start_window(self):
         self.start_game_dialog.show()
+        self.audio.main_audio()
 
     # This function starts the game
     def start_game(self):
@@ -197,6 +201,7 @@ class Controller:
                 self.main_ui.score_label_text.setText(
                     str(self.session.get_active_player().get_score())
                 )
+                self.audio.winner_audio()
                 return
 
         self.main_ui.spin_counter_text.setText(str(self.session.get_spin_counter()))
