@@ -537,9 +537,11 @@ class Controller:
 
         if was_scored:
             self.main_ui.result.setText(correct_string)
+            self.main_ui.result.setStyleSheet("background-color: rgb(50, 181, 100)")
             self.audio.correct_audio()
         else:
             self.main_ui.result.setText(incorrect_string)
+            self.main_ui.result.setStyleSheet("background-color: rgb(220, 50, 50)")
             self.audio.incorrect_audio()
 
         self.main_ui.result.setWordWrap(True)

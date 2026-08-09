@@ -431,13 +431,14 @@ class Ui_Dialog(object):
         font.setWeight(87)
         self.next_turn.setFont(font)
         self.next_turn.setStyleSheet("QPushButton {\n"
-"    background-color: rgb(50, 181, 100);\n"
-" border: 2px solid rgb(31, 140, 72);\n"
+"    background-color: rgb(245, 205, 0);\n"
+"    color: rgb(18, 43, 102);\n"
+"    border: 2px solid rgb(214, 171, 0);\n"
 "    border-radius: 8px;\n"
 "}\n"
 "\n"
 "QPushButton:hover {\n"
-"    background-color: rgb(40, 162, 88);\n"
+"    background-color: rgb(255, 220, 30);\n"
 "}\n"
 "")
         self.next_turn.setObjectName("next_turn")
