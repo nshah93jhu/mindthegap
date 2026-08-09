@@ -28,8 +28,11 @@ class AudioPlayer:
     def play_music(self):
         self.game_music.play()
 
-    def pause_music(self):
-        self.game_music.pause()
+    def toggle_music(self):
+        if self.game_music.state() == QMediaPlayer.PlayingState:
+            self.game_music.pause()
+        else:
+            self.game_music.play()
 
     def spin_audio(self):
         url = QUrl.fromLocalFile(self.file_path_spin)

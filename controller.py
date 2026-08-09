@@ -84,6 +84,7 @@ class Controller:
 
         # Create audio handler
         self.audio = AudioPlayer()
+        self.main_ui.mute_sound_button.clicked.connect(self.audio.toggle_music)
 
     def show_start_window(self):
         self.start_game_dialog.show()
