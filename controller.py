@@ -540,10 +540,10 @@ class Controller:
 
         value = str(question.get_score_value())
 
-        correct_string = active_player.get_name() + "\n" + "Correct! +$" + value + "\n" + correct_answer + "was " \
-                                                                                                           "correct! "
+        correct_string = active_player.get_name() + "\n" + "Correct! +$" + value + "\n" + correct_answer + \
+                         "was correct!"
         incorrect_string = active_player.get_name() + "\n" + "Incorrect! -$" + value + "\nThe correct answer was " \
-                                                                                                + correct_answer + "!"
+                           + correct_answer + "!"
 
         if was_scored:
             self.main_ui.result.setText(correct_string)
