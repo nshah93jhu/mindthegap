@@ -1,4 +1,5 @@
 import math
+import random
 from PyQt5.QtWidgets import QWidget, QLabel, QGraphicsRotation
 from PyQt5.QtGui import QPainter, QColor, QPen, QFont, QPolygon
 from PyQt5.QtCore import Qt, QRect, QPropertyAnimation, QEasingCurve, QTimer, QElapsedTimer, QPoint, pyqtSignal
@@ -8,10 +9,20 @@ from audio_controller import AudioPlayer
 
 class WheelWidget(QWidget):
     rotation_finished = pyqtSignal()
-    SECTOR_LABELS = [
+    MULTI_SECTOR_LABELS = [
         "Lose\nTurn", "Free\nSpin", "Bankrupt", "Player's\nChoice", "Opponent's\nChoice",
         "Category1", "Category2", "Category3", "Category4", "Category5", "Category6",
     ]
+
+    SINGLE_SECTOR_LABELS = [
+        "Bankrupt", "Player's\nChoice", "Bankrupt", "Player's\nChoice", "Player's\nChoice",
+        "Category1", "Category2", "Category3", "Category4", "Category5", "Category6",
+    ]
+
+    NON_CATEGORY_LABELS = {
+        "Lose\nTurn", "Free\nSpin", "Bankrupt", "Player's\nChoice", "Opponent's\nChoice",
+    }
+
     SECTOR_COLORS = [
         QColor(220, 50, 50),  # red
         QColor(50, 150, 220),  # blue
@@ -29,6 +40,7 @@ class WheelWidget(QWidget):
     def __init__(self, parent=None):
         super().__init__(parent)
         self.num_sectors = 11
+        self.single_player = False
         self.rotation_angle = 0.0  # degrees; animate by changing this and calling update()
 
         self.elapsed_timer = QElapsedTimer()
@@ -47,6 +59,20 @@ class WheelWidget(QWidget):
         self.timer.start(16)
 
     #        QTimer.singleShot(3000, lambda: self.stop_rotation(wheel_start_degree, wheel_stop_degree))
+
+    def shuffle_label_order(self):
+        labels = list(self.SINGLE_SECTOR_LABELS if self.single_player else self.MULTI_SECTOR_LABELS)
+        # reset any category slots that were replaced with real names back to placeholders
+        cat_counter = 1
+        for i, label in enumerate(labels):
+            if label not in self.NON_CATEGORY_LABELS:
+                labels[i] = f"Category{cat_counter}"
+                cat_counter += 1
+        random.shuffle(labels)
+        if self.single_player:
+            self.SINGLE_SECTOR_LABELS = labels
+        else:
+            self.MULTI_SECTOR_LABELS = labels
 
     def rotate_wheel(self):
         self.rotation_angle = (self.rotation_angle + 5) % 360
@@ -99,7 +125,10 @@ class WheelWidget(QWidget):
             lx = cx + label_r * math.cos(mid_rad)
             ly = cy - label_r * math.sin(mid_rad)
 
-            label = self.SECTOR_LABELS[i]
+            if (self.single_player):
+                label = self.SINGLE_SECTOR_LABELS[i]
+            else:
+                label = self.MULTI_SECTOR_LABELS[i]
             font = QFont("Trebuchet MS", 12)
             font.setBold(True)
             painter.setFont(font)
@@ -147,7 +176,10 @@ class WheelWidget(QWidget):
 
     def set_category_labels(self, category_names: list):
         # category_names: list of 6 strings in board order
-        self.SECTOR_LABELS = list(self.SECTOR_LABELS)  # make instance copy
         for i, name in enumerate(category_names):
-            self.SECTOR_LABELS[5 + i] = name  # indices 5-10 are the category slots
+            placeholder = f"Category{i + 1}"
+            if self.single_player:
+                self.SINGLE_SECTOR_LABELS[self.SINGLE_SECTOR_LABELS.index(placeholder)] = name
+            else:
+                self.MULTI_SECTOR_LABELS[self.MULTI_SECTOR_LABELS.index(placeholder)] = name
         self.update()

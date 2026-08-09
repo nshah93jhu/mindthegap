@@ -920,7 +920,7 @@ QLabel{
       <rect>
        <x>550</x>
        <y>140</y>
-       <width>321</width>
+       <width>521</width>
        <height>71</height>
       </rect>
      </property>
@@ -953,7 +953,7 @@ QPushButton#choice1:hover {
       <rect>
        <x>550</x>
        <y>230</y>
-       <width>321</width>
+       <width>521</width>
        <height>71</height>
       </rect>
      </property>
@@ -1000,7 +1000,7 @@ QPushButton#choice2:hover {
       <rect>
        <x>550</x>
        <y>320</y>
-       <width>321</width>
+       <width>521</width>
        <height>71</height>
       </rect>
      </property>
@@ -1151,10 +1151,10 @@ QPushButton:hover {
     <widget class="QPushButton" name="next_round_button">
      <property name="geometry">
       <rect>
-       <x>420</x>
-       <y>290</y>
-       <width>181</width>
-       <height>32</height>
+       <x>391</x>
+       <y>275</y>
+       <width>240</width>
+       <height>55</height>
       </rect>
      </property>
      <property name="text">
@@ -1167,7 +1167,7 @@ QPushButton:hover {
      <property name="geometry">
       <rect>
        <x>360</x>
-       <y>160</y>
+       <y>180</y>
        <width>381</width>
        <height>151</height>
       </rect>
@@ -1197,7 +1197,7 @@ background-color:white;</string>
      <property name="geometry">
       <rect>
        <x>480</x>
-       <y>330</y>
+       <y>350</y>
        <width>141</width>
        <height>41</height>
       </rect>
@@ -1236,9 +1236,9 @@ QPushButton {
      <property name="geometry">
       <rect>
        <x>300</x>
-       <y>40</y>
+       <y>30</y>
        <width>501</width>
-       <height>41</height>
+       <height>80</height>
       </rect>
      </property>
      <property name="font">
@@ -1261,7 +1261,7 @@ QPushButton {
      <property name="geometry">
       <rect>
        <x>300</x>
-       <y>100</y>
+       <y>125</y>
        <width>501</width>
        <height>41</height>
       </rect>

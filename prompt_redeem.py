@@ -14,20 +14,47 @@ from PyQt5 import QtCore, QtGui, QtWidgets
 class Ui_PromptRedeem(object):
     def setupUi(self, PromptRedeem):
         PromptRedeem.setObjectName("PromptRedeem")
-        PromptRedeem.resize(341, 228)
-        PromptRedeem.setStyleSheet("background-color: rgb(201, 236, 255);")
+        PromptRedeem.resize(420, 260)
+        PromptRedeem.setStyleSheet("background-color: rgb(227, 239, 250);")
+
         self.prompt_redeem_label = QtWidgets.QLabel(PromptRedeem)
-        self.prompt_redeem_label.setGeometry(QtCore.QRect(50, 60, 191, 61))
+        self.prompt_redeem_label.setGeometry(QtCore.QRect(20, 20, 380, 90))
+        font = QtGui.QFont("Trebuchet MS", 13, QtGui.QFont.Bold)
+        self.prompt_redeem_label.setFont(font)
+        self.prompt_redeem_label.setStyleSheet("color: rgb(18, 43, 102);")
+        self.prompt_redeem_label.setAlignment(QtCore.Qt.AlignCenter)
+        self.prompt_redeem_label.setWordWrap(True)
         self.prompt_redeem_label.setText("")
         self.prompt_redeem_label.setObjectName("prompt_redeem_label")
+
+        radio_font = QtGui.QFont("Trebuchet MS", 14, QtGui.QFont.Bold)
+        radio_style = "color: rgb(18, 43, 102);"
+
         self.yes_button = QtWidgets.QRadioButton(PromptRedeem)
-        self.yes_button.setGeometry(QtCore.QRect(40, 170, 99, 20))
+        self.yes_button.setGeometry(QtCore.QRect(60, 135, 110, 40))
+        self.yes_button.setFont(radio_font)
+        self.yes_button.setStyleSheet(radio_style)
         self.yes_button.setObjectName("yes_button")
+
         self.no_button = QtWidgets.QRadioButton(PromptRedeem)
-        self.no_button.setGeometry(QtCore.QRect(170, 170, 99, 20))
+        self.no_button.setGeometry(QtCore.QRect(240, 135, 110, 40))
+        self.no_button.setFont(radio_font)
+        self.no_button.setStyleSheet(radio_style)
         self.no_button.setObjectName("no_button")
+
         self.submit_button = QtWidgets.QPushButton(PromptRedeem)
-        self.submit_button.setGeometry(QtCore.QRect(230, 190, 100, 32))
+        self.submit_button.setGeometry(QtCore.QRect(155, 195, 110, 45))
+        submit_font = QtGui.QFont("Trebuchet MS", 14, QtGui.QFont.Bold)
+        self.submit_button.setFont(submit_font)
+        self.submit_button.setStyleSheet(
+            "QPushButton {"
+            "background-color: rgb(245, 205, 0);"
+            "color: rgb(18, 43, 102);"
+            "border: 2px solid rgb(214, 171, 0);"
+            "border-radius: 8px;"
+            "}"
+            "QPushButton:hover { background-color: rgb(230, 190, 0); }"
+        )
         self.submit_button.setObjectName("submit_button")
 
         self.retranslateUi(PromptRedeem)

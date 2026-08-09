@@ -59,6 +59,9 @@ class Session:
         else:
             return None
 
+    def rebuild_wheel_sectors(self, labels: list):
+        self.__spinning_wheel.rebuild_sectors(labels)
+
     # making 2 full game boards, each with 6 categories and 5 questions per category
     def populate_questions(self, questions: list) -> list:
         self.__game_board1 = GameBoard()

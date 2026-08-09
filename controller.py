@@ -135,6 +135,7 @@ class Controller:
         if len(players) < 2:
             if self.start_game_ui.single_player_button.isChecked():
                 self.single_mode = True
+                self.main_ui.wheel_widget.single_player = True
             else:
                 self.start_game_ui.instruction_label.setStyleSheet("color: red;")
                 self.start_game_ui.instruction_label.setText(
@@ -167,6 +168,7 @@ class Controller:
         self.session.populate_questions(questions)
 
         self.populate_categories_ui()
+        self.update_question_button_scores(1)
 
         # Individual question category buttons connected to select_question method
         for score in [200, 400, 600, 800, 1000]:
@@ -185,8 +187,6 @@ class Controller:
             )
 
     def populate_categories_ui(self):
-        # fill board before the session starts while round counter is still 0
-        category_names = []
         game_board = self.session.get_active_game_board()
         category_names = game_board.get_category_names()
 
@@ -194,8 +194,12 @@ class Controller:
             button = getattr(self.main_ui, f"category{num}")
             button.setText(category_names[num - 1])
 
-        # populate wheel sectors with category names
-        self.main_ui.wheel_widget.set_category_labels(category_names)
+        # shuffle wheel, then sync spinning wheel sectors, then apply real names
+        wheel = self.main_ui.wheel_widget
+        wheel.shuffle_label_order()
+        labels = wheel.SINGLE_SECTOR_LABELS if self.single_mode else wheel.MULTI_SECTOR_LABELS
+        self.session.rebuild_wheel_sectors(labels)
+        wheel.set_category_labels(category_names)
 
     def populate_fandom_buttons(self):
         fandoms = DatabaseManager.get_fandoms()  # static — no db_manager instance needed
@@ -223,9 +227,11 @@ class Controller:
                 return
             elif self.session.get_round_counter() == 2:
                 self.main_ui.stackedWidget.setCurrentIndex(4)
+                self.main_ui.winner_label.setWordWrap(True)
+                self.main_ui.winner_label.resize(self.main_ui.winner_label.width(), 80)
                 self.main_ui.winner_label.setText(self.print_winner())
                 self.main_ui.ranking_label.setText(self.print_rankings())
-                self.main_ui.player_rankings_text.setText(self.print_rankings())
+                self.main_ui.player_rankings_text.setText("")
                 self.main_ui.score_label_text.setText(
                     str(self.session.get_active_player().get_score())
                 )
@@ -255,7 +261,8 @@ class Controller:
         self.main_ui.spin_result_text.setText(
             "Waiting for " + self.session.get_active_player().get_name() + " to spin"
         )
-        self.main_ui.player_rankings_text.setText(self.print_rankings())
+        if not self.single_mode:
+            self.main_ui.player_rankings_text.setText(self.print_rankings())
         self.main_game.show()
         self.main_ui.stackedWidget.setCurrentIndex(0)
 
@@ -352,8 +359,7 @@ class Controller:
             self.session.set_state(GameState.WAITING_FOR_SPIN)
             free_spin_message = (
                     self.session.get_active_player().get_name()
-                    + " got "
-                    + sector.label
+                    + " got Free Spin"
                     + " - spin again!"
             )
             if self.session.get_spin_counter() == 30:
@@ -374,8 +380,7 @@ class Controller:
                 # give the player a chance to redeem a token instead of losing their turn
                 self.main_ui.spin_result_text.setText(
                     self.session.get_active_player().get_name()
-                    + " got "
-                    + sector.label
+                    + " got Lose Turn "
                     + " - redeem a token to spin again?"
                 )
                 self.session.set_state(GameState.TURN_ENDED)
@@ -383,8 +388,7 @@ class Controller:
             else:
                 self.main_ui.spin_result_text.setText(
                     self.session.get_active_player().get_name()
-                    + " got "
-                    + sector.label
+                    + " got Lose Turn"
                     + " - no tokens to redeem, turn lost!"
                 )
                 # last spin of the round/game gets a longer pause so the
@@ -414,15 +418,13 @@ class Controller:
                 if sector.sec_type == SectorType.PLAYERS_CHOICE:
                     self.main_ui.spin_result_text.setText(
                         self.session.get_active_player().get_name()
-                        + " got "
-                        + sector.label
+                        + " got Player's Choice "
                         + " - you can pick a category!"
                     )
                 else:
                     self.main_ui.spin_result_text.setText(
                         self.session.get_active_player().get_name()
-                        + " got "
-                        + sector.label
+                        + " got Opponent's Choice "
                         + " - "
                         + self.session.get_next_player_name()
                         + " can pick a category!"
@@ -532,6 +534,8 @@ class Controller:
         self.main_ui.timer.setText(f"{remaining_sec}s")
         if remaining_ms <= 0:
             self.countdown_timer.stop()
+            if self.session.get_state() == GameState.WAITING_FOR_ANSWER:
+                self.submit_answer("")
 
     # this function selects an answer and check if it's correct. it updates player score and finish the turn.
     # If player answer wrong and has tokens, prompt to use a token
@@ -554,9 +558,9 @@ class Controller:
 
         value = str(question.get_score_value())
 
-        correct_string = active_player.get_name() + "\n" + "Correct! +$" + value + "\n" + correct_answer + \
-                         "was correct!"
-        incorrect_string = active_player.get_name() + "\n" + "Incorrect! -$" + value + "\nThe correct answer was " \
+        correct_string = "Correct! + $" + value + "\n\n" + correct_answer + \
+                         " was correct!"
+        incorrect_string = "Incorrect! - $" + value + "\n\nThe correct answer was " \
                            + correct_answer + "!"
 
         if was_scored:
@@ -654,9 +658,13 @@ class Controller:
     # this function prints a list of rankings
     # author: silvia
     def print_rankings(self) -> str:
+        ordinals = ["1st place", "2nd place", "3rd place", "4th place"]
         result_list = self.session.calculate_winner()
         result_string = "\n".join(
-            player.get_name() + ": " + str(player.get_score()) for player in result_list
+            f"{ordinals[i]}: {player.get_name()}, ${player.get_score():,}"
+            if player.get_score() >= 0
+            else f"{ordinals[i]}: {player.get_name()}, -${abs(player.get_score()):,}"
+            for i, player in enumerate(result_list)
         )
         return result_string
 
@@ -664,6 +672,7 @@ class Controller:
         self.session = None
         self._pending_sector = None
         self.single_mode = False
+        self.main_ui.wheel_widget.single_player = False
         self.start_game_ui.fandom_button_1.setChecked(False)
         self.start_game_ui.fandom_button_2.setChecked(False)
         self.start_game_ui.fandom_button_3.setChecked(False)
