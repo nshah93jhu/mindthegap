@@ -10,6 +10,7 @@ from session import Session
 from database_manager import DatabaseManager
 from player import Player
 from sector_type import SectorType
+from audio_controller import AudioPlayer
 
 
 # This class is responsible for managing the flow of the game.
@@ -81,8 +82,13 @@ class Controller:
         # connect play again button to reset_game method
         self.main_ui.play_again_button.clicked.connect(lambda: self.reset_game())
 
+        # Create audio handler
+        self.audio = AudioPlayer()
+        self.main_ui.mute_sound_button.clicked.connect(self.audio.toggle_music)
+
     def show_start_window(self):
         self.start_game_dialog.show()
+        self.audio.main_audio()
 
     # This function starts the game
     def start_game(self):
@@ -196,6 +202,7 @@ class Controller:
                 self.main_ui.score_label_text.setText(
                     str(self.session.get_active_player().get_score())
                 )
+                self.audio.winner_audio()
                 return
 
         self.main_ui.spin_counter_text.setText(str(self.session.get_spin_counter()))
@@ -261,12 +268,13 @@ class Controller:
             self._pending_sector = None
 
     def spinning_wheel_anim(self, sector):
+        self.audio.spin_audio()
         wheel = self.main_ui.wheel_widget
         # the pointer is fixed at the 12 o'clock position, which is 90 degrees
         # in Qt's drawPie convention (0 degrees = 3 o'clock, counter-clockwise)
         end = (90 - sector.start_degree) % 360
         start = (90 - sector.end_degree) % 360
-        wheel.start_rotation(start, end)
+        wheel.start_rotation(start, end, self.audio)
         print(sector.label)
 
     # This function reacts to the sector the wheel landed on: it updates the
@@ -304,6 +312,7 @@ class Controller:
 
         elif sector.sec_type == SectorType.FREE_SPIN:
             self.session.get_active_player().update_token(1)
+            self.audio.gain_token()
             self.session.set_state(GameState.WAITING_FOR_SPIN)
             free_spin_message = (
                 self.session.get_active_player().get_name()
@@ -512,8 +521,10 @@ class Controller:
 
         if was_scored:
             self.main_ui.result.setText(correct_string)
+            self.audio.correct_audio()
         else:
             self.main_ui.result.setText(incorrect_string)
+            self.audio.incorrect_audio()
 
         self.main_ui.result.setWordWrap(True)
         self.main_ui.result.setAlignment(Qt.AlignCenter)
@@ -548,6 +559,7 @@ class Controller:
         if self.prompt_redeem_ui.yes_button.isChecked():
             if player.get_token() > 0:
                 player.update_token(-1)
+                self.audio.spend_token()
 
                 self.session.set_state(GameState.WAITING_FOR_SPIN)
                 self.show_main_game()
