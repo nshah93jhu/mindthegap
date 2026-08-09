@@ -92,7 +92,12 @@ class Controller:
         # Create audio handler
         self.audio = AudioPlayer()
         self.main_ui.mute_sound_button.clicked.connect(self.audio.toggle_music)
-
+        
+        # Color scheme cycling: blue -> purple -> green -> blue ...
+        self.color_scheme_order = ["blue", "purple", "green"]
+        self.color_scheme_index = 0
+        self.main_ui.color_scheme_button.clicked.connect(self.cycle_color_scheme)
+        
     def show_start_window(self):
         self.populate_fandom_buttons()
         self.start_game_dialog.show()
@@ -259,7 +264,16 @@ class Controller:
     # This formats the token label in the main window
     def format_token_label(self, player) -> str:
         return f"{player.get_token()}"
-
+    
+    # Cycles the top bar / category header color scheme each time the
+    # color_scheme_button is clicked: blue -> purple -> green -> blue.
+    def cycle_color_scheme(self):
+        self.color_scheme_index = (
+            self.color_scheme_index + 1
+        ) % len(self.color_scheme_order)
+        scheme = self.color_scheme_order[self.color_scheme_index]
+        self.main_ui.apply_color_scheme(scheme)
+        
     def spin_wheel(self):
         # if a spin result is still being resolved (e.g. waiting for a
         # category/question pick), ignore any extra clicks on the spin

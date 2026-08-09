@@ -19,7 +19,7 @@ class Ui_Dialog(object):
 "    background-color:rgb(227, 239, 250)\n"
 "}\n"
 "\n"
-"#mute_sound_button{\n"
+"#mute_sound_button, #color_scheme_button{\n"
 "color: rgb(18, 43, 102);\n"
 "    border: 2px solid rgb(44, 102, 184);\n"
 "    border-radius: 8px;\n"
@@ -567,6 +567,16 @@ class Ui_Dialog(object):
         font.setWeight(87)
         self.mute_sound_button.setFont(font)
         self.mute_sound_button.setObjectName("mute_sound_button")
+        self.color_scheme_button = QtWidgets.QPushButton(Dialog)
+        self.color_scheme_button.setGeometry(QtCore.QRect(1432, 760, 61, 31))
+        font = QtGui.QFont()
+        font.setFamily("Trebuchet MS")
+        font.setPointSize(8)
+        font.setBold(True)
+        font.setItalic(False)
+        font.setWeight(87)
+        self.color_scheme_button.setFont(font)
+        self.color_scheme_button.setObjectName("color_scheme_button")
         self.wheel_widget.raise_()
         self.spin_button.raise_()
         self.spin_result_text.raise_()
@@ -584,6 +594,7 @@ class Ui_Dialog(object):
         self.logo_label.raise_()
         self.Game_name_label.raise_()
         self.mute_sound_button.raise_()
+        self.color_scheme_button.raise_()
 
         self.retranslateUi(Dialog)
         self.stackedWidget.setCurrentIndex(3)
@@ -646,4 +657,68 @@ class Ui_Dialog(object):
         self.game_stats_label.setText(_translate("Dialog", "Game Info"))
         self.Game_name_label.setText(_translate("Dialog", "Trivia Wheelhouse"))
         self.mute_sound_button.setText(_translate("Dialog", "Mute"))
+        self.color_scheme_button.setText(_translate("Dialog", "Theme"))
+# Color schemes for the top info bar and category headers only.
+    # Everything else (spin button, choice buttons, disabled-question
+    # greying, etc.) is untouched.
+    COLOR_SCHEMES = {
+        "blue": {
+            "primary": "0, 112, 192",
+            "hover": "31, 78, 176",
+            "border": "36, 86, 190",
+        },
+        "purple": {
+            "primary": "106, 27, 154",
+            "hover": "81, 20, 119",
+            "border": "91, 33, 129",
+        },
+        "green": {
+            "primary": "0, 128, 64",
+            "hover": "0, 98, 49",
+            "border": "8, 110, 58",
+        },
+    }
+    
+    def apply_color_scheme(self, scheme_name: str):
+        colors = self.COLOR_SCHEMES.get(scheme_name, self.COLOR_SCHEMES["blue"])
+        primary = colors["primary"]
+        hover = colors["hover"]
+        border = colors["border"]
+
+        top_bar_style = f"background-color: rgb({primary});\n color: white;"
+        for label in (
+            self.score_label_DONOTEDIT,
+            self.score_label_text,
+            self.round_label,
+            self.round_label_text,
+            self.token_label,
+            self.token_label_text,
+            self.Game_name_label,
+            self.logo_label,
+        ):
+            label.setStyleSheet(top_bar_style)
+
+        self.player_label_text.setStyleSheet(
+            "QLabel{\n"
+            f"    background-color: rgb({primary});\n"
+            "    color: white;\n"
+            "    font: bold 22pt 'Trebuchet MS';\n"
+            "    padding: 8px;\n"
+            "    qproperty-alignment: AlignCenter;\n"
+            "}\n"
+        )
+
+        for i in range(1, 7):
+            category_button = getattr(self, f"category{i}")
+            name = category_button.objectName()
+            category_button.setStyleSheet(
+                f"QPushButton#{name} {{\n"
+                f"    background-color: rgb({primary});\n"
+                "    color: white;\n"
+                f"    border-color: rgb({border});\n"
+                "}\n"
+                f"QPushButton#{name}:hover {{\n"
+                f"    background-color: rgb({hover});\n"
+                "}\n"
+            )
 from wheel_widget import WheelWidget
