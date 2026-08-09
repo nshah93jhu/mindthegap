@@ -137,13 +137,15 @@ class Controller:
                 self.single_mode = True
             else:
                 self.start_game_ui.instruction_label.setStyleSheet("color: red;")
-                self.start_game_ui.instruction_label.setText("Multi-player mode requires at least 2 player names to be input.")
+                self.start_game_ui.instruction_label.setText(
+                    "Multi-player mode requires at least 2 player names to be input.")
                 raise ValueError("Play mode and player information does not match.")
 
         else:
             if self.start_game_ui.single_player_button.isChecked():
                 self.start_game_ui.instruction_label.setStyleSheet("color: red;")
-                self.start_game_ui.instruction_label.setText("Single player mode requires that only 1 player name is input.")
+                self.start_game_ui.instruction_label.setText(
+                    "Single player mode requires that only 1 player name is input.")
                 raise ValueError("Play mode and player information does not match.")
 
         # set fandom_id — check which fandom_button matches the selection
@@ -349,10 +351,10 @@ class Controller:
             self.audio.gain_token()
             self.session.set_state(GameState.WAITING_FOR_SPIN)
             free_spin_message = (
-                self.session.get_active_player().get_name()
-                + " got "
-                + sector.label
-                + " - spin again!"
+                    self.session.get_active_player().get_name()
+                    + " got "
+                    + sector.label
+                    + " - spin again!"
             )
             if self.session.get_spin_counter() == 30:
                 # keep the game board visible with the result message for a
@@ -404,8 +406,8 @@ class Controller:
             QTimer.singleShot(delay_ms, self._switch_player_and_refresh)
 
         elif sector.sec_type in (
-            SectorType.PLAYERS_CHOICE,
-            SectorType.OPPONENTS_CHOICE,
+                SectorType.PLAYERS_CHOICE,
+                SectorType.OPPONENTS_CHOICE,
         ):
             game_board = self.session.get_active_game_board()
             if game_board.get_unused_question():
@@ -543,6 +545,8 @@ class Controller:
 
         was_scored = question.is_scored(timer)
 
+        correct_answer = question.get_correct_answer_text()
+
         timer.stop()
         self.countdown_timer.stop()
 
@@ -550,8 +554,10 @@ class Controller:
 
         value = str(question.get_score_value())
 
-        correct_string = active_player.get_name() + "\n" + "Correct! +$" + value
-        incorrect_string = active_player.get_name() + "\n" + "Incorrect! -$" + value
+        correct_string = active_player.get_name() + "\n" + "Correct! +$" + value + "\n" + correct_answer + \
+                         "was correct!"
+        incorrect_string = active_player.get_name() + "\n" + "Incorrect! -$" + value + "\nThe correct answer was " \
+                           + correct_answer + "!"
 
         if was_scored:
             self.main_ui.result.setText(correct_string)
@@ -627,13 +633,13 @@ class Controller:
             result_string = self.session.get_active_player().get_name()
             if self.session.get_active_player().get_score() > 5000:
                 return (
-                    "Congratulations: "
-                    + result_string
-                    + " scores more than $5000 and you win!"
+                        "Congratulations: "
+                        + result_string
+                        + " scores more than $5000 and you win!"
                 )
             else:
                 return (
-                    "Sorry: " + result_string + " scores less than $5000 and you lose!"
+                        "Sorry: " + result_string + " scores less than $5000 and you lose!"
                 )
         else:
             result_list = self.session.calculate_winner()
