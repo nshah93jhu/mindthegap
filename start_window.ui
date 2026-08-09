@@ -261,7 +261,7 @@ QPushButton:checked {
     </font>
    </property>
   </widget>
-  <widget class="QLabel" name="game_name">
+  <widget class="QLabel" name="theme_label">
    <property name="geometry">
     <rect>
      <x>30</x>
@@ -305,7 +305,7 @@ QPushButton:checked {
     <string>Select Game Mode</string>
    </property>
   </widget>
-  <widget class="QPushButton" name="harry_potter_button">
+  <widget class="QLabel" name="game_name">
    <property name="geometry">
     <rect>
      <x>0</x>
@@ -324,10 +324,10 @@ QPushButton:checked {
     </font>
    </property>
    <property name="text">
-    <string>Harry Potter</string>
+    <string>Trivia Wheelhouse</string>
    </property>
   </widget>
-  <widget class="QPushButton" name="single_player_button">
+  <widget class="QPushButton" name="start_button">
    <property name="geometry">
     <rect>
      <x>30</x>
@@ -363,7 +363,7 @@ QPushButton {
 }</string>
    </property>
    <property name="text">
-    <string>Single Player</string>
+    <string>Start</string>
    </property>
   </widget>
   <widget class="QPushButton" name="fandom_button_2">
@@ -384,18 +384,12 @@ QPushButton {
      <bold>true</bold>
     </font>
    </property>
-   <property name="font">
-    <font>
-     <family>Trebuchet MS</family>
-     <pointsize>10</pointsize>
-     <weight>50</weight>
-     <italic>false</italic>
-     <bold>false</bold>
-    </font>
-   </property>
    <property name="text">
     <string>Fandom 2</string>
    </property>
+   <attribute name="buttonGroup">
+    <string notr="true">fandom_buttongroup</string>
+   </attribute>
   </widget>
   <widget class="QPushButton" name="multi_player_button">
    <property name="geometry">
@@ -418,6 +412,9 @@ QPushButton {
    <property name="text">
     <string>Multi Player</string>
    </property>
+   <attribute name="buttonGroup">
+    <string notr="true">gamemode_buttongroup</string>
+   </attribute>
   </widget>
   <widget class="QPushButton" name="single_player_button">
    <property name="geometry">
@@ -440,6 +437,9 @@ QPushButton {
    <property name="text">
     <string>Single Player</string>
    </property>
+   <attribute name="buttonGroup">
+    <string notr="true">gamemode_buttongroup</string>
+   </attribute>
   </widget>
   <widget class="QPushButton" name="fandom_button_4">
    <property name="geometry">
@@ -462,6 +462,9 @@ QPushButton {
    <property name="text">
     <string>Fandom 4</string>
    </property>
+   <attribute name="buttonGroup">
+    <string notr="true">fandom_buttongroup</string>
+   </attribute>
   </widget>
   <widget class="QPushButton" name="fandom_button_5">
    <property name="geometry">
@@ -484,6 +487,9 @@ QPushButton {
    <property name="text">
     <string>Fandom 5</string>
    </property>
+   <attribute name="buttonGroup">
+    <string notr="true">fandom_buttongroup</string>
+   </attribute>
   </widget>
   <widget class="QPushButton" name="fandom_button_3">
    <property name="geometry">
@@ -506,6 +512,9 @@ QPushButton {
    <property name="text">
     <string>Fandom 3</string>
    </property>
+   <attribute name="buttonGroup">
+    <string notr="true">fandom_buttongroup</string>
+   </attribute>
   </widget>
   <widget class="QPushButton" name="fandom_button_1">
    <property name="geometry">
@@ -528,6 +537,9 @@ QPushButton {
    <property name="text">
     <string>Fandom 1</string>
    </property>
+   <attribute name="buttonGroup">
+    <string notr="true">fandom_buttongroup</string>
+   </attribute>
   </widget>
   <widget class="QLabel" name="logo_label">
    <property name="geometry">
@@ -588,8 +600,15 @@ QPushButton {
    <property name="text">
     <string>Fandom 6</string>
    </property>
+   <attribute name="buttonGroup">
+    <string notr="true">fandom_buttongroup</string>
+   </attribute>
   </widget>
  </widget>
  <resources/>
  <connections/>
+ <buttongroups>
+  <buttongroup name="fandom_buttongroup"/>
+  <buttongroup name="gamemode_buttongroup"/>
+ </buttongroups>
 </ui>
