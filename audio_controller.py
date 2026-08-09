@@ -1,5 +1,11 @@
+import os
 from PyQt5.QtCore import QUrl
 from PyQt5.QtMultimedia import QMediaPlayer, QMediaContent, QMediaPlaylist
+
+# Audio files live alongside this module, so resolve them from here rather
+# than the process's current working directory (which varies depending on
+# how the app is launched and previously caused silent playback failures).
+AUDIO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "audio_files")
 
 
 class AudioPlayer:
@@ -8,15 +14,26 @@ class AudioPlayer:
         self.playlist.setPlaybackMode(QMediaPlaylist.Loop)
         self.game_music = QMediaPlayer()
         self.game_sound_effect = QMediaPlayer()
+        self.game_music.error.connect(self._log_error(self.game_music))
+        self.game_sound_effect.error.connect(self._log_error(self.game_sound_effect))
 
         # Audio File Paths
-        self.file_path_game_music = "audio_files/main_game_music.mp3"
-        self.file_path_spin = "audio_files/spin-sound_ext_1.mp3"
-        self.file_path_winner = "audio_files/announce-winner_1.mp3"
-        self.file_path_correct = "audio_files/correct-answer_1.mp3"
-        self.file_path_incorrect = "audio_files/wrong-answer_1.mp3"
-        self.file_path_gain_token = "audio_files/token-gained_1.mp3"
-        self.file_path_spend_token = "audio_files/token-lost_1.mp3"
+        self.file_path_game_music = os.path.join(AUDIO_DIR, "main_game_music.mp3")
+        self.file_path_spin = os.path.join(AUDIO_DIR, "spin-sound_ext_1.mp3")
+        self.file_path_winner = os.path.join(AUDIO_DIR, "announce-winner_1.mp3")
+        self.file_path_correct = os.path.join(AUDIO_DIR, "correct-answer_1.mp3")
+        self.file_path_incorrect = os.path.join(AUDIO_DIR, "wrong-answer_1.mp3")
+        self.file_path_gain_token = os.path.join(AUDIO_DIR, "token-gained_1.mp3")
+        self.file_path_spend_token = os.path.join(AUDIO_DIR, "token-lost_1.mp3")
+
+    @staticmethod
+    def _log_error(player):
+        # QMediaPlayer fails silently by default; surface errors so playback
+        # issues (missing codec/backend, bad path, etc.) are visible.
+        def handler(_):
+            print(f"[AudioPlayer] playback error: {player.errorString()}")
+
+        return handler
 
     def main_audio(self):
         url = QUrl.fromLocalFile(self.file_path_game_music)
