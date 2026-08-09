@@ -6,8 +6,8 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>716</width>
-    <height>607</height>
+    <width>718</width>
+    <height>657</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -101,7 +101,7 @@ QPushButton:checked {
    <property name="geometry">
     <rect>
      <x>30</x>
-     <y>80</y>
+     <y>140</y>
      <width>171</width>
      <height>31</height>
     </rect>
@@ -123,7 +123,7 @@ QPushButton:checked {
    <property name="geometry">
     <rect>
      <x>30</x>
-     <y>120</y>
+     <y>180</y>
      <width>301</width>
      <height>41</height>
     </rect>
@@ -142,7 +142,7 @@ QPushButton:checked {
    <property name="geometry">
     <rect>
      <x>350</x>
-     <y>70</y>
+     <y>130</y>
      <width>231</width>
      <height>51</height>
     </rect>
@@ -164,7 +164,7 @@ QPushButton:checked {
    <property name="geometry">
     <rect>
      <x>350</x>
-     <y>120</y>
+     <y>180</y>
      <width>301</width>
      <height>41</height>
     </rect>
@@ -183,7 +183,7 @@ QPushButton:checked {
    <property name="geometry">
     <rect>
      <x>30</x>
-     <y>180</y>
+     <y>240</y>
      <width>121</width>
      <height>31</height>
     </rect>
@@ -205,7 +205,7 @@ QPushButton:checked {
    <property name="geometry">
     <rect>
      <x>30</x>
-     <y>220</y>
+     <y>280</y>
      <width>301</width>
      <height>41</height>
     </rect>
@@ -224,7 +224,7 @@ QPushButton:checked {
    <property name="geometry">
     <rect>
      <x>350</x>
-     <y>180</y>
+     <y>240</y>
      <width>121</width>
      <height>31</height>
     </rect>
@@ -246,7 +246,7 @@ QPushButton:checked {
    <property name="geometry">
     <rect>
      <x>350</x>
-     <y>220</y>
+     <y>280</y>
      <width>301</width>
      <height>41</height>
     </rect>
@@ -265,7 +265,7 @@ QPushButton:checked {
    <property name="geometry">
     <rect>
      <x>30</x>
-     <y>280</y>
+     <y>330</y>
      <width>191</width>
      <height>31</height>
     </rect>
@@ -280,14 +280,14 @@ QPushButton:checked {
     </font>
    </property>
    <property name="text">
-    <string>Select 1 Theme</string>
+    <string>Themes</string>
    </property>
   </widget>
   <widget class="QLabel" name="mode_label">
    <property name="geometry">
     <rect>
      <x>30</x>
-     <y>430</y>
+     <y>490</y>
      <width>211</width>
      <height>31</height>
     </rect>
@@ -302,7 +302,7 @@ QPushButton:checked {
     </font>
    </property>
    <property name="text">
-    <string>Select Game Mode</string>
+    <string>Game Modes</string>
    </property>
   </widget>
   <widget class="QLabel" name="game_name">
@@ -331,7 +331,7 @@ QPushButton:checked {
    <property name="geometry">
     <rect>
      <x>30</x>
-     <y>540</y>
+     <y>600</y>
      <width>651</width>
      <height>41</height>
     </rect>
@@ -370,9 +370,9 @@ QPushButton {
    <property name="geometry">
     <rect>
      <x>250</x>
-     <y>320</y>
+     <y>370</y>
      <width>211</width>
-     <height>41</height>
+     <height>51</height>
     </rect>
    </property>
    <property name="font">
@@ -395,9 +395,9 @@ QPushButton {
    <property name="geometry">
     <rect>
      <x>250</x>
-     <y>470</y>
+     <y>530</y>
      <width>211</width>
-     <height>41</height>
+     <height>51</height>
     </rect>
    </property>
    <property name="font">
@@ -420,9 +420,9 @@ QPushButton {
    <property name="geometry">
     <rect>
      <x>30</x>
-     <y>470</y>
+     <y>530</y>
      <width>211</width>
-     <height>41</height>
+     <height>51</height>
     </rect>
    </property>
    <property name="font">
@@ -445,9 +445,9 @@ QPushButton {
    <property name="geometry">
     <rect>
      <x>30</x>
-     <y>370</y>
+     <y>430</y>
      <width>211</width>
-     <height>41</height>
+     <height>51</height>
     </rect>
    </property>
    <property name="font">
@@ -470,9 +470,9 @@ QPushButton {
    <property name="geometry">
     <rect>
      <x>250</x>
-     <y>370</y>
+     <y>430</y>
      <width>211</width>
-     <height>41</height>
+     <height>51</height>
     </rect>
    </property>
    <property name="font">
@@ -495,9 +495,9 @@ QPushButton {
    <property name="geometry">
     <rect>
      <x>470</x>
-     <y>320</y>
+     <y>370</y>
      <width>211</width>
-     <height>41</height>
+     <height>51</height>
     </rect>
    </property>
    <property name="font">
@@ -520,9 +520,9 @@ QPushButton {
    <property name="geometry">
     <rect>
      <x>30</x>
-     <y>320</y>
+     <y>370</y>
      <width>211</width>
-     <height>41</height>
+     <height>51</height>
     </rect>
    </property>
    <property name="font">
@@ -583,9 +583,9 @@ QPushButton {
    <property name="geometry">
     <rect>
      <x>470</x>
-     <y>370</y>
+     <y>430</y>
      <width>211</width>
-     <height>41</height>
+     <height>51</height>
     </rect>
    </property>
    <property name="font">
@@ -603,6 +603,25 @@ QPushButton {
    <attribute name="buttonGroup">
     <string notr="true">fandom_buttongroup</string>
    </attribute>
+  </widget>
+  <widget class="QLabel" name="instruction_label">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>80</y>
+     <width>701</width>
+     <height>51</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Please enter player name(s), select a theme, and select a mode.</string>
+   </property>
+   <property name="alignment">
+    <set>Qt::AlignCenter</set>
+   </property>
+   <property name="wordWrap">
+    <bool>true</bool>
+   </property>
   </widget>
  </widget>
  <resources/>
