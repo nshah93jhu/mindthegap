@@ -131,10 +131,14 @@ class Controller:
             if self.start_game_ui.single_player_button.isChecked():
                 self.single_mode = True
             else:
+                self.start_game_ui.instruction_label.setStyleSheet("color: red;")
+                self.start_game_ui.instruction_label.setText("Multi-player mode requires at least 2 player names to be input.")
                 raise ValueError("Play mode and player information does not match.")
 
         else:
             if self.start_game_ui.single_player_button.isChecked():
+                self.start_game_ui.instruction_label.setStyleSheet("color: red;")
+                self.start_game_ui.instruction_label.setText("Single player mode requires that only 1 player name is input.")
                 raise ValueError("Play mode and player information does not match.")
 
         # set fandom_id — check which fandom_button matches the selection
