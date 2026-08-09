@@ -151,29 +151,6 @@ class TestSession(unittest.TestCase):
 
         self.assertEqual(self.session._Session__active_player_index, 0)
 
-    def test_is_session_complete_returns_false_initially(self):
-        self.assertFalse(self.session.is_session_complete())
-
-    def test_is_session_complete_returns_true_when_round_counter_is_2_and_spin_counter_is_30(
-        self,
-    ):
-        self.session._Session__round_counter = 2
-        self.session._Session__spin_counter = 30
-
-        self.assertTrue(self.session.is_session_complete())
-
-    def test_is_session_complete_returns_false_when_round_counter_is_not_2(self):
-        self.session._Session__round_counter = 1
-        self.session._Session__spin_counter = 30
-
-        self.assertFalse(self.session.is_session_complete())
-
-    def test_is_session_complete_returns_false_when_spin_counter_is_not_30(self):
-        self.session._Session__round_counter = 2
-        self.session._Session__spin_counter = 29
-
-        self.assertFalse(self.session.is_session_complete())
-
     def test_update_score_adds_question_value_when_question_is_scored(self):
         question = MockQuestion(score_value=500, scored=True)
 

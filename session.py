@@ -25,7 +25,6 @@ class Session:
         self.__active_question = None
         self.__last_answer_correct = False
 
-        
     def calculate_winner(self) -> "list":
         ranking = []
         ranking = sorted(
@@ -59,9 +58,6 @@ class Session:
             return result
         else:
             return None
-
-    def is_session_complete(self) -> bool:
-        return self.__round_counter == 2 and self.__spin_counter == 30
 
     # making 2 full game boards, each with 6 categories and 5 questions per category
     def populate_questions(self, questions: list) -> list:
@@ -150,12 +146,6 @@ class Session:
     def get_fandom_id(self) -> int:
         return self.__fandom_id
 
-    def get_fandom_name(self) -> int:
-        if self.get_fandom_id() == 1:
-            return "Harry Potter"
-        else:
-            return "Star Wars"
-
     def get_spin_counter(self) -> int:
         return self.__spin_counter
 
@@ -182,5 +172,6 @@ class Session:
     def get_active_player(self) -> Player:
         return self.__players[self.__active_player_index]
 
-    def increment_round_counter(self):
-        self.__round_counter += 1
+    def get_next_player_name(self) -> str:
+        next_index = (self.__active_player_index + 1) % self.__player_count
+        return self.__players[next_index].get_name()
