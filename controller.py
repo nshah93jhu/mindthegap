@@ -33,12 +33,19 @@ class Controller:
             setattr(self, dialog_attr, dialog)
             setattr(self, ui_attr, ui)
 
-        # connect start button to start_game method
-        self.start_game_ui.harry_potter_button.setCheckable(True)
-        self.start_game_ui.star_wars_button.setCheckable(True)
+        # make fandom buttons checkable
+        self.start_game_ui.fandom_button_1.setCheckable(True)
+        self.start_game_ui.fandom_button_2.setCheckable(True)
+        self.start_game_ui.fandom_button_3.setCheckable(True)
+        self.start_game_ui.fandom_button_4.setCheckable(True)
+        self.start_game_ui.fandom_button_5.setCheckable(True)
+        self.start_game_ui.fandom_button_6.setCheckable(True)
+
+        # make game mode buttons checkable
         self.start_game_ui.single_player_button.setCheckable(True)
         self.start_game_ui.multi_player_button.setCheckable(True)
 
+        # connect start button to start_game method
         self.start_game_ui.start_button.clicked.connect(lambda: self.start_game())
 
         # Connect Answer choice buttons to controller methods
@@ -82,6 +89,7 @@ class Controller:
         self.main_ui.play_again_button.clicked.connect(lambda: self.reset_game())
 
     def show_start_window(self):
+        self.populate_fandom_buttons()
         self.start_game_dialog.show()
 
     # This function starts the game
@@ -123,12 +131,13 @@ class Controller:
             if self.start_game_ui.single_player_button.isChecked():
                 raise ValueError("Play mode and player information does not match.")
 
-        # set fandom_id
+        # set fandom_id — check which fandom_button matches the selection
         fandom_id = 0
-        if self.start_game_ui.harry_potter_button.isChecked():
-            fandom_id = 1
-        elif self.start_game_ui.star_wars_button.isChecked():
-            fandom_id = 2
+        for i, (fid, _) in enumerate(DatabaseManager.get_fandoms()):
+            button = getattr(self.start_game_ui, f"fandom_button_{i + 1}")
+            if button.isChecked():
+                fandom_id = fid
+                break
 
         self.session = Session(fandom_id, players=players)
         self.populate_data(fandom_id)
@@ -170,6 +179,13 @@ class Controller:
 
         # populate wheel sectors with category names
         self.main_ui.wheel_widget.set_category_labels(category_names)
+
+    def populate_fandom_buttons(self):
+        fandoms = DatabaseManager.get_fandoms()  # static — no db_manager instance needed
+
+        for i, (fandom_id, name) in enumerate(fandoms):
+            button = getattr(self.start_game_ui, f"fandom_button_{i + 1}")
+            button.setText(name)
 
     def update_question_button_scores(self, multiplier: int):
         for base_score in [200, 400, 600, 800, 1000]:
@@ -610,8 +626,12 @@ class Controller:
         self.session = None
         self._pending_sector = None
         self.single_mode = False
-        self.start_game_ui.harry_potter_button.setChecked(False)
-        self.start_game_ui.star_wars_button.setChecked(False)
+        self.start_game_ui.fandom_button_1.setChecked(False)
+        self.start_game_ui.fandom_button_2.setChecked(False)
+        self.start_game_ui.fandom_button_3.setChecked(False)
+        self.start_game_ui.fandom_button_4.setChecked(False)
+        self.start_game_ui.fandom_button_5.setChecked(False)
+        self.start_game_ui.fandom_button_6.setChecked(False)
         self.start_game_ui.single_player_button.setChecked(False)
         self.start_game_ui.multi_player_button.setChecked(False)
         self.start_game_ui.player1_input.clear()

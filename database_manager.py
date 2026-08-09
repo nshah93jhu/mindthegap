@@ -31,3 +31,11 @@ class DatabaseManager:
     def pull_question_list(self, fandom_id: int):
         df = self.local_df[self.local_df["fandom_id"] == fandom_id].sort_values("category_id")
         return df.to_dict("records")
+
+    @staticmethod
+    def get_fandoms() -> list:
+        """Return [(fandom_id, fandom_name), ...] from local_data.json."""
+        json_path = os.path.join(os.path.dirname(__file__), "local_data.json")
+        with open(json_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        return [(entry["fandom_id"], entry["fandom"]) for entry in data["fandoms"]]

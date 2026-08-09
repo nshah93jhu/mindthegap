@@ -95,6 +95,7 @@ QLabel{
     <font>
      <family>Trebuchet MS</family>
      <pointsize>16</pointsize>
+     <weight>87</weight>
      <italic>false</italic>
      <bold>true</bold>
     </font>
@@ -143,7 +144,7 @@ QLabel{
   <widget class="QLabel" name="round_label">
    <property name="geometry">
     <rect>
-     <x>70</x>
+     <x>290</x>
      <y>0</y>
      <width>161</width>
      <height>101</height>
@@ -163,7 +164,7 @@ QLabel{
   <widget class="QLabel" name="round_label_text">
    <property name="geometry">
     <rect>
-     <x>230</x>
+     <x>460</x>
      <y>0</y>
      <width>131</width>
      <height>101</height>
@@ -190,6 +191,7 @@ QLabel{
     <font>
      <family>Trebuchet MS</family>
      <pointsize>16</pointsize>
+     <weight>87</weight>
      <italic>false</italic>
      <bold>true</bold>
     </font>
@@ -243,6 +245,7 @@ QLabel{
     <font>
      <family>Trebuchet MS</family>
      <pointsize>22</pointsize>
+     <weight>75</weight>
      <italic>false</italic>
      <bold>true</bold>
     </font>
@@ -277,7 +280,7 @@ QLabel{
   <widget class="QLabel" name="token_label">
    <property name="geometry">
     <rect>
-     <x>1010</x>
+     <x>1060</x>
      <y>0</y>
      <width>141</width>
      <height>101</height>
@@ -297,9 +300,9 @@ QLabel{
   <widget class="QLabel" name="token_label_text">
    <property name="geometry">
     <rect>
-     <x>1150</x>
+     <x>1190</x>
      <y>0</y>
-     <width>161</width>
+     <width>121</width>
      <height>101</height>
     </rect>
    </property>
@@ -918,6 +921,7 @@ QLabel{
       <font>
        <family>Trebuchet MS</family>
        <pointsize>16</pointsize>
+       <weight>87</weight>
        <italic>false</italic>
        <bold>true</bold>
       </font>
@@ -950,6 +954,7 @@ QPushButton#choice1:hover {
       <font>
        <family>Trebuchet MS</family>
        <pointsize>16</pointsize>
+       <weight>87</weight>
        <italic>false</italic>
        <bold>true</bold>
       </font>
@@ -996,6 +1001,7 @@ QPushButton#choice2:hover {
       <font>
        <family>Trebuchet MS</family>
        <pointsize>16</pointsize>
+       <weight>87</weight>
        <italic>false</italic>
        <bold>true</bold>
       </font>
@@ -1027,6 +1033,7 @@ QPushButton#choice3:hover {
       <font>
        <family>Trebuchet MS</family>
        <pointsize>16</pointsize>
+       <weight>87</weight>
        <italic>false</italic>
        <bold>true</bold>
       </font>
@@ -1061,6 +1068,7 @@ QPushButton#choice3:hover {
       <font>
        <family>Trebuchet MS</family>
        <pointsize>16</pointsize>
+       <weight>87</weight>
        <italic>false</italic>
        <bold>true</bold>
       </font>
@@ -1087,6 +1095,7 @@ QPushButton#choice3:hover {
       <font>
        <family>Trebuchet MS</family>
        <pointsize>16</pointsize>
+       <weight>87</weight>
        <italic>false</italic>
        <bold>true</bold>
       </font>
@@ -1122,6 +1131,7 @@ QPushButton:hover {
       <font>
        <family>Trebuchet MS</family>
        <pointsize>16</pointsize>
+       <weight>87</weight>
        <italic>false</italic>
        <bold>true</bold>
        <kerning>true</kerning>
@@ -1159,6 +1169,7 @@ QPushButton:hover {
       <font>
        <family>Trebuchet MS</family>
        <pointsize>10</pointsize>
+       <weight>50</weight>
        <italic>false</italic>
        <bold>false</bold>
       </font>
@@ -1188,6 +1199,7 @@ background-color:white;</string>
       <font>
        <family>Trebuchet MS</family>
        <pointsize>16</pointsize>
+       <weight>87</weight>
        <italic>false</italic>
        <bold>true</bold>
       </font>
@@ -1226,6 +1238,7 @@ QPushButton {
       <font>
        <family>Trebuchet MS</family>
        <pointsize>16</pointsize>
+       <weight>87</weight>
        <italic>false</italic>
        <bold>true</bold>
       </font>
@@ -1250,6 +1263,7 @@ QPushButton {
       <font>
        <family>Trebuchet MS</family>
        <pointsize>16</pointsize>
+       <weight>87</weight>
        <italic>false</italic>
        <bold>true</bold>
       </font>
@@ -1266,9 +1280,9 @@ QPushButton {
   <widget class="QLabel" name="Game_name_label">
    <property name="geometry">
     <rect>
-     <x>690</x>
+     <x>60</x>
      <y>0</y>
-     <width>221</width>
+     <width>261</width>
      <height>101</height>
     </rect>
    </property>
@@ -1276,6 +1290,7 @@ QPushButton {
     <font>
      <family>Trebuchet MS</family>
      <pointsize>16</pointsize>
+     <weight>87</weight>
      <italic>false</italic>
      <bold>true</bold>
     </font>
@@ -1297,7 +1312,7 @@ QPushButton {
   <widget class="QLabel" name="logo_label">
    <property name="geometry">
     <rect>
-     <x>600</x>
+     <x>-20</x>
      <y>20</y>
      <width>111</width>
      <height>61</height>
@@ -1307,6 +1322,7 @@ QPushButton {
     <font>
      <family>Trebuchet MS</family>
      <pointsize>16</pointsize>
+     <weight>87</weight>
      <italic>false</italic>
      <bold>true</bold>
     </font>
@@ -1345,8 +1361,8 @@ QPushButton {
   <zorder>token_label</zorder>
   <zorder>token_label_text</zorder>
   <zorder>stackedWidget</zorder>
-  <zorder>Game_name_label</zorder>
   <zorder>logo_label</zorder>
+  <zorder>Game_name_label</zorder>
  </widget>
  <customwidgets>
   <customwidget>
