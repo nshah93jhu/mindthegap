@@ -3,6 +3,8 @@ from PyQt5.QtWidgets import QWidget, QLabel, QGraphicsRotation
 from PyQt5.QtGui import QPainter, QColor, QPen, QFont, QPolygon
 from PyQt5.QtCore import Qt, QRect, QPropertyAnimation, QEasingCurve, QTimer, QElapsedTimer, QPoint, pyqtSignal
 
+from audio_controller import AudioPlayer
+
 
 class WheelWidget(QWidget):
     rotation_finished = pyqtSignal()
@@ -32,13 +34,15 @@ class WheelWidget(QWidget):
         self.elapsed_timer = QElapsedTimer()
         self.wheel_start_degree = None
         self.wheel_stop_degree = None
+        self.audio = None
 
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.rotate_wheel)
 
-    def start_rotation(self, wheel_start_degree: int, wheel_stop_degree: int):
+    def start_rotation(self, wheel_start_degree: int, wheel_stop_degree: int, audio: AudioPlayer):
         self.wheel_start_degree = wheel_start_degree
         self.wheel_stop_degree = wheel_stop_degree
+        self.audio = audio
         self.elapsed_timer.start()
         self.timer.start(16)
 
@@ -56,6 +60,7 @@ class WheelWidget(QWidget):
             else:  # wraps around 360 (e.g. 328.8 < x or x < 1.6)
                 in_range = self.rotation_angle > start or self.rotation_angle < stop
             if in_range:
+                self.audio.stop_spin_audio()
                 self.timer.stop()
                 self.rotation_finished.emit()
 

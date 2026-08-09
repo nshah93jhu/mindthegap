@@ -31,6 +31,7 @@ from session import Session
 from database_manager import DatabaseManager
 from player import Player
 from sector_type import SectorType
+from audio_controller import AudioPlayer
 
 
 # This class is responsible for managing the flow of the game.
@@ -92,6 +93,9 @@ class Controller:
 
         # connect redeem submit button to redeem method
         self.prompt_redeem_ui.submit_button.clicked.connect(lambda: self.redeem_token())
+
+        # Create audio handler
+        self.audio = AudioPlayer()
 
     # This function shows the main game window and hides the question prompt and answer result dialogs.
     def show_main_game(self):
@@ -271,6 +275,7 @@ class Controller:
         self.answer_result.hide()
         self.end_game_ui.winner_label.setText(self.print_winner())
         self.end_game_ui.ranking_label.setText(self.print_rankings())
+        self.audio.winner_audio()
         self.end_game.show()
 
     # This function starts the game
@@ -363,12 +368,13 @@ class Controller:
             self._pending_sector = None
 
     def spinning_wheel_anim(self, sector):
+        self.audio.spin_audio()
         wheel = self.main_ui.wheel_widget
         # the pointer is fixed at the 12 o'clock position, which is 90 degrees
         # in Qt's drawPie convention (0 degrees = 3 o'clock, counter-clockwise)
         end = (90 - sector.start_degree) % 360
         start = (90 - sector.end_degree) % 360
-        wheel.start_rotation(start, end)
+        wheel.start_rotation(start, end, self.audio)
         print(sector.label)
 
     # This function reacts to the sector the wheel landed on: it updates the
@@ -402,6 +408,7 @@ class Controller:
 
         elif sector.sec_type == SectorType.FREE_SPIN:
             self.session.get_active_player().update_token(1)
+            self.audio.gain_token()
             self.session.set_state(GameState.WAITING_FOR_SPIN)
             self.show_main_game()
             self.main_ui.spin_result_text.setText(sector.label)
@@ -489,8 +496,10 @@ class Controller:
 
         if was_scored:
             self.answer_ui.result.setText(correct_string)
+            self.audio.correct_audio()
         else:
             self.answer_ui.result.setText(incorrect_string)
+            self.audio.incorrect_audio()
 
         self.answer_ui.result.setWordWrap(True)
         self.answer_ui.result.setAlignment(Qt.AlignCenter)
@@ -553,6 +562,8 @@ class Controller:
             if player.get_token() > 0:
                 player.update_token(-1)
 
+                self.audio.spend_token()
+
                 self.session.set_state(GameState.WAITING_FOR_SPIN)
                 self.show_main_game()
 
@@ -588,6 +599,7 @@ class Controller:
 
     def show_start_window(self):
         self.start_game_dialog.show()
+        self.audio.main_audio()
 
     def highlight_selected_category(self, category_position: int):
         game_board = self.session.get_active_game_board()
