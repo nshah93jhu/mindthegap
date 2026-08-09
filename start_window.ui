@@ -261,7 +261,7 @@ QPushButton:checked {
     </font>
    </property>
   </widget>
-  <widget class="QLabel" name="theme_label">
+  <widget class="QLabel" name="game_name">
    <property name="geometry">
     <rect>
      <x>30</x>
@@ -305,7 +305,7 @@ QPushButton:checked {
     <string>Select Game Mode</string>
    </property>
   </widget>
-  <widget class="QLabel" name="game_name">
+  <widget class="QPushButton" name="harry_potter_button">
    <property name="geometry">
     <rect>
      <x>0</x>
@@ -324,10 +324,10 @@ QPushButton:checked {
     </font>
    </property>
    <property name="text">
-    <string>Trivia Wheelhouse</string>
+    <string>Harry Potter</string>
    </property>
   </widget>
-  <widget class="QPushButton" name="start_button">
+  <widget class="QPushButton" name="single_player_button">
    <property name="geometry">
     <rect>
      <x>30</x>
@@ -363,7 +363,7 @@ QPushButton {
 }</string>
    </property>
    <property name="text">
-    <string>Start</string>
+    <string>Single Player</string>
    </property>
   </widget>
   <widget class="QPushButton" name="fandom_button_2">
@@ -382,6 +382,15 @@ QPushButton {
      <weight>87</weight>
      <italic>false</italic>
      <bold>true</bold>
+    </font>
+   </property>
+   <property name="font">
+    <font>
+     <family>Trebuchet MS</family>
+     <pointsize>10</pointsize>
+     <weight>50</weight>
+     <italic>false</italic>
+     <bold>false</bold>
     </font>
    </property>
    <property name="text">

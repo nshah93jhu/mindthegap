@@ -19,6 +19,13 @@ class Ui_Dialog(object):
 "    background-color:rgb(227, 239, 250)\n"
 "}\n"
 "\n"
+"#mute_sound_button{\n"
+"color: rgb(18, 43, 102);\n"
+"    border: 2px solid rgb(44, 102, 184);\n"
+"    border-radius: 8px;\n"
+"    font: 700 8pt \"Trebuchet MS\";\n"
+"}\n"
+"\n"
 "/* Default all buttons to the mid-blue money style */\n"
 "QPushButton {\n"
 "   /* background-color:  rgb(56, 108, 186);*/\n"
@@ -149,7 +156,7 @@ class Ui_Dialog(object):
         self.player_label_text.setText("")
         self.player_label_text.setObjectName("player_label_text")
         self.player_rankings_text = QtWidgets.QLabel(Dialog)
-        self.player_rankings_text.setGeometry(QtCore.QRect(460, 670, 1041, 121))
+        self.player_rankings_text.setGeometry(QtCore.QRect(460, 670, 931, 121))
         self.player_rankings_text.setText("")
         self.player_rankings_text.setObjectName("player_rankings_text")
         self.token_label = QtWidgets.QLabel(Dialog)
@@ -549,6 +556,16 @@ class Ui_Dialog(object):
         self.logo_label.setScaledContents(True)
         self.logo_label.setAlignment(QtCore.Qt.AlignCenter)
         self.logo_label.setObjectName("logo_label")
+        self.mute_sound_button = QtWidgets.QPushButton(Dialog)
+        self.mute_sound_button.setGeometry(QtCore.QRect(1502, 760, 61, 31))
+        font = QtGui.QFont()
+        font.setFamily("Trebuchet MS")
+        font.setPointSize(8)
+        font.setBold(True)
+        font.setItalic(False)
+        font.setWeight(87)
+        self.mute_sound_button.setFont(font)
+        self.mute_sound_button.setObjectName("mute_sound_button")
         self.wheel_widget.raise_()
         self.spin_button.raise_()
         self.spin_result_text.raise_()
@@ -565,6 +582,7 @@ class Ui_Dialog(object):
         self.stackedWidget.raise_()
         self.logo_label.raise_()
         self.Game_name_label.raise_()
+        self.mute_sound_button.raise_()
 
         self.retranslateUi(Dialog)
         self.stackedWidget.setCurrentIndex(3)
@@ -626,4 +644,5 @@ class Ui_Dialog(object):
         self.winner_label.setText(_translate("Dialog", "\"name\" wins!"))
         self.game_stats_label.setText(_translate("Dialog", "Game Info"))
         self.Game_name_label.setText(_translate("Dialog", "Trivia Wheelhouse"))
+        self.mute_sound_button.setText(_translate("Dialog", "Mute"))
 from wheel_widget import WheelWidget
