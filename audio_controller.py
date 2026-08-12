@@ -45,7 +45,7 @@ class AudioPlayer:
         url = QUrl.fromLocalFile(self.file_path_game_music)
         self.playlist.addMedia(QMediaContent(url))
         self.game_music.setPlaylist(self.playlist)
-        self.game_music.setVolume(2)  # Volume range: 0 - 100
+        self.game_music.setVolume(25)  # Volume range: 0 - 100
         self.game_music.play()
 
     def play_music(self):
