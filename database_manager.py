@@ -5,6 +5,13 @@
 import pandas as pd
 import json
 import os
+import sys
+
+
+def _resource_path(relative_path: str) -> str:
+    """Return the absolute path to a resource, works for dev and PyInstaller."""
+    base = getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base, relative_path)
 
 
 class DatabaseManager:
@@ -19,7 +26,7 @@ class DatabaseManager:
                  incorrect_answer_1, incorrect_answer_2, score_value,
                  category_name, fandom_id
         """
-        json_path = os.path.join(os.path.dirname(__file__), "local_data.json")
+        json_path = _resource_path("local_data.json")
         with open(json_path, "r", encoding="utf-8") as f:
             data = json.load(f)
         questions_df = pd.DataFrame(data["questions"])
@@ -35,7 +42,7 @@ class DatabaseManager:
     @staticmethod
     def get_fandoms() -> list:
         """Return [(fandom_id, fandom_name), ...] from local_data.json."""
-        json_path = os.path.join(os.path.dirname(__file__), "local_data.json")
+        json_path = _resource_path("local_data.json")
         with open(json_path, "r", encoding="utf-8") as f:
             data = json.load(f)
         return [(entry["fandom_id"], entry["fandom"]) for entry in data["fandoms"]]

@@ -1,11 +1,17 @@
 import os
+import sys
 from PyQt5.QtCore import QUrl
 from PyQt5.QtMultimedia import QMediaPlayer, QMediaContent, QMediaPlaylist
 
 # Audio files live alongside this module, so resolve them from here rather
 # than the process's current working directory (which varies depending on
 # how the app is launched and previously caused silent playback failures).
-AUDIO_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "audio_files")
+def _resource_path(relative_path: str) -> str:
+    """Return the absolute path to a resource, works for dev and PyInstaller."""
+    base = getattr(sys, '_MEIPASS', os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(base, relative_path)
+
+AUDIO_DIR = _resource_path("audio_files")
 
 
 class AudioPlayer:
